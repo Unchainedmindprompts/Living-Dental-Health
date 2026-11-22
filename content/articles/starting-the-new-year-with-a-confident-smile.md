@@ -1,8 +1,8 @@
 ---
 title: "Starting the New Year with a Confident Smile"
 slug: "starting-the-new-year-with-a-confident-smile"
-datePublished: "2022-01-01T19:19:40"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2022-01-01T19:19:40-08:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "A smile is the universal sign of happiness — it makes us appear more approachable and likable and can even help us land a job or get promoted. Beyond the social perks, smiling has real health benefits. And if you’re not happy with how your smile looks, a cosmetic smile makeover with Dr. Andy Engel can help."
 featuredImage: "/images/articles/uploads/2021/10/cosmetic-3.jpg"
 imageAlt: "A confident smile after a cosmetic smile makeover with Dr. Andy Engel at Living Dental Health in Bend, Oregon."

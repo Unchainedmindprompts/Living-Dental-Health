@@ -1,8 +1,8 @@
 ---
 title: "Are People with Diabetes Doomed to Have Dental Problems?"
 slug: "are-people-with-diabetes-doomed-to-have-dental-problems"
-datePublished: "2025-04-01T05:00:04"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2025-04-01T05:00:04-07:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Diabetes doesn't doom your smile — but unmanaged blood sugar raises the risk of gum disease, cavities, dry mouth, and thrush. Here's how to protect both, from Living Dental Health in Bend."
 featuredImage: "/images/articles/uploads/2025/03/diabetes-and-oral-health-risks.jpg"
 imageAlt: "A person with diabetes checking blood sugar, illustrating the link between diabetes and oral health, at Living Dental Health in Bend, Oregon."

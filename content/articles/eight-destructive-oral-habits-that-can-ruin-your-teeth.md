@@ -1,8 +1,8 @@
 ---
 title: "Eight Destructive Oral Habits that Can Ruin Your Teeth"
 slug: "eight-destructive-oral-habits-that-can-ruin-your-teeth"
-datePublished: "2024-06-01T05:00:48"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2024-06-01T05:00:48-07:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Nail-biting, ice-chewing, using teeth as tools, grinding, hard brushing — eight everyday habits that quietly wreck your teeth, and how to break them, from Living Dental Health in Bend."
 featuredImage: "/images/articles/uploads/2024/05/destructive-oral-habits-to-stop-immediately.jpg"
 imageAlt: "A person biting their fingernails, one of the destructive oral habits that can damage teeth, at Living Dental Health in Bend, Oregon."

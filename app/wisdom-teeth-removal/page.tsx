@@ -19,7 +19,7 @@ const HERO_IMAGE_ALT =
   "Dr. Andy Engel speaking with a patient and a team member at Living Dental Health in Bend, Oregon";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/wisdom-teeth-removal" },
+  alternates: { canonical: "https://livingdentalhealth.com/wisdom-teeth-removal" },
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {

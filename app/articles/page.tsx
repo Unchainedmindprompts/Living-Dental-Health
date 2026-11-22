@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ArticleCard from "@/components/ArticleCard";
@@ -8,12 +9,12 @@ import { getAllArticles } from "@/lib/articles";
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/articles" },
-  title: "Articles — Living Dental Health, Bend Oregon",
-  description:
-    "Practical dental health information from Dr. Andy Engel and the Living Dental Health team in Bend, Oregon — 28 years of experience, written down.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/articles",
+  "Articles — Living Dental Health, Bend Oregon",
+  "Practical dental health information from Dr. Andy Engel and the Living Dental Health team in Bend, Oregon — 28 years of experience, written down.",
+  "/cosmetic-secondary.webp",
+);
 
 export default function ArticlesPage() {
   const articles = getAllArticles();

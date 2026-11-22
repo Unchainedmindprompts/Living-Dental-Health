@@ -1,8 +1,8 @@
 ---
 title: "Bubbly Water and Your Teeth: A Healthy Choice?"
 slug: "sparkling-water-and-your-teeth"
-datePublished: "2026-09-09T00:00:00"
-dateModified: "2026-09-09T00:00:00"
+datePublished: "2026-09-09T00:00:00-07:00"
+dateModified: "2026-09-09T00:00:00-07:00"
 excerpt: "Does sparkling water damage teeth? Dr. Andy Engel explains plain versus flavored water, enamel erosion, and simple habits that protect your smile."
 featuredImage: "/images/articles/sparkling-water-hero.webp"
 imageAlt: "A glass of sparkling water beside a water carafe on a sunlit stone countertop."

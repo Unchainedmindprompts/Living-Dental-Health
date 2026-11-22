@@ -5,18 +5,21 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { generalDentistryPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import {
+  generalDentistryFaq as FAQ,
+  generalDentistryPageSchema,
+  sanitizeJsonLd,
+} from "@/lib/schema";
 
 const SAGE = "#556649";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  ...serviceMetadata("/general-dentistry", "General Dentistry in Bend, Oregon | Living Dental Health", "Cleanings, exams, fillings, crowns, and bridges in Bend, Oregon. Foundational care from Dr. Andy Engel with in-house digital X-rays and 3D CBCT imaging.", "/general-hero.webp"),
-  alternates: { canonical: "/general-dentistry" },
-  title: "General Dentistry in Bend, Oregon | Living Dental Health",
-  description:
-    "Cleanings, exams, fillings, crowns, and bridges in Bend, Oregon. Foundational care from Dr. Andy Engel with in-house digital X-rays and 3D CBCT imaging.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/general-dentistry",
+  "General Dentistry in Bend, Oregon | Living Dental Health",
+  "Cleanings, exams, fillings, crowns, and bridges in Bend, Oregon. Foundational care from Dr. Andy Engel with in-house digital X-rays and 3D CBCT imaging.",
+  "/general-hero.webp",
+);
 
 const SERVICES = [
   {
@@ -71,29 +74,6 @@ const SERVICES = [
     image: "/patient-dentures.webp",
     imageAlt:
       "Woman smiling after dentures at Living Dental Health Bend Oregon",
-  },
-];
-
-const FAQ = [
-  {
-    q: "How often should I get a dental cleaning and exam at Living Dental Health?",
-    a: "We recommend a professional cleaning and exam every six months. Most appointments run about 60 minutes and include a routine oral cancer screening at no extra cost.",
-  },
-  {
-    q: "Does Living Dental Health offer digital X-rays and 3D CBCT imaging in-house?",
-    a: "Yes. Digital X-rays and 3D CBCT imaging are available in-house. Dr. Engel recommends imaging based on your individual needs, examination, and available records; not every visit requires new X-rays or a CBCT scan.",
-  },
-  {
-    q: "Are tooth-colored fillings safe and how long do they last?",
-    a: "Tooth-colored composite fillings are safe, contain no mercury, and bond directly to the tooth structure. With normal care, composite fillings typically last 7 to 10 years or longer.",
-  },
-  {
-    q: "Is Dr. Andy Engel accepting new patients in Bend, Oregon?",
-    a: "Yes. Living Dental Health is accepting new patients ages 12 and up. Call (541) 550-5311 to schedule a first visit.",
-  },
-  {
-    q: "What ages do you treat at Living Dental Health?",
-    a: "Living Dental Health serves patients ages 12 and up — teens, adults, families, and longtime patients alike. Younger children are referred to a pediatric dentist for age-appropriate care.",
   },
 ];
 

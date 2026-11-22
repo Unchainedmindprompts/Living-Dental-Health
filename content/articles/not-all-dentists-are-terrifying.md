@@ -1,8 +1,8 @@
 ---
 title: "Not All Dentists Are Terrifying"
 slug: "not-all-dentists-are-terrifying"
-datePublished: "2022-07-01T01:00:28"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2022-07-01T01:00:28-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Dental anxiety and phobia are more common than most people realize. Learn where the fear comes from and how a gentle, communicative approach helps you overcome it."
 featuredImage: "/images/articles/uploads/2022/05/Girl-in-dentist-office.jpeg"
 status: "enhanced"

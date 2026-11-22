@@ -1,8 +1,8 @@
 ---
 title: "What to Expect When Getting Your Wisdom Teeth Removed"
 slug: "what-to-expect-when-getting-your-wisdom-teeth-removed"
-datePublished: "2024-10-01T13:01:28"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2024-10-01T13:01:28-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Wondering what wisdom teeth removal is actually like? Dr. Andy Engel walks through the ideal age, how rare complications really are, how conscious sedation works, and how to recover comfortably and avoid dry socket — for patients in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2024/10/wisdom-teeth-removal-in-bend-oregon.jpg"
 imageAlt: "A young adult recovering comfortably after wisdom teeth removal at Living Dental Health in Bend, Oregon."

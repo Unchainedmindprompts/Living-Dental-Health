@@ -280,12 +280,13 @@ for (const file of surfaces) {
 // never drift into a dangling reference.
 const ARTICLES_DIR = "content/articles";
 const INTERNAL_ID = /\bid:\s*["']?(https:\/\/livingdentalhealth\.com[^"'\s]+)/g;
+const ISO_OFFSET_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 let articleRefCount = 0;
 if (fs.existsSync(ARTICLES_DIR)) {
   for (const file of fs.readdirSync(ARTICLES_DIR)) {
     if (!file.endsWith(".md")) continue;
     const txt = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
-    // Only the YAML frontmatter carries `id:` entity references.
+    // Only the YAML frontmatter carries `id:` entity references and ISO dates.
     const fm = txt.startsWith("---") ? txt.slice(3).split(/\n---/)[0] : "";
     for (const ref of new Set([...fm.matchAll(INTERNAL_ID)].map((m) => m[1]))) {
       articleRefCount++;
@@ -294,7 +295,24 @@ if (fs.existsSync(ARTICLES_DIR)) {
           `DANGLING article ref: content/articles/${file} references @id ${ref} — resolves to no node defined in ${SCHEMA_FILE}`
         );
     }
+    const dp = (/^datePublished:\s*["']?([^"'\n]+)["']?\s*$/m.exec(fm) || [])[1]?.trim();
+    const dm = (/^dateModified:\s*["']?([^"'\n]+)["']?\s*$/m.exec(fm) || [])[1]?.trim();
+    if (!dp || !ISO_OFFSET_RE.test(dp)) {
+      fail(`TIMESTAMP: content/articles/${file} datePublished (${dp}) lacks explicit ISO 8601 timezone offset`);
+    }
+    if (!dm || !ISO_OFFSET_RE.test(dm)) {
+      fail(`TIMESTAMP: content/articles/${file} dateModified (${dm}) lacks explicit ISO 8601 timezone offset`);
+    }
+    if (dp && dm && ISO_OFFSET_RE.test(dp) && ISO_OFFSET_RE.test(dm) && new Date(dm) < new Date(dp)) {
+      fail(`CHRONOLOGY: content/articles/${file} dateModified (${dm}) precedes datePublished (${dp})`);
+    }
   }
+}
+
+// ── Check 6: brand raster logo exists on disk ──
+const LOGO_ASSET = "public/images/brand/living-dental-health-logo.png";
+if (!fs.existsSync(LOGO_ASSET)) {
+  fail(`MISSING BRAND LOGO: ${LOGO_ASSET} does not exist on disk`);
 }
 
 // ── Report ──

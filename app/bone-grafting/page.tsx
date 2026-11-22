@@ -19,7 +19,7 @@ const HERO_IMAGE_ALT =
   "Dr. Andy Engel performing a procedure with loupes on a patient at Living Dental Health in Bend, Oregon";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/bone-grafting" },
+  alternates: { canonical: "https://livingdentalhealth.com/bone-grafting" },
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {

@@ -1,8 +1,8 @@
 ---
 title: "Hate the Dentist? Have Dental Anxiety? Get Connected to a Dentist Who Cares"
 slug: "hate-the-dentist-have-dental-anxiety-get-connected-to-a-dentist-who-cares"
-datePublished: "2024-08-01T05:00:23"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2024-08-01T05:00:23-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Dental anxiety is common, and avoiding care only makes it worse. See how a small, dentist-owned practice and a no-pressure meet-and-greet help you feel heard."
 featuredImage: "/images/articles/uploads/2024/07/dental-anxiety.jpg"
 status: "enhanced"

@@ -1,8 +1,8 @@
 ---
 title: "Unmasking the Damage of Clenching and Grinding Teeth (and How to Fight Back!)"
 slug: "unmasking-the-damage-of-clenching-and-grinding-teeth-and-how-to-fight-back"
-datePublished: "2025-07-01T05:44:41"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2025-07-01T05:44:41-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Clenching and grinding can quietly wreck your teeth and jaw. Dr. Andy Engel explains the damage they cause, why we do it, and how a custom night guard fights back."
 featuredImage: "/images/articles/uploads/2025/06/LDH-Blog-Images.jpg"
 imageAlt: "Teeth worn from clenching and grinding, and the custom night guard used to protect them, at Living Dental Health in Bend, Oregon."

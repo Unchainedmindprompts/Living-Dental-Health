@@ -10,13 +10,12 @@ import { cosmeticDentistryFaq, cosmeticDentistryPageSchema, sanitizeJsonLd } fro
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  ...serviceMetadata("/cosmetic-dentistry", "Cosmetic Dentistry in Bend, Oregon | Living Dental Health", "Explore cosmetic dentistry in Bend with Dr. Andy Engel: a listening-first consultation, whitening and veneer options, and thoughtful smile planning.", "/cosmetic-hero.webp"),
-  alternates: { canonical: "/cosmetic-dentistry" },
-  title: "Cosmetic Dentistry in Bend, Oregon | Living Dental Health",
-  description:
-    "Explore cosmetic dentistry in Bend with Dr. Andy Engel: a listening-first consultation, whitening and veneer options, and thoughtful smile planning.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/cosmetic-dentistry",
+  "Cosmetic Dentistry in Bend, Oregon | Living Dental Health",
+  "Explore cosmetic dentistry in Bend with Dr. Andy Engel: a listening-first consultation, whitening and veneer options, and thoughtful smile planning.",
+  "/cosmetic-hero.webp",
+);
 
 const SERVICES = [
   {

@@ -1,41 +1,23 @@
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { patientInfoPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import {
+  patientInfoFaq as FAQ,
+  patientInfoPageSchema,
+  sanitizeJsonLd,
+} from "@/lib/schema";
 
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/patient-info" },
-  title: "New Patients — Living Dental Health, Bend Oregon",
-  description:
-    "What new patients need to know before a first visit to Living Dental Health, Bend Oregon — scheduling, insurance, financing, and the in-office plan.",
-};
-
-const FAQ = [
-  {
-    q: "Is Living Dental Health accepting new patients?",
-    a: "Yes. Living Dental Health welcomes new patients at 930 SW Yates Dr, Bend OR 97702. Call (541) 550-5311 to schedule your first visit.",
-  },
-  {
-    q: "What should I bring to my first dental appointment at Living Dental Health?",
-    a: "Bring any recent dental x-rays, a list of current medications, your insurance card, and completed forms if applicable. A parent or guardian must accompany patients under 18.",
-  },
-  {
-    q: "Does Living Dental Health accept dental insurance?",
-    a: "Yes. Living Dental Health is in-network with multiple dental insurance plans and accepts out-of-network patients as well.",
-  },
-  {
-    q: "What if I don't have dental insurance?",
-    a: "Living Dental Health offers an in-office dental plan for patients without insurance, covering preventive care and more comprehensive treatment options. Call (541) 550-5311 to learn more.",
-  },
-  {
-    q: "Does Living Dental Health offer financing?",
-    a: "Yes. CareCredit financing is available for larger treatment plans. Most major credit cards are also accepted.",
-  },
-];
+export const metadata: Metadata = serviceMetadata(
+  "/patient-info",
+  "New Patients — Living Dental Health, Bend Oregon",
+  "What new patients need to know before a first visit to Living Dental Health, Bend Oregon — scheduling, insurance, financing, and the in-office plan.",
+  "/patient-info-hero.webp",
+);
 
 const numberClass =
   "font-inter text-[11px] font-light uppercase tracking-widest";

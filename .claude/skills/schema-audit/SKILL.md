@@ -188,33 +188,9 @@ The schema-visible alignment checks (FAQ/Review word-for-word, factual
 consistency, alt text, name/description) still require the human read
 described above — run this audit on every page change regardless.
 
-## Accepted exceptions (do NOT flag these as drift)
+## Consolidated single-script `@graph` architecture
 
-**Two `#business` nodes in the home page's rendered HTML.**
-Every page emits a NAP-only `#business` stub via `app/layout.tsx`
-(`napStubSchema` → `businessNapStub`). The home page *additionally*
-emits the full `#business` node via `homeSchema` (`businessFull`, which
-is `{ ...businessNapStub, ...businessEnrichment }`). So the home page's
-combined JSON-LD contains **two nodes sharing `@id`
-`https://livingdentalhealth.com/#business`**.
-
-This is intentional and correct, not a duplicate-definition bug:
-
-- Per JSON-LD / schema.org semantics, nodes with the same `@id` are
-  merged into one logical entity by consumers, so the graph still
-  describes a single business.
-- The split exists on purpose: the NAP stub is a real local signal on
-  *every* page, while `aggregateRating`, `sameAs`, `award`, and the
-  other enrichment live in exactly one place (home) so they are never
-  duplicated across the site.
-- At the **source** level there is still only one literal `@id: #business`
-  (in `businessNapStub`); `businessFull` inherits it via spread. The
-  `@id` sweep is source-level and correctly reports 0 duplicate
-  definitions.
-
-Do not "fix" this by removing the stub from the home page or by giving
-the two nodes different `@id`s. If you are inspecting *rendered* home
-HTML and see two `#business` nodes, that is expected.
+Every page emits **exactly one** `<script type="application/ld+json">` tag constructed via `composeRouteGraph(...)` in `lib/schema.ts` (`app/layout.tsx` emits no JSON-LD script). Each route's single `@graph` includes the shared site anchors (`#logo`, `#place-bend`, `#place-deschutes-county`, `#place-central-oregon`, `#business`, `#website`, and `#doctor` whenever referenced) alongside that route's `WebPage` subtype, `BreadcrumbList`, optional `FAQPage`, and route-owned entities. Both `scripts/schema-guard.mjs` (`prebuild`) and `scripts/postbuild-schema-audit.mjs` (`postbuild`) enforce zero duplicate `@id` definitions, zero dangling references, zero orphaned clinical/person/image nodes, and 100% DOM/FAQ/Breadcrumb/URL/timestamp parity across all 75 prerendered HTML pages.
 
 ## Things to never do
 

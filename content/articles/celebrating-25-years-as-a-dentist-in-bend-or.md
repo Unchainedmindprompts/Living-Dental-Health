@@ -1,8 +1,8 @@
 ---
 title: "Celebrating 25 Years as a Dentist in Bend, OR"
 slug: "celebrating-25-years-as-a-dentist-in-bend-or"
-datePublished: "2023-03-13T16:26:43"
-dateModified: "2023-03-13T16:27:07"
+datePublished: "2023-03-13T16:26:43-07:00"
+dateModified: "2023-03-13T16:27:07-07:00"
 excerpt: "Living Dental Health: Customized Care with a Gentle Touch Many options exist when you need a new dentist in Bend, OR. And while it is good to have choices, sometimes too many can make the decision more difficult. We also don’t need to sugarcoat the reality that for the average person, visiting the dentist isn’t"
 featuredImage: "/images/articles/uploads/2021/10/LivingDentalHealth-6877-migrane.jpg"
 status: "migrated-as-is"

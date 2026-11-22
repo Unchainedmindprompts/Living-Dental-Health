@@ -1,7 +1,7 @@
 ---
 slug: >-
   not-all-dental-cleanings-are-the-same-understanding-the-difference-between-prophy-and-perio-cleanings
-datePublished: '2025-06-01T05:00:50'
+datePublished: '2025-06-01T05:00:50-07:00'
 featuredImage: /images/articles/uploads/2025/06/Dental-Cleaning-Difference.jpg
 imageAlt: >-
   A dental hygienist performing a cleaning, illustrating the difference between
@@ -24,7 +24,7 @@ excerpt: >-
   Compare routine cleanings, scaling and root planing, and periodontal
   maintenance. Learn how gum health determines the care you need in Bend.
 alternativeHeadline: 'Regular Dental Cleaning vs. Deep Cleaning: What Is the Difference?'
-dateModified: '2026-09-25T00:00:00'
+dateModified: '2026-09-25T00:00:00-07:00'
 keywords:
   - regular dental cleaning vs deep cleaning
   - scaling and root planing

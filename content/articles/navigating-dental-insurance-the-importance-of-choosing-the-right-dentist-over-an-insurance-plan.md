@@ -1,7 +1,7 @@
 ---
 slug: >-
   navigating-dental-insurance-the-importance-of-choosing-the-right-dentist-over-an-insurance-plan
-datePublished: '2024-12-07T15:01:03'
+datePublished: '2024-12-07T15:01:03-08:00'
 featuredImage: /images/articles/uploads/2021/08/home-surgery-600x500-1.jpg
 imageAlt: >-
   A patient reviewing dental insurance options, illustrating how to choose the
@@ -20,7 +20,7 @@ excerpt: >-
   Understand dental insurance networks, annual maximums, treatment estimates,
   and options without insurance before choosing a dentist in Bend.
 alternativeHeadline: 'Dental Insurance: In-Network vs. Out-of-Network Dentists'
-dateModified: '2026-09-25T00:00:00'
+dateModified: '2026-09-25T00:00:00-07:00'
 keywords:
   - in network vs out of network dentist
   - dentist insurance Bend Oregon

@@ -3,18 +3,21 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { implantsSurgeryPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import {
+  implantsSurgeryFaq as FAQ,
+  implantsSurgeryPageSchema,
+  sanitizeJsonLd,
+} from "@/lib/schema";
 
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  ...serviceMetadata("/implants-surgery", "Dental Implants & Oral Surgery in Bend, Oregon | Living Dental Health", "Dental implants, bone and tissue grafting, wisdom teeth, and in-house CBCT 3D imaging in Bend, Oregon with Dr. Andy Engel. Surgical work handled in-house.", "/implants-hero.webp"),
-  alternates: { canonical: "/implants-surgery" },
-  title: "Dental Implants & Oral Surgery in Bend, Oregon | Living Dental Health",
-  description:
-    "Dental implants, bone and tissue grafting, wisdom teeth, and in-house CBCT 3D imaging in Bend, Oregon with Dr. Andy Engel. Surgical work handled in-house.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/implants-surgery",
+  "Dental Implants & Oral Surgery in Bend, Oregon | Living Dental Health",
+  "Dental implants, bone and tissue grafting, wisdom teeth, and in-house CBCT 3D imaging in Bend, Oregon with Dr. Andy Engel. Surgical work handled in-house.",
+  "/implants-hero.webp",
+);
 
 const SERVICES = [
   {
@@ -71,29 +74,6 @@ const SERVICES = [
     image: "/surgery-implants.webp",
     imageAlt:
       "CBCT 3D dental imaging at Living Dental Health Bend Oregon",
-  },
-];
-
-const FAQ = [
-  {
-    q: "Does Dr. Andy Engel place dental implants in-house?",
-    a: "Yes. Dr. Engel places and restores dental implants entirely in-house at Living Dental Health in Bend, Oregon — from the initial CBCT scan and planning through implant placement and the final crown. Patients are not referred to an outside oral surgeon.",
-  },
-  {
-    q: "What is CBCT 3D imaging and why does it matter for dental implants?",
-    a: "Cone-beam computed tomography (CBCT) produces a true three-dimensional image of the teeth, jaw, sinuses, and surrounding structures. CBCT lets Dr. Engel plan implant placement to the millimeter, evaluate bone density before grafting, and locate impacted wisdom teeth precisely. Most general dentists in Central Oregon refer patients out for CBCT; Living Dental Health performs it in-house.",
-  },
-  {
-    q: "Does Living Dental Health perform bone and tissue grafting?",
-    a: "Yes. Dr. Engel performs bone and tissue grafting in-house. Grafting is often required before an implant can be placed in an area that has lost bone density due to tooth loss, gum disease, or time.",
-  },
-  {
-    q: "Are wisdom teeth extractions handled in the office?",
-    a: "Yes. Wisdom teeth removal — one tooth or all four, impacted or straightforward — is one of the most common surgical procedures performed at Living Dental Health, handled in-office under local anesthesia. Patients are seen promptly and given clear post-op care instructions.",
-  },
-  {
-    q: "Will I be referred to an outside specialist for surgery?",
-    a: "Most of the surgical work general dentists refer out — implants, bone grafting, tissue grafting, extractions, wisdom teeth — Dr. Engel performs in-house. The exception is endodontics (root canals), which are referred to a trusted endodontist in Bend.",
   },
 ];
 

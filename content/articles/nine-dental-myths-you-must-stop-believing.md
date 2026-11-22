@@ -1,8 +1,8 @@
 ---
 title: "Nine Dental Myths You Must Stop Believing"
 slug: "nine-dental-myths-you-must-stop-believing"
-datePublished: "2024-07-01T05:00:45"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2024-07-01T05:00:45-07:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Should you brush right after eating? Skip flossing if your gums bleed? Are whiter teeth healthier? Dr. Andy Engel debunks nine common dental myths, in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2024/06/dental-myths.jpg"
 imageAlt: "A person questioning common dental myths, debunked by Dr. Andy Engel at Living Dental Health in Bend, Oregon."

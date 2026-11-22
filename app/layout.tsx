@@ -1,8 +1,8 @@
 import ConversionTracking from "@/components/ConversionTracking";
+import SiteFooter from "@/components/SiteFooter";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
-import { napStubSchema, sanitizeJsonLd } from "@/lib/schema";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -35,14 +35,15 @@ export const metadata: Metadata = {
     title: "Living Dental Health — Family Dentist in Bend, Oregon",
     description:
       "Customized care, with a gentle touch. Dr. Andy Engel, DMD — a private dental studio in Bend since 1998.",
-    images: ["/hero-couple.webp"],
+    url: "https://livingdentalhealth.com/",
+    images: ["/hero-couple-enhanced.jpg"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Living Dental Health — Family Dentist in Bend, Oregon",
     description: "Customized care, with a gentle touch. Dr. Andy Engel, DMD.",
-    images: ["/hero-couple.webp"],
+    images: ["/hero-couple-enhanced.jpg"],
   },
 };
 
@@ -53,15 +54,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${inter.variable}`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(sanitizeJsonLd(napStubSchema)),
-          }}
-        />
-      </head>
-      <body>{children}<ConversionTracking /></body>
+      <body>
+        {children}
+        <SiteFooter />
+        <ConversionTracking />
+      </body>
     </html>
   );
 }

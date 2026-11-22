@@ -1,8 +1,8 @@
 ---
 title: "What’s all the Fuss About Nightguards and Do They Really Work?"
 slug: "whats-all-the-fuss-about-nightguards-and-do-they-really-work"
-datePublished: "2024-09-01T05:31:21"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2024-09-01T05:31:21-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Do nightguards really work? Dr. Andy Engel explains how a custom night guard protects your teeth and jaw from grinding — and why it beats a drugstore version."
 featuredImage: "/images/articles/uploads/2024/08/nightguards-for-bruxism-in-bend-or.jpg"
 imageAlt: "A custom nightguard used to protect teeth from grinding and clenching (bruxism) at Living Dental Health in Bend, Oregon."

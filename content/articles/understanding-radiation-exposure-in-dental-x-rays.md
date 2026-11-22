@@ -1,8 +1,8 @@
 ---
 title: "Understanding Radiation Exposure in Dental X-rays"
 slug: "understanding-radiation-exposure-in-dental-x-rays"
-datePublished: "2023-07-03T13:13:34"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2023-07-03T13:13:34-07:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Nervous about radiation from dental X-rays? The dose is remarkably low — far less than everyday background radiation — and digital X-rays cut it further. Here's what to know, in Bend."
 featuredImage: "/images/articles/uploads/2023/07/are-dental-X-rays-dangerous.jpg"
 imageAlt: "A dental X-ray being reviewed, illustrating the low radiation exposure of dental imaging, at Living Dental Health in Bend, Oregon."

@@ -1,8 +1,8 @@
 ---
 title: "Having Surgery Soon? Seeing the Dentist First Can Save Your Life"
 slug: "having-surgery-soon-seeing-the-dentist-first-can-save-your-life"
-datePublished: "2024-03-01T05:00:16"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2024-03-01T05:00:16-08:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Oral health can affect your surgical outcomes. Seeing the dentist before an operation lowers the risk of infection and complications — here's why timing and communication matter."
 featuredImage: "/images/articles/uploads/2024/02/surgery-and-dental-work.jpg"
 imageAlt: "A patient discussing dental care before surgery, illustrating how oral health affects surgical outcomes, at Living Dental Health in Bend, Oregon."

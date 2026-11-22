@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import {
+  oralCancerScreeningFaq as FAQ,
   oralCancerScreeningPageSchema,
   sanitizeJsonLd,
 } from "@/lib/schema";
@@ -11,13 +12,12 @@ import {
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  ...serviceMetadata("/oral-cancer-screening", "Oral Cancer Screening in Bend, Oregon | Living Dental Health", "Routine oral cancer screening at every cleaning at Living Dental Health, Bend Oregon. Painless, one minute, and dramatically improves early outcomes.", "/service-preventive.webp"),
-  alternates: { canonical: "/oral-cancer-screening" },
-  title: "Oral Cancer Screening in Bend, Oregon | Living Dental Health",
-  description:
-    "Routine oral cancer screening at every cleaning at Living Dental Health, Bend Oregon. Painless, one minute, and dramatically improves early outcomes.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/oral-cancer-screening",
+  "Oral Cancer Screening in Bend, Oregon | Living Dental Health",
+  "Routine oral cancer screening at every cleaning at Living Dental Health, Bend Oregon. Painless, one minute, and dramatically improves early outcomes.",
+  "/service-preventive.webp",
+);
 
 const PHASES = [
   {
@@ -63,25 +63,6 @@ const CONCERNS = [
   "Numbness in part of your face or mouth",
   "A bump that bleeds easily and won't go away",
   "Ear pain that comes from one side only",
-];
-
-const FAQ = [
-  {
-    q: "Is oral cancer screening part of a normal dental exam?",
-    a: "Yes. At Living Dental Health, oral cancer screening is part of every routine cleaning and exam. Most patients aren't aware it's happening — it's built into the normal visit.",
-  },
-  {
-    q: "What does the dentist look for during an oral cancer screening?",
-    a: "Dr. Engel and the hygiene team look for sores that haven't healed, white or red patches, lumps or thickening of tissue, unusual asymmetry, and any changes in the lips, tongue, cheeks, palate, throat, or neck. The exam includes both visual inspection and gentle palpation.",
-  },
-  {
-    q: "Does an oral cancer screening hurt?",
-    a: "No. The screening is painless and takes about one to two minutes. It's a visual examination combined with gentle palpation of the tissues in and around the mouth and neck.",
-  },
-  {
-    q: "Who is at higher risk for oral cancer?",
-    a: "Tobacco use of any kind, heavy alcohol use, HPV infection, prolonged sun exposure to the lips, and being over age 40 are all risk factors. That said, oral cancer can occur in patients with no risk factors at all, which is why routine screening matters for everyone.",
-  },
 ];
 
 export default function OralCancerScreeningPage() {

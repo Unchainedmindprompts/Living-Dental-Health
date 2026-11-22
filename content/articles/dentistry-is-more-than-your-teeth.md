@@ -1,8 +1,8 @@
 ---
 title: "Dentistry is More Than Your Teeth"
 slug: "dentistry-is-more-than-your-teeth"
-datePublished: "2022-04-02T21:52:46"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2022-04-02T21:52:46-07:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Dentistry is about more than teeth — the jawbone that supports them, and how conditions like cancer treatment affect your mouth. See why the whole picture matters, from Dr. Andy Engel in Bend."
 featuredImage: "/images/articles/uploads/2022/05/Dentist-helping-patient.jpeg"
 imageAlt: "Dr. Andy Engel helping a patient, illustrating that dentistry is about more than teeth, at Living Dental Health in Bend, Oregon."

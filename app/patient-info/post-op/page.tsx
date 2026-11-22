@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import { postOpPageSchema, sanitizeJsonLd } from "@/lib/schema";
@@ -8,12 +9,12 @@ const SAGE_LABEL = "#9CAF88";
 const WARN = "#B5654A";
 const RULE = "rgba(28,26,23,0.18)";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/patient-info/post-op" },
-  title: "Post-Op Instructions — Living Dental Health, Bend Oregon",
-  description:
-    "Recovery instructions after extractions, implants, and tissue or bone graft surgery at Living Dental Health, Bend Oregon. Questions? Call (541) 550-5311.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/patient-info/post-op",
+  "Post-Op Instructions — Living Dental Health, Bend Oregon",
+  "Recovery instructions after extractions, implants, and tissue or bone graft surgery at Living Dental Health, Bend Oregon. Questions? Call (541) 550-5311.",
+  "/patient-info-hero.webp",
+);
 
 function Callout({
   tone = "sage",

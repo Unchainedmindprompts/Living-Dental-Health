@@ -1,6 +1,6 @@
 ---
 slug: dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile
-datePublished: '2025-03-02T15:22:23'
+datePublished: '2025-03-02T15:22:23-08:00'
 featuredImage: /images/articles/uploads/2025/03/dental-bridge-vs-dental-implant.jpg
 status: enhanced
 articleSection: Dental Implants & Restorative Dentistry
@@ -25,7 +25,7 @@ excerpt: >-
   Compare a dental implant and a bridge for a missing tooth: support, nearby
   teeth, healing, maintenance, and the questions to ask about cost.
 alternativeHeadline: 'Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?'
-dateModified: '2026-09-25T00:00:00'
+dateModified: '2026-09-25T00:00:00-07:00'
 keywords:
   - dental implant vs bridge
   - dental implants vs dental bridges

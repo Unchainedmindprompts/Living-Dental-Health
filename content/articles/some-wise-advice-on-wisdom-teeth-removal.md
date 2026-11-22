@@ -1,8 +1,8 @@
 ---
 title: "Some Wise Advice on Wisdom Teeth Removal"
 slug: "some-wise-advice-on-wisdom-teeth-removal"
-datePublished: "2021-08-17T18:54:14"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2021-08-17T18:54:14-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Most people need their wisdom teeth removed because smaller modern jaws leave little room for them to come in properly. Dr. Andy Engel explains why removal is usually necessary, the best age to have it done, and how he approaches each extraction — with sedation, 3D imaging, and careful timing — in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2021/08/wisdom_teeth.jpg"
 imageAlt: "Wisdom teeth (third molars) at the back of the mouth, evaluated for removal at Living Dental Health in Bend, Oregon."

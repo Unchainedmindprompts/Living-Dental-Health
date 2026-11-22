@@ -1,6 +1,6 @@
 ---
 slug: dental-anxiety-and-sedation-options
-datePublished: '2026-07-21T00:00:00'
+datePublished: '2026-07-21T00:00:00-07:00'
 featuredImage: /images/articles/dental-anxiety-sedation-hero.webp
 imageAlt: >-
   Dr. Andy Engel putting a smiling, relaxed patient at ease in the treatment
@@ -24,7 +24,7 @@ excerpt: >-
   Afraid of the dentist? Learn how a meet and greet, clear communication, and
   carefully selected oral sedation can help at Living Dental Health in Bend.
 alternativeHeadline: 'Dental Anxiety: How to Get Comfortable With a Dentist in Bend'
-dateModified: '2026-09-25T00:00:00'
+dateModified: '2026-09-25T00:00:00-07:00'
 keywords:
   - dental anxiety Bend Oregon
   - dentist for anxious patients Bend

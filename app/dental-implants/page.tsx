@@ -18,7 +18,7 @@ const PAGE_DESCRIPTION =
   "Dr. Andy Engel plans, places, and restores dental implants at Living Dental Health in Bend, Oregon — from consultation and imaging through the final restoration.";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/dental-implants" },
+  alternates: { canonical: "https://livingdentalhealth.com/dental-implants" },
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {

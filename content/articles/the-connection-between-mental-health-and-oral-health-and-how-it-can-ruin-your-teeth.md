@@ -1,8 +1,8 @@
 ---
 title: "The Connection Between Mental Health and Oral Health and How it Can Ruin Your Teeth"
 slug: "the-connection-between-mental-health-and-oral-health-and-how-it-can-ruin-your-teeth"
-datePublished: "2024-02-01T05:00:10"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2024-02-01T05:00:10-08:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Stress often shows up in your mouth as bruxism — clenching and grinding that wears down teeth and triggers headaches. Here's the mind-mouth link, and how Dr. Andy Engel treats the cause."
 featuredImage: "/images/articles/uploads/2024/01/grinding-and-clenching-teeth.jpg"
 imageAlt: "A stressed person clenching their jaw, illustrating how mental health and bruxism affect the teeth, at Living Dental Health in Bend, Oregon."

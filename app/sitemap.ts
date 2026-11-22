@@ -16,8 +16,8 @@ function toDate(iso: string): Date | undefined {
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
-  // Static routes. Homepage carries the trailing slash to match the schema
-  // root (…com/); interior routes have none (Next `trailingSlash: false`).
+  // Static routes. No trailing slashes anywhere (matches Next `trailingSlash: false`,
+  // canonical links, openGraph.url, WebSite.url, WebPage.url, and BreadcrumbList).
   const staticRoutes: Array<[string, number, Entry["changeFrequency"]]> = [
     ["/", 1, "monthly"],
     ["/cosmetic-dentistry", 0.9, "monthly"],
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticEntries: Entry[] = staticRoutes.map(
     ([path, priority, changeFrequency]) => ({
-      url: path === "/" ? `${BASE}/` : `${BASE}${path}`,
+      url: path === "/" ? BASE : `${BASE}${path}`,
       changeFrequency,
       priority,
     })

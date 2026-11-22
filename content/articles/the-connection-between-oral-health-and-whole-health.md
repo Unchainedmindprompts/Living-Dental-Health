@@ -1,8 +1,8 @@
 ---
 title: "The Connection Between Oral Health and Whole Health"
 slug: "the-connection-between-oral-health-and-whole-health"
-datePublished: "2023-02-07T13:15:03"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2023-02-07T13:15:03-08:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "Your mouth is a gateway to your whole body. See how gum disease is linked to heart disease, diabetes, and pregnancy complications — and the simple habits that protect both."
 featuredImage: "/images/articles/uploads/2023/02/gum-disease-facts.jpg"
 imageAlt: "A happy multigenerational family smiling together, reflecting how good oral health supports whole-body health at every age, at Living Dental Health in Bend, Oregon."

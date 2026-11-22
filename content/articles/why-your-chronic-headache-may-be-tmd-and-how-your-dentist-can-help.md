@@ -1,8 +1,8 @@
 ---
 title: "Why Your Chronic Headache May Be TMD and How Your Dentist Can Help"
 slug: "why-your-chronic-headache-may-be-tmd-and-how-your-dentist-can-help"
-datePublished: "2022-11-01T05:08:27"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2022-11-01T05:08:27-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Dentists are known for making beautiful smiles, but did you know that they can sometimes help make your headache disappear? Many chronic headaches have a dental or jaw origin — from clenching, grinding, and a misaligned bite that strains the jaw joint. Here is how Dr. Andy Engel finds and treats the cause."
 featuredImage: "/images/articles/uploads/2022/10/chronic-headaches-and-TMD-treatment-in-bend-or.jpg"
 imageAlt: "A patient with a chronic headache caused by TMD, evaluated by Dr. Andy Engel at Living Dental Health in Bend, Oregon."

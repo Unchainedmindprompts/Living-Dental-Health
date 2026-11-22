@@ -1,8 +1,8 @@
 ---
 title: "You Only Have One Set of Teeth – Keep Them for Life"
 slug: "you-only-have-one-set-of-teeth-keep-them-for-life"
-datePublished: "2022-08-01T00:01:43"
-dateModified: "2026-07-22T00:00:00"
+datePublished: "2022-08-01T00:01:43-07:00"
+dateModified: "2026-07-22T00:00:00-07:00"
 excerpt: "You get one set of adult teeth — here's how to keep them for life. Why small problems snowball, why gum health matters, and the daily habits that protect your smile, in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2022/06/Girl-Smiling-With-Nice-Teeth-1.jpeg"
 imageAlt: "A young woman smiling with healthy teeth, illustrating how to keep your teeth for life, at Living Dental Health in Bend, Oregon."

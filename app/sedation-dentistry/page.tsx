@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import {
+  sedationDentistryFaq as FAQ,
   sedationDentistryPageSchema,
   sanitizeJsonLd,
 } from "@/lib/schema";
@@ -11,13 +12,12 @@ import {
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  ...serviceMetadata("/sedation-dentistry", "Sedation Dentistry in Bend, Oregon | Living Dental Health", "Mild oral Halcion sedation for anxious patients and oral surgery in Bend, Oregon. A calm pace, individual assessment, and a clear recovery plan.", "/sedation-hero.webp"),
-  alternates: { canonical: "/sedation-dentistry" },
-  title: "Sedation Dentistry in Bend, Oregon | Living Dental Health",
-  description:
-    "Mild oral Halcion sedation for anxious patients and oral surgery in Bend, Oregon. A calm pace, individual assessment, and a clear recovery plan.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/sedation-dentistry",
+  "Sedation Dentistry in Bend, Oregon | Living Dental Health",
+  "Mild oral Halcion sedation for anxious patients and oral surgery in Bend, Oregon. A calm pace, individual assessment, and a clear recovery plan.",
+  "/sedation-hero.webp",
+);
 
 // Live phase copy. Andy's personal voice can be woven into these blocks later.
 const PHASES = [
@@ -64,21 +64,6 @@ const CONCERNS = [
   "It's hard for me to sit still for long procedures",
   "I want a calmer experience but I'm not sure I need sedation",
   "I don't want to be 'out' for hours",
-];
-
-const FAQ = [
-  {
-    q: "What is Halcion and how does it work?",
-    a: "Halcion is the brand name for triazolam, a mild oral sedative in the benzodiazepine class. You take it as a pill before your appointment so you arrive already relaxed. You stay conscious and can respond to instructions, but most patients feel calm enough to rest comfortably — many end up taking a cozy nap in the chair.",
-  },
-  {
-    q: "How long does Halcion stay in my system?",
-    a: "The effects and recovery time vary from person to person. Follow Dr. Engel's specific instructions about your medication, supervision, driving, and return to normal activities. Do not assume you are ready to drive simply because it is the next day.",
-  },
-  {
-    q: "Will I need someone to drive me home?",
-    a: "Yes. Because Halcion is active for several hours after the appointment, every patient who takes oral sedation needs a responsible adult to drive them to and from Living Dental Health and stay with them for the rest of the day.",
-  },
 ];
 
 export default function SedationDentistryPage() {

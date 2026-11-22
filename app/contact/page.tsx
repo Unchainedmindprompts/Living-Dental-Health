@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import ContactForm from "@/components/ContactForm";
 import { contactPageSchema, sanitizeJsonLd } from "@/lib/schema";
@@ -9,12 +11,12 @@ const LABEL = CREAM;
 const SOFT = CREAM;
 const RULE = "rgba(245,240,232,0.18)";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/contact" },
-  title: "Contact — Living Dental Health",
-  description:
-    "Phone, email, address, and hours for Living Dental Health in Bend, Oregon — plus a quick form to get in touch.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/contact",
+  "Contact — Living Dental Health",
+  "Phone, email, address, and hours for Living Dental Health in Bend, Oregon — plus a quick form to get in touch.",
+  "/hero-couple-enhanced.jpg",
+);
 
 export default function ContactPage() {
   return (
@@ -33,6 +35,22 @@ export default function ContactPage() {
 
         {/* push content below the fixed utility + main nav (36 + 64 = 100px) */}
         <div className="h-[100px]" aria-hidden />
+
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="mx-auto max-w-[1320px] px-6 pt-4"
+        >
+          <ol className="flex items-center gap-2 font-inter text-[11px] font-light uppercase tracking-widest opacity-80">
+            <li>
+              <Link href="/" className="hover:underline underline-offset-4">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li>Contact</li>
+          </ol>
+        </nav>
 
         {/* HEADER */}
         <section className="mx-auto max-w-[1320px] px-6 pt-12 pb-12 text-center sm:pt-20 sm:pb-14">

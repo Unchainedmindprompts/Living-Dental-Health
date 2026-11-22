@@ -4,12 +4,27 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ServiceCard from "@/components/ServiceCard";
+import { LeafToothMark } from "@/components/SiteFooter";
 import { formatDate, getAllArticles } from "@/lib/articles";
 import type { Metadata } from "next";
 import { homeSchema, homeFaq, sanitizeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "https://livingdentalhealth.com/" },
+  openGraph: {
+    title: "Living Dental Health — Family Dentist in Bend, Oregon",
+    description:
+      "Customized care, with a gentle touch. Dr. Andy Engel, DMD — a private dental studio serving Central Oregonians age 12+ in Bend since 1998.",
+    url: "https://livingdentalhealth.com/",
+    images: ["/hero-couple-enhanced.jpg"],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Living Dental Health — Family Dentist in Bend, Oregon",
+    description: "Customized care, with a gentle touch. Dr. Andy Engel, DMD.",
+    images: ["/hero-couple-enhanced.jpg"],
+  },
 };
 
 const SAGE = "#556649";
@@ -445,60 +460,6 @@ export default function HomePage() {
             })}
           </div>
         </section>
-
-        {/* FOOTER */}
-        <footer className="bg-[#1C1A17] text-cream-soft">
-          <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-14 sm:px-6 sm:py-20 sm:gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
-            <div>
-              <div className="flex items-center gap-3">
-                <LeafToothMark color="var(--sage-soft)" />
-                <span className="font-serif text-[28px] leading-none">
-                  Living Dental Health
-                </span>
-              </div>
-              <p className="mt-5 max-w-[320px] font-serif-italic text-[18px] text-cream-soft/80">
-                Customized care, with a gentle touch — your dentist in Bend.
-              </p>
-            </div>
-
-            <FooterCol
-              title="Visit"
-              lines={[
-                "930 SW Yates Drive",
-                "Bend, OR 97702",
-              ]}
-            />
-            <FooterCol
-              title="Hours"
-              lines={[
-                "Tue–Fri · 8a–5p",
-                "Closed Mon / Sat / Sun",
-              ]}
-            />
-            <FooterCol
-              title="Practice"
-              lines={[
-                "About",
-                "Services",
-                "Smile Gallery",
-                "New Patients",
-                "(541) 550-5311",
-              ]}
-              linkLast
-            />
-          </div>
-
-          <div className="border-t border-cream-soft/15">
-            <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-3 px-6 py-6 text-[12px] text-cream-soft/60 md:flex-row md:items-center">
-              <p>© 2026 Living Dental Health, PLLC</p>
-              <div className="flex gap-6">
-                <a href="/privacy" className="sweep">Privacy</a>
-                <a href="/accessibility" className="sweep">Accessibility</a>
-                <a href="/privacy" className="sweep">HIPAA Notice</a>
-              </div>
-            </div>
-          </div>
-        </footer>
       </main>
     </>
   );
@@ -509,69 +470,5 @@ function Rule() {
     <div className="mx-auto max-w-[1320px] px-6">
       <span className="block h-px w-full bg-rule" />
     </div>
-  );
-}
-
-function FooterCol({
-  title,
-  lines,
-  linkLast,
-}: {
-  title: string;
-  lines: string[];
-  linkLast?: boolean;
-}) {
-  return (
-    <div>
-      <p className="eyebrow mb-4 text-sage-soft">{title}</p>
-      <ul className="space-y-2 text-[14px] text-cream-soft/85">
-        {lines.map((l, i) => {
-          const isPhone = linkLast && i === lines.length - 1;
-          return (
-            <li key={l}>
-              {isPhone ? (
-                <a className="sweep" href="tel:+15415505311">
-                  {l}
-                </a>
-              ) : (
-                title === "Practice" ? <a className="sweep" href={({ About: "/about", Services: "/#services", "Smile Gallery": "/before-and-after", "New Patients": "/patient-info" } as Record<string, string>)[l]}>{l}</a> : <span>{l}</span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
-function LeafToothMark({
-  color = "var(--sage)",
-  size = 22,
-}: {
-  color?: string;
-  size?: number;
-}) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 22 22"
-      fill="none"
-      aria-hidden
-      className="shrink-0"
-    >
-      <path
-        d="M11 2c2.5 0 4.5 2 4.5 4.5 0 2-1 3.5-1 5.5 0 1.6.6 3 .6 4.5 0 1.4-.9 2.5-1.9 2.5-1 0-1.7-1.1-2.2-2.5-.5 1.4-1.2 2.5-2.2 2.5-1 0-1.9-1.1-1.9-2.5 0-1.5.6-2.9.6-4.5 0-2-1-3.5-1-5.5C6.5 4 8.5 2 11 2Z"
-        stroke={color}
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M11 7c1 1.5 1 3 0 4.5"
-        stroke={color}
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }

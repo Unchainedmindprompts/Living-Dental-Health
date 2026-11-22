@@ -1,8 +1,8 @@
 ---
 title: "Three Tips for Saving Money on Your Health and Dental Expenses"
 slug: "three-tips-for-saving-money-on-your-health-and-dental-expenses"
-datePublished: "2022-12-01T05:04:35"
-dateModified: "2022-11-22T20:09:00"
+datePublished: "2022-12-01T05:04:35-08:00"
+dateModified: "2022-12-01T05:04:35-08:00"
 excerpt: "It is the most wonderful time of the year. It is the time of year for enjoying egg nog and candy canes and snuggling up by the fire. It is also time to make healthcare plans for the year ahead. Insurance is downright expensive, and the final quarter of the year is your last opportunity"
 featuredImage: "/images/articles/uploads/2022/11/money-saving-tips-for-dental-care.jpg"
 status: "migrated-as-is"

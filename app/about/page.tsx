@@ -1,18 +1,21 @@
 import CareEvidence from "@/components/CareEvidence";
 import { withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import { aboutPageSchema, sanitizeJsonLd } from "@/lib/schema";
 
 const SAGE = "#6B7C5C";
+const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
-  title: "Meet Dr. Andy Engel — Living Dental Health",
-  description:
-    "Dr. Andrew W. Engel DMD, founder of Living Dental Health in Bend, Oregon. OHSU graduate with 28 years caring for Bend families and complex cases.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/about",
+  "Meet Dr. Andy Engel — Living Dental Health",
+  "Dr. Andrew W. Engel DMD, founder of Living Dental Health in Bend, Oregon. OHSU graduate with 28 years caring for Bend families and complex cases.",
+  "/dr-andy.png",
+);
 
 const CREDENTIALS = [
   { label: "Doctor of Dental Medicine", detail: "OHSU, 1998" },
@@ -56,6 +59,24 @@ export default function AboutPage() {
       >
         <Nav />
         <div className="h-[100px]" aria-hidden />
+
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="mx-auto max-w-[1320px] px-6 pt-4"
+        >
+          <ol className="flex items-center gap-2 font-inter text-[11px] font-light uppercase tracking-widest text-warm-gray">
+            <li>
+              <Link href="/" className="transition-colors hover:text-charcoal">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden style={{ color: SAGE_LABEL }}>
+              /
+            </li>
+            <li style={{ color: SAGE }}>Meet Dr. Engel</li>
+          </ol>
+        </nav>
 
       {/* HEADER */}
       <section className="mx-auto max-w-[1320px] px-6 pt-10 pb-10 text-center sm:pt-20 sm:pb-16">

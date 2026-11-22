@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
@@ -7,12 +8,12 @@ import { teamPageSchema, sanitizeJsonLd } from "@/lib/schema";
 const SAGE = "#6B7C5C";
 const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/team" },
-  title: "Meet the Team — Living Dental Health, Bend Oregon",
-  description:
-    "Meet Dr. Andy Engel and the Living Dental Health team in Bend, Oregon. 28 years of personalized care from a team that knows every patient by name.",
-};
+export const metadata: Metadata = serviceMetadata(
+  "/team",
+  "Meet the Team — Living Dental Health, Bend Oregon",
+  "Meet Dr. Andy Engel and the Living Dental Health team in Bend, Oregon. 28 years of personalized care from a team that knows every patient by name.",
+  "/team.webp",
+);
 
 const TEAM: {
   name: string;

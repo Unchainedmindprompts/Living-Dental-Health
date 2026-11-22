@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "node scripts/test-contact.mjs && node scripts/schema-guard.mjs",
     "schema-guard": "node scripts/schema-guard.mjs",
     "prebuild": "node scripts/schema-guard.mjs",
+    "postbuild": "node scripts/postbuild-schema-audit.mjs",
     "prepare": "husky"
   },
   "dependencies": {

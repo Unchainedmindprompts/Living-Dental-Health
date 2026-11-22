@@ -1,17 +1,42 @@
 import Nav from "@/components/Nav";
 import Link from "next/link";
 import { serviceMetadata } from "@/lib/metadata";
+import { accessibilityPageSchema, sanitizeJsonLd } from "@/lib/schema";
+
 export const metadata = serviceMetadata(
   "/accessibility",
   "Website Accessibility | Living Dental Health",
   "Contact Living Dental Health if you need help using this website or accessing practice information.",
-  "/hero-couple.webp",
+  "/hero-couple-enhanced.jpg",
 );
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(sanitizeJsonLd(accessibilityPageSchema)),
+        }}
+      />
       <Nav />
-      <main className="min-h-screen bg-cream px-6 pb-24 pt-[140px] text-charcoal">
+      <main className="min-h-screen bg-cream px-6 pb-24 pt-[100px] text-charcoal">
+        <nav
+          aria-label="Breadcrumb"
+          className="mx-auto max-w-[760px] pt-4 pb-8"
+        >
+          <ol className="flex items-center gap-2 font-inter text-[11px] font-light uppercase tracking-widest text-warm-gray">
+            <li>
+              <Link href="/" className="transition-colors hover:text-charcoal">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden className="text-sage">
+              /
+            </li>
+            <li className="text-sage">Website Accessibility</li>
+          </ol>
+        </nav>
         <div className="mx-auto max-w-[760px]">
           <h1 className="font-serif text-[44px]">Website accessibility</h1>
           <p className="mt-6 leading-relaxed">

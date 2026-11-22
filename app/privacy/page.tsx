@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { serviceMetadata } from "@/lib/metadata";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import { privacyPageSchema, sanitizeJsonLd } from "@/lib/schema";
 
 const SAGE = "#6B7C5C";
+const SAGE_LABEL = "#9CAF88";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Living Dental Health, Bend Oregon",
-  description:
-    "How Living Dental Health collects, uses, and protects patient information.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = serviceMetadata(
+  "/privacy",
+  "Privacy Policy — Living Dental Health, Bend Oregon",
+  "How Living Dental Health collects, uses, and protects patient information.",
+  "/hero-couple-enhanced.jpg",
+);
 
 const h2 =
   "mt-10 font-serif text-[24px] leading-tight text-charcoal sm:text-[28px]";
@@ -33,6 +36,23 @@ export default function PrivacyPage() {
       >
         <Nav />
         <div className="h-[100px]" aria-hidden />
+
+        <nav
+          aria-label="Breadcrumb"
+          className="mx-auto max-w-[820px] px-6 pt-4"
+        >
+          <ol className="flex items-center gap-2 font-inter text-[11px] font-light uppercase tracking-widest text-warm-gray">
+            <li>
+              <Link href="/" className="transition-colors hover:text-charcoal">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden style={{ color: SAGE_LABEL }}>
+              /
+            </li>
+            <li style={{ color: SAGE }}>Privacy Policy</li>
+          </ol>
+        </nav>
 
         <section className="mx-auto max-w-[820px] px-6 pt-10 pb-24 sm:pt-16">
           <p

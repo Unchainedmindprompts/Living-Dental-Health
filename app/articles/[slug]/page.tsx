@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
-import { articlePostSchema, sanitizeJsonLd } from "@/lib/schema";
+import { articlePostSchema, sanitizeJsonLd, toPacificIso8601 } from "@/lib/schema";
 import { formatDate, getArticle, getArticleSlugs } from "@/lib/articles";
 
 const SAGE = "#556649";
@@ -23,6 +23,15 @@ export function generateMetadata({
   if (!article) return {};
   const { meta } = article;
   const url = `https://livingdentalhealth.com/articles/${meta.slug}`;
+  const publishedTime = toPacificIso8601(meta.datePublished);
+  const rawModified = toPacificIso8601(meta.dateModified || meta.datePublished);
+  const modifiedTime =
+    new Date(rawModified) < new Date(publishedTime) ? publishedTime : rawModified;
+  const imageUrl = meta.featuredImage
+    ? meta.featuredImage.startsWith("http")
+      ? meta.featuredImage
+      : `https://livingdentalhealth.com${meta.featuredImage}`
+    : undefined;
   return {
     title: `${meta.seoTitle || meta.title} | Living Dental Health`,
     description: meta.excerpt,
@@ -32,13 +41,15 @@ export function generateMetadata({
       title: meta.title,
       description: meta.excerpt,
       url,
-      images: meta.featuredImage ? [meta.featuredImage] : undefined,
+      publishedTime,
+      modifiedTime,
+      images: imageUrl ? [imageUrl] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.excerpt,
-      images: meta.featuredImage ? [meta.featuredImage] : undefined,
+      images: imageUrl ? [imageUrl] : undefined,
     },
   };
 }
@@ -102,19 +113,27 @@ export default function ArticlePage({
                 Articles
               </Link>
             </li>
+            <li aria-hidden style={{ color: SAGE_LABEL }}>
+              /
+            </li>
+            <li style={{ color: SAGE }}>{meta.title}</li>
           </ol>
         </nav>
 
         {/* HEADER */}
         <header className="mx-auto max-w-[760px] px-6 pt-8 sm:pt-10">
-          <p className="eyebrow">{formatDate(meta.datePublished)}</p>
+          <p className="eyebrow">
+            <time dateTime={toPacificIso8601(meta.datePublished)}>
+              {formatDate(meta.datePublished)}
+            </time>
+          </p>
           <h1 className="mt-4 font-serif text-[34px] leading-[1.08] text-charcoal sm:text-[46px] md:text-[52px]">
             {meta.title}
           </h1>
           <p className="mt-4 font-inter text-[13px] leading-relaxed text-charcoal-soft">
             Living Dental Health · <Link href="/about" className="underline underline-offset-4">About Dr. Andy Engel</Link>
             {meta.dateModified.slice(0, 10) > meta.datePublished.slice(0, 10) ? (
-              <> · Updated <time dateTime={meta.dateModified}>{formatDate(meta.dateModified)}</time></>
+              <> · Updated <time dateTime={toPacificIso8601(meta.dateModified)}>{formatDate(meta.dateModified)}</time></>
             ) : null}
           </p>
         </header>

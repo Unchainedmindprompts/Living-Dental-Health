@@ -19,7 +19,7 @@ const HERO_IMAGE_ALT =
   "Dr. Andy Engel in conversation with a patient at Living Dental Health in Bend, Oregon";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/dental-extractions" },
+  alternates: { canonical: "https://livingdentalhealth.com/dental-extractions" },
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {

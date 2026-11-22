@@ -1,8 +1,8 @@
 ---
 title: "Gaps are Meant for Pumpkins, Not Your Smile"
 slug: "gaps-are-meant-for-pumpkins-not-your-smile"
-datePublished: "2023-10-01T04:00:03"
-dateModified: "2026-07-21T00:00:00"
+datePublished: "2023-10-01T04:00:03-07:00"
+dateModified: "2026-07-21T00:00:00-07:00"
 excerpt: "Gaps between teeth are more than a cosmetic quirk — they can affect your bite, gums, and chewing. Dr. Andy Engel explains the risks and how a smile makeover closes them."
 featuredImage: "/images/articles/uploads/2023/09/teeth-gaps-repair-in-bend-oregon.jpg"
 imageAlt: "A smile with a gap between the front teeth, addressed with smile makeover options at Living Dental Health in Bend, Oregon."
