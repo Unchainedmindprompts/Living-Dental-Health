@@ -1,8 +1,8 @@
 ---
 title: "The Benefits of Cosmetic Dentistry and How it Can Improve Your Smile and Confidence"
 slug: "the-benefits-of-cosmetic-dentistry-and-how-it-can-improve-your-smile-and-confidence"
-datePublished: "2024-01-11T15:01:21-08:00"
-dateModified: "2026-09-30T00:00:00-07:00"
+datePublished: "2024-01-11T12:00:00Z"
+dateModified: "2026-09-30T12:00:00Z"
 excerpt: "Smiling releases endorphins that ease stress and can give your immune system a boost — but the biggest benefit of cosmetic dentistry is confidence. How whitening, veneers, bonding, and smile design improve not just your smile, but your oral health and how others see you, with Dr. Andy Engel in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2024/01/cosmetic-dentistry-in-bend-oregon.jpg"
 imageAlt: "A confident, natural smile after cosmetic dentistry with Dr. Andy Engel at Living Dental Health in Bend, Oregon."

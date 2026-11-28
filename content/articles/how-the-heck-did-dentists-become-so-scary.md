@@ -1,8 +1,8 @@
 ---
 title: "How the Heck Did Dentists Become So Scary?"
 slug: "how-the-heck-did-dentists-become-so-scary"
-datePublished: "2022-10-01T05:00:10-07:00"
-dateModified: "2026-07-21T00:00:00-07:00"
+datePublished: "2022-10-01T12:00:00Z"
+dateModified: "2026-07-21T12:00:00Z"
 excerpt: "Why do so many people fear the dentist? A look at where that fear comes from — and how finding a dentist who takes the time to know you changes the whole experience."
 featuredImage: "/images/articles/uploads/2022/09/dental-anxiety-4.png"
 status: "enhanced"

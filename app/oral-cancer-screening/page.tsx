@@ -6,11 +6,11 @@ import Nav from "@/components/Nav";
 import {
   oralCancerScreeningFaq as FAQ,
   oralCancerScreeningPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/oral-cancer-screening",
@@ -71,9 +71,7 @@ export default function OralCancerScreeningPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            sanitizeJsonLd(oralCancerScreeningPageSchema)
-          ),
+          __html: serializeJsonLd(oralCancerScreeningPageSchema),
         }}
       />
       <main

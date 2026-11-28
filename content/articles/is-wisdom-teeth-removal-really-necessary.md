@@ -1,8 +1,8 @@
 ---
 title: "Is Wisdom Teeth Removal Really Necessary?"
 slug: "is-wisdom-teeth-removal-really-necessary"
-datePublished: "2023-09-01T01:00:28-07:00"
-dateModified: "2026-07-21T00:00:00-07:00"
+datePublished: "2023-09-01T12:00:00Z"
+dateModified: "2026-07-21T12:00:00Z"
 excerpt: "Wisdom teeth do not always need to be removed, but for many people they cause crowding, infection risk, cavities, or impaction. Dr. Andy Engel explains when wisdom teeth removal is recommended, why timing matters, and what patients in Bend can expect."
 featuredImage: "/images/articles/uploads/2023/08/wisdom-teeth-removal-in-bend-Oregon.jpg"
 imageAlt: "A dental X-ray showing wisdom teeth being evaluated for removal by Dr. Andy Engel at Living Dental Health in Bend, Oregon."

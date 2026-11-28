@@ -1,14 +1,12 @@
 import CareEvidence from "@/components/CareEvidence";
-import { withCareEvidence } from "@/lib/schema";
+import { aboutPageSchema, serializeJsonLd, withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { aboutPageSchema, sanitizeJsonLd } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/about",
@@ -17,7 +15,7 @@ export const metadata: Metadata = serviceMetadata(
   "/dr-andy.png",
 );
 
-const CREDENTIALS = [
+const CREDENTIALS: Array<{ label: string; detail: string; href?: string }> = [
   { label: "Doctor of Dental Medicine", detail: "OHSU, 1998" },
   {
     label: "Bachelor of Science",
@@ -39,9 +37,14 @@ const CREDENTIALS = [
     label: "Advanced training",
     detail: "Cosmetic Smile Design",
   },
-  { label: "Founder", detail: "Living Dental Health" },
+  { label: "Founder", detail: "Living Dental Health, PLLC" },
   { label: "Practice", detail: "28 years in Bend, since 1998" },
   { label: "New patients", detail: "Accepting ages 12 and up" },
+  {
+    label: "Provider & Practice NPI",
+    detail: "Dr. Engel NPI 1417943010 · Practice NPI 1700144870",
+    href: "https://npiregistry.cms.hhs.gov/provider-view/1417943010",
+  },
 ];
 
 export default function AboutPage() {
@@ -50,7 +53,7 @@ export default function AboutPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(withCareEvidence(aboutPageSchema, "about"))),
+          __html: serializeJsonLd(withCareEvidence(aboutPageSchema, "about")),
         }}
       />
       <main
@@ -71,7 +74,7 @@ export default function AboutPage() {
                 Home
               </Link>
             </li>
-            <li aria-hidden style={{ color: SAGE_LABEL }}>
+            <li aria-hidden style={{ color: SAGE }}>
               /
             </li>
             <li style={{ color: SAGE }}>Meet Dr. Engel</li>
@@ -212,7 +215,18 @@ export default function AboutPage() {
                   {c.label}
                 </dt>
                 <dd className="mt-2 font-inter text-[14px] font-light text-warm-gray sm:text-[15px]">
-                  {c.detail}
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline transition-colors hover:text-charcoal"
+                    >
+                      {c.detail}
+                    </a>
+                  ) : (
+                    c.detail
+                  )}
                 </dd>
               </div>
             ))}

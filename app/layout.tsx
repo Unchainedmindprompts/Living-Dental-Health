@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Living Dental Health — Family Dentist in Bend, Oregon",
     description:
       "Customized care, with a gentle touch. Dr. Andy Engel, DMD — a private dental studio in Bend since 1998.",
-    url: "https://livingdentalhealth.com/",
+    url: "https://livingdentalhealth.com",
     images: ["/hero-couple-enhanced.jpg"],
     type: "website",
   },

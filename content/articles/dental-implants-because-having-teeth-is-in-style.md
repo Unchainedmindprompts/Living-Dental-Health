@@ -1,8 +1,8 @@
 ---
 title: "Dental Implants – Because Having Teeth is in Style"
 slug: "dental-implants-because-having-teeth-is-in-style"
-datePublished: "2023-08-01T03:00:00-07:00"
-dateModified: "2026-09-30T00:00:00-07:00"
+datePublished: "2023-08-01T12:00:00Z"
+dateModified: "2026-09-30T12:00:00Z"
 excerpt: "I remember going into my grandparent’s bathroom as a child and seeing their dentures soaking at night. Dentures were the norm until advancements in dentistry proved there was a longer-lasting and functional treatment available for missing teeth – dental implants. What is a Dental Implant? The majority of dental implants are made of medical-grade titanium."
 featuredImage: "/images/articles/uploads/2021/10/home-surgery.jpg"
 status: "enhanced"

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { postOpPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { postOpPageSchema, serializeJsonLd } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 const WARN = "#B5654A";
 const RULE = "rgba(28,26,23,0.18)";
 
@@ -140,7 +140,7 @@ export default function PostOpPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(postOpPageSchema)),
+          __html: serializeJsonLd(postOpPageSchema),
         }}
       />
       <main

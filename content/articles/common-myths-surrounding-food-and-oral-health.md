@@ -1,8 +1,8 @@
 ---
 title: "Common Myths Surrounding Food and Oral Health"
 slug: "common-myths-surrounding-food-and-oral-health"
-datePublished: "2022-03-03T21:46:04-08:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2022-03-03T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Does sugar really cause cavities? Is lemon water good for your teeth? Does oil pulling work? Dr. Andy Engel sorts five common food-and-teeth myths from facts, in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2022/05/Dentist-checking-teeth.jpeg"
 imageAlt: "A dentist checking a patient's teeth, illustrating common myths about food and oral health, at Living Dental Health in Bend, Oregon."

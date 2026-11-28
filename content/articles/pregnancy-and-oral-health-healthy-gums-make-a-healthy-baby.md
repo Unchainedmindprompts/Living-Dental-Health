@@ -1,8 +1,8 @@
 ---
 title: "Pregnancy and Oral Health: Healthy Gums Make a Healthy Baby"
 slug: "pregnancy-and-oral-health-healthy-gums-make-a-healthy-baby"
-datePublished: "2025-01-02T05:03:03-08:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2025-01-02T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Pregnancy hormones make gums more prone to inflammation, and gum disease is linked to preterm birth. Here's how expecting moms protect their gums — and their baby — in Bend, Oregon."
 featuredImage: "/images/articles/uploads/2024/12/pregnancy-and-oral-health.jpg"
 imageAlt: "A pregnant woman smiling, illustrating the connection between pregnancy, oral health, and a healthy baby, at Living Dental Health in Bend, Oregon."

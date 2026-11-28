@@ -1,6 +1,6 @@
 ---
 slug: choosing-a-new-dentist-doesnt-have-to-be-a-chore-learn-what-to-look-for
-datePublished: '2023-06-02T17:40:17-07:00'
+datePublished: '2023-06-02T12:00:00Z'
 featuredImage: /images/articles/uploads/2023/06/how-to-find-a-new-dentist-in-bend-oregon.jpg
 imageAlt: >-
   A patient meeting a new dentist in Bend, Oregon, illustrating what to look for
@@ -21,7 +21,7 @@ excerpt: >-
   Looking for a new dentist in Bend? Compare services, experience,
   communication, appointment access, and costs before choosing a dental home.
 alternativeHeadline: 'How to Choose a Dentist in Bend, Oregon'
-dateModified: '2026-09-25T00:00:00-07:00'
+dateModified: '2026-09-25T12:00:00Z'
 keywords:
   - how to choose a dentist
   - dentist Bend Oregon

@@ -1,8 +1,8 @@
 ---
 title: "Why Not All Dentists Are Created Equal"
 slug: "why-not-all-dentists-are-created-equal"
-datePublished: "2021-03-31T15:54:17-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2021-03-31T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Not all dentists are alike — training, technology, and philosophy vary widely. Here's what sets Dr. Andy Engel and Living Dental Health apart, and how to choose the right dentist in Bend."
 featuredImage: "/images/articles/uploads/2021/08/iStock-1252359228.jpg"
 imageAlt: "A dental team reviewing a patient's panoramic X-ray in a treatment room, at Living Dental Health in Bend, Oregon."

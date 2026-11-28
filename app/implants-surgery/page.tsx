@@ -6,11 +6,11 @@ import Nav from "@/components/Nav";
 import {
   implantsSurgeryFaq as FAQ,
   implantsSurgeryPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/implants-surgery",
@@ -27,9 +27,6 @@ const SERVICES = [
       "A dental implant is the closest thing dentistry has to a natural tooth. A titanium post is placed directly into the jawbone, fuses with the bone over time, and supports a custom crown that looks and functions like the real thing. Dr. Engel places and restores implants entirely in-house — from the initial consultation through the final crown. Single tooth or full arch, the process stays with one doctor who knows your case.",
     detail:
       "single → full arch · placed and restored in-house · titanium post · custom crown",
-    image: "/surgery-implants.webp",
-    imageAlt:
-      "Patient smiling after dental implant at Living Dental Health Bend Oregon",
   },
   {
     id: "bone-grafting",
@@ -38,9 +35,6 @@ const SERVICES = [
       "Successful implants require adequate bone density. When bone loss has occurred — through tooth loss, gum disease, or time — grafting rebuilds the foundation before implant placement. Unlike most general dentists in Central Oregon, Dr. Engel performs bone and tissue grafting himself. No separate specialist, no additional referral, no starting over with someone who doesn’t know your history.",
     detail:
       "in-house · implant prep · bone and tissue · advanced training OHSU",
-    image: "/surgery-bone-grafting.webp",
-    imageAlt:
-      "Dr. Andy Engel performing bone grafting procedure at Living Dental Health Bend Oregon",
   },
   {
     id: "wisdom-teeth",
@@ -49,9 +43,6 @@ const SERVICES = [
       "Wisdom teeth removal is one of the most common surgical procedures Dr. Engel performs. Whether one tooth or all four, impacted or straightforward, extractions are handled in-office under local anesthesia. Patients are seen promptly and given clear post-op instructions so recovery is as smooth as possible.",
     detail:
       "local anesthesia · single or all four · impacted and straightforward · post-op care included",
-    image: "/surgery-wisdom-teeth.webp",
-    imageAlt:
-      "Dental team member welcoming patient at Living Dental Health Bend Oregon",
   },
   {
     id: "extractions",
@@ -60,9 +51,6 @@ const SERVICES = [
       "When a tooth cannot be saved, removal is sometimes the healthiest option. Dr. Engel performs extractions with the same care and precision as any procedure in his practice — and always discusses replacement options, including implants, at the time of extraction so patients leave with a clear plan forward.",
     detail:
       "gentle technique · same-day planning · implant discussion included · local anesthesia",
-    image: "/surgery-extractions.webp",
-    imageAlt:
-      "Dr. Andy Engel consulting with patient at Living Dental Health Bend Oregon",
   },
   {
     id: "cbct-imaging",
@@ -71,9 +59,6 @@ const SERVICES = [
       "Most general dentists rely on two-dimensional panoramic X-rays and refer patients out for 3D imaging. Living Dental Health performs cone-beam CT (CBCT) in-house — a true three-dimensional view of the teeth, jaw, sinuses, and surrounding structures. CBCT lets Dr. Engel plan implant placement to the millimeter, evaluate bone density before grafting, locate impacted wisdom teeth precisely, and catch problems a flat image would miss. Same visit, no second appointment, no referral.",
     detail:
       "in-house 3D imaging · implant planning to the millimeter · used for grafting and wisdom teeth · most dentists refer out",
-    image: "/surgery-implants.webp",
-    imageAlt:
-      "CBCT 3D dental imaging at Living Dental Health Bend Oregon",
   },
 ];
 
@@ -83,7 +68,7 @@ export default function ImplantsSurgeryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(implantsSurgeryPageSchema)),
+          __html: serializeJsonLd(implantsSurgeryPageSchema),
         }}
       />
       <main

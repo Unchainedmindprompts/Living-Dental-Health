@@ -5,10 +5,10 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { cosmeticDentistryFaq, cosmeticDentistryPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { cosmeticDentistryFaq, cosmeticDentistryPageSchema, serializeJsonLd } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/cosmetic-dentistry",
@@ -25,8 +25,6 @@ const SERVICES = [
       "Veneers are ultra-thin porcelain shells custom-crafted to cover the front surface of your teeth. They can improve the appearance of chipped, discolored, uneven, or spaced teeth. Dr. Engel designs each veneer to complement your facial features and natural tooth color. The result looks like your best smile, not someone else’s.",
     detail:
       "custom crafted · porcelain · tailored to your smile",
-    imageAlt:
-      "Patient smiling with porcelain veneers at Living Dental Health Bend Oregon",
   },
   {
     id: "bonding",
@@ -35,8 +33,6 @@ const SERVICES = [
       "Bonding is an alternative to veneers for teeth that are chipped, cracked, discolored, or misaligned. A tooth-colored resin is applied and sculpted directly onto the tooth, then polished to a natural finish — often in a single visit. Mercury-free, conservative, and effective for targeted cosmetic corrections.",
     detail:
       "single visit · mercury-free · tooth-colored resin · conservative option",
-    imageAlt:
-      "Patient after dental bonding treatment at Living Dental Health Bend Oregon",
   },
   {
     id: "clearcorrect",
@@ -45,8 +41,6 @@ const SERVICES = [
       "Dr. Engel has provided clear aligner therapy since 2001 and is a certified ClearCorrect provider. ClearCorrect uses a series of custom-fitted, removable aligners to gradually shift teeth without metal brackets or wires. Patients remove them for meals and wear them as directed throughout the day. Dr. Engel plans and manages the entire process in-house.",
     detail:
       "clear aligner therapy since 2001 · certified provider · removable · individualized timing · in-house",
-    imageAlt:
-      "Patient holding ClearCorrect clear aligners at Living Dental Health Bend Oregon",
   },
   {
     id: "smile-design",
@@ -55,8 +49,6 @@ const SERVICES = [
       "Dr. Engel has practiced cosmetic dentistry since 1999. Smile design is the planning process behind a complete cosmetic transformation. Before any procedure begins, he evaluates your teeth, gums, bite, and facial proportions to map out a result that works harmoniously. It may combine whitening, veneers, bonding, crowns, or ClearCorrect into a single coordinated plan. He won’t recommend a single procedure until he fully understands what you want and what will actually work for your face.",
     detail:
       "comprehensive planning · multi-treatment · customized · consultation required",
-    imageAlt:
-      "Dr. Andy Engel planning a smile design with a patient at Living Dental Health Bend Oregon",
   },
   {
     id: "whitening",
@@ -65,8 +57,6 @@ const SERVICES = [
       "Professional whitening and custom bleaching options can help brighten natural teeth. Dr. Engel considers your goals, sensitivity, and existing dental work before recommending a plan. Results vary, and whitening does not change the color of crowns, veneers, or tooth-colored fillings.",
     detail:
       "custom bleaching · individualized planning · professional guidance",
-    imageAlt:
-      "Patient with a brighter smile after professional teeth whitening at Living Dental Health Bend Oregon",
   },
   {
     id: "reconstruction",
@@ -75,8 +65,6 @@ const SERVICES = [
       "Full mouth reconstruction addresses both function and aesthetics at the highest level of complexity. For patients with significant damage, bone loss, missing teeth, or severe bite issues, Dr. Engel draws on his advanced OHSU training to rebuild the entire mouth — structurally and cosmetically. Procedures may include implants, bone grafting, crowns, veneers, and orthodontia, all coordinated by one doctor who knows your full history. The combination and sequence depend on your examination and treatment goals.",
     detail:
       "advanced OHSU training · in-house grafting · implants and crowns · individualized treatment planning",
-    imageAlt:
-      "Patient after full mouth reconstruction at Living Dental Health Bend Oregon",
   },
 ];
 
@@ -96,7 +84,7 @@ export default function CosmeticDentistryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(withCareEvidence(cosmeticDentistryPageSchema, "cosmetic"))),
+          __html: serializeJsonLd(withCareEvidence(cosmeticDentistryPageSchema, "cosmetic")),
         }}
       />
       <main

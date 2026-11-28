@@ -96,16 +96,24 @@ function dropLeadingFeaturedImage(content: string, featured: string): string {
   return content;
 }
 
-export function getArticle(
+export function getArticleMarkdown(
   slug: string
-): { meta: ArticleMeta; html: string } | null {
+): { meta: ArticleMeta; markdown: string } | null {
   const file = path.join(ARTICLES_DIR, `${slug}.md`);
   if (!fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   const meta = metaFrom(slug, data);
-  const body = dropLeadingFeaturedImage(content, meta.featuredImage);
-  const html = marked.parse(body, { async: false }) as string;
-  return { meta, html };
+  const markdown = dropLeadingFeaturedImage(content, meta.featuredImage).trim();
+  return { meta, markdown };
+}
+
+export function getArticle(
+  slug: string
+): { meta: ArticleMeta; html: string } | null {
+  const parsed = getArticleMarkdown(slug);
+  if (!parsed) return null;
+  const html = marked.parse(parsed.markdown, { async: false }) as string;
+  return { meta: parsed.meta, html };
 }
 
 const MONTHS = [

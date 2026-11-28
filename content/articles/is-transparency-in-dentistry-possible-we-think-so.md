@@ -1,8 +1,8 @@
 ---
 title: "Is Transparency in Dentistry Possible? We Think So."
 slug: "is-transparency-in-dentistry-possible-we-think-so"
-datePublished: "2022-08-12T16:24:56-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2022-08-12T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Is transparency in dentistry possible? At Living Dental Health it's the goal — honest communication, respect for your time, and no surprise bills. Here's what that looks like, in Bend."
 featuredImage: "/images/articles/uploads/2022/08/good-communication-in-dentistry-in-bend-oregon.png"
 imageAlt: "A dentist communicating openly with a patient about care and costs, illustrating transparency in dentistry, at Living Dental Health in Bend, Oregon."

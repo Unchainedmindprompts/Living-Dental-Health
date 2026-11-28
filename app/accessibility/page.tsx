@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import Link from "next/link";
 import { serviceMetadata } from "@/lib/metadata";
-import { accessibilityPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { accessibilityPageSchema, serializeJsonLd } from "@/lib/schema";
 
 export const metadata = serviceMetadata(
   "/accessibility",
@@ -16,7 +16,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(accessibilityPageSchema)),
+          __html: serializeJsonLd(accessibilityPageSchema),
         }}
       />
       <Nav />

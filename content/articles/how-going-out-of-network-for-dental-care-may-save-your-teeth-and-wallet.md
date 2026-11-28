@@ -1,8 +1,8 @@
 ---
 title: "How Going Out-of-Network for Dental Care May Save Your Teeth and Wallet"
 slug: "how-going-out-of-network-for-dental-care-may-save-your-teeth-and-wallet"
-datePublished: "2021-05-26T10:20:44-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2021-05-26T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "In-network isn't always better. Learn how out-of-network dental care works, why cheaper plans can mean lower-quality treatment, and how to protect your teeth and your wallet, in Bend."
 featuredImage: "/images/articles/uploads/2021/08/mother-daughter.jpg"
 imageAlt: "A mother and daughter smiling, illustrating how choosing out-of-network dental care can protect your teeth and wallet, at Living Dental Health in Bend, Oregon."

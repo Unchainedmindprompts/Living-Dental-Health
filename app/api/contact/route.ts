@@ -1,16 +1,10 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { validateInquiry } from "@/lib/inquiry-validation";
 
 export const runtime = "nodejs";
 const MAX_BYTES = 16_384;
-const limits = {
-  name: 100,
-  email: 254,
-  phone: 40,
-  message: 3000,
-  website: 200,
-};
-type ContactPayload = Record<keyof typeof limits, string>;
+
 const failure = (error: string, status: number) =>
   NextResponse.json({ error }, { status });
 const unavailable =
@@ -54,23 +48,12 @@ export async function POST(req: Request) {
   } catch {
     return failure("Invalid JSON.", 400);
   }
-  if (!input || typeof input !== "object" || Array.isArray(input))
-    return failure("Invalid request.", 400);
-  const body = {} as ContactPayload;
-  for (const [key, limit] of Object.entries(limits)) {
-    const value = (input as Record<string, unknown>)[key] ?? "";
-    if (typeof value !== "string" || value.length > limit)
-      return failure("Please check your form fields.", 422);
-    body[key as keyof ContactPayload] = value.trim();
+
+  const validated = validateInquiry(input);
+  if (!validated.ok) {
+    return failure(validated.error, validated.status);
   }
-  const { name, email, phone, message, website } = body;
-  if (website)
-    return failure("Unable to submit this request. Please call us.", 422);
-  if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    /[\r\n]/.test(name + email + phone)
-  )
-    return failure("A valid email address is required.", 422);
+  const { name, email, phone, message } = validated.data;
 
   // Never log patient contact details or report success without a delivery transport.
   const apiKey = process.env.RESEND_API_KEY;
@@ -81,17 +64,17 @@ export async function POST(req: Request) {
         process.env.CONTACT_FROM_EMAIL ||
         "Living Dental Health <noreply@livingdentalhealth.com>",
       to: [process.env.CONTACT_TO_EMAIL || "info@livingdentalhealth.com"],
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject: "New website appointment request",
       text: [
-        `Name: ${name || "(not provided)"}`,
-        `Email: ${email}`,
+        `Name: ${name}`,
+        `Email: ${email || "(not provided — phone callback requested)"}`,
         `Phone: ${phone || "(not provided)"}`,
         "",
         "Message:",
         message || "(no message)",
       ].join("\n"),
-      html: `<h2>New website appointment request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Message:</strong><br>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
+      html: `<h2>New website appointment request</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email || "(not provided — phone callback requested)")}</p><p><strong>Phone:</strong> ${escapeHtml(phone || "(not provided)")}</p><p><strong>Message:</strong><br>${escapeHtml(message || "(no message)").replace(/\n/g, "<br>")}</p>`,
     });
     if (error || !data?.id) return failure(unavailable, 502);
     return NextResponse.json({ ok: true });

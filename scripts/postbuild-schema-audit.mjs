@@ -7,7 +7,7 @@ import path from "node:path";
 
 const APP_BUILD_DIR = ".next/server/app";
 const CANONICAL_ORIGIN = "https://livingdentalhealth.com";
-const ISO_TZ_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?[+-]\d{2}:\d{2}$/;
+const ISO_TZ_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 
 const SHARED_ANCHOR_IDS = new Set([
   `${CANONICAL_ORIGIN}/#business`,
@@ -181,10 +181,20 @@ for (const file of htmlFiles) {
       }
     }
 
-    // Check #business NAP + raster #logo + DOM parity
+    // Check #business NAP + contactPoint + raster #logo + DOM parity
     if (id === `${CANONICAL_ORIGIN}/#business`) {
       if (node.legalName !== "Living Dental Health, PLLC") {
         fail(`${rel}: #business.legalName must be "Living Dental Health, PLLC"`);
+      }
+      if (node.address?.["@type"] !== "PostalAddress") {
+        fail(`${rel}: #business.address must be a PostalAddress`);
+      }
+      const cp = Array.isArray(node.contactPoint) ? node.contactPoint[0] : node.contactPoint;
+      if (cp?.["@type"] !== "ContactPoint" || !cp.telephone || !cp.email) {
+        fail(`${rel}: #business.contactPoint must include telephone and email`);
+      }
+      if ("priceRange" in node) {
+        fail(`${rel}: #business must not emit ungrounded priceRange`);
       }
       const logoRef = node.logo?.["@id"];
       const logoNode = logoRef ? localDefs.get(logoRef) || graph.find((g) => g["@id"] === logoRef) : null;
@@ -204,10 +214,14 @@ for (const file of htmlFiles) {
         "(541) 550-5311",
         "info@livingdentalhealth.com",
         "Living Dental Health, PLLC",
+        "1700144870",
       ]) {
         if (!plainDom.includes(requiredText)) {
           fail(`${rel}: visible DOM missing NAP/areaServed claim "${requiredText}"`);
         }
+      }
+      if (rel === "about.html" && !plainDom.includes("1417943010")) {
+        fail(`${rel}: visible DOM on /about missing Dr. Engel NPI 1417943010`);
       }
     }
 

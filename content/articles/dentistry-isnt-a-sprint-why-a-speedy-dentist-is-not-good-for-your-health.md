@@ -1,8 +1,8 @@
 ---
 title: "Dentistry Isn’t a Sprint – Why a Speedy Dentist is Not Good for Your Health"
 slug: "dentistry-isnt-a-sprint-why-a-speedy-dentist-is-not-good-for-your-health"
-datePublished: "2024-04-01T05:00:46-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2024-04-01T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "A five-minute dental exam isn't enough. See what a thorough exam really involves — medical history, TMJ and bite, oral cancer screening, wear patterns — and why root-cause care matters."
 featuredImage: "/images/articles/uploads/2024/03/Untitled-design.jpg"
 imageAlt: "Dr. Andy Engel performing a thorough dental exam, illustrating why a rushed dentist isn't good for your health, at Living Dental Health in Bend, Oregon."

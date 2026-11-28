@@ -3,7 +3,7 @@ import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ContactForm from "@/components/ContactForm";
-import { contactPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { contactPageSchema, serializeJsonLd } from "@/lib/schema";
 
 const SAGE = "#556649";
 const CREAM = "#F5F0E8";
@@ -24,7 +24,7 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(contactPageSchema)),
+          __html: serializeJsonLd(contactPageSchema),
         }}
       />
       <main

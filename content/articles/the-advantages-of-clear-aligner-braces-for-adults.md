@@ -1,8 +1,8 @@
 ---
 title: "The Advantages of Clear Aligner Braces for Adults"
 slug: "the-advantages-of-clear-aligner-braces-for-adults"
-datePublished: "2024-05-03T15:30:39-07:00"
-dateModified: "2026-09-30T00:00:00-07:00"
+datePublished: "2024-05-03T12:00:00Z"
+dateModified: "2026-09-30T12:00:00Z"
 excerpt: "Straightening your teeth as an adult no longer means metal braces. Dr. Andy Engel explains how clear aligners offer a comfortable, nearly invisible, removable alternative."
 featuredImage: "/images/articles/uploads/2021/10/clear-correct-2a.jpg"
 imageAlt: "ClearCorrect clear aligner trays for straightening adult teeth at Living Dental Health in Bend, Oregon."

@@ -6,11 +6,11 @@ import Nav from "@/components/Nav";
 import {
   patientInfoFaq as FAQ,
   patientInfoPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/patient-info",
@@ -38,7 +38,7 @@ export default function PatientInfoPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(patientInfoPageSchema)),
+          __html: serializeJsonLd(patientInfoPageSchema),
         }}
       />
       <main

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BUSINESS } from "@/lib/business";
 
 export function LeafToothMark({
   color = "var(--sage)",
@@ -37,6 +38,7 @@ const PRACTICE_LINKS: { label: string; href: string }[] = [
   { label: "Services", href: "/#services" },
   { label: "Smile Gallery", href: "/before-and-after" },
   { label: "New Patients", href: "/patient-info" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function SiteFooter() {
@@ -47,25 +49,25 @@ export default function SiteFooter() {
           <div className="flex items-center gap-3">
             <LeafToothMark color="var(--sage-soft)" />
             <span className="font-serif text-[28px] leading-none">
-              Living Dental Health
+              {BUSINESS.name}
             </span>
           </div>
           <p className="mt-5 max-w-[320px] font-serif-italic text-[18px] text-cream-soft/80">
-            Customized care, with a gentle touch — your dentist in Bend.
+            {BUSINESS.taglineShort}
           </p>
           <p className="mt-3 max-w-[320px] font-inter text-[13px] font-light leading-relaxed text-cream-soft/65">
-            Serving Bend, Deschutes County, and Central Oregon.
+            {BUSINESS.areaServedSummary}
           </p>
         </div>
 
         <div>
           <p className="eyebrow mb-4 text-sage-soft">Visit</p>
           <ul className="space-y-2 text-[14px] text-cream-soft/85">
-            <li>930 SW Yates Dr</li>
-            <li>Bend, OR 97702</li>
+            <li>{BUSINESS.address.streetAddress}</li>
+            <li>{BUSINESS.address.cityStateZip}</li>
             <li>
-              <a className="sweep" href="mailto:info@livingdentalhealth.com">
-                info@livingdentalhealth.com
+              <a className="sweep" href={BUSINESS.emailHref}>
+                {BUSINESS.email}
               </a>
             </li>
           </ul>
@@ -74,8 +76,8 @@ export default function SiteFooter() {
         <div>
           <p className="eyebrow mb-4 text-sage-soft">Hours</p>
           <ul className="space-y-2 text-[14px] text-cream-soft/85">
-            <li>Tue–Fri · 8a–5p</li>
-            <li>Closed Mon / Sat / Sun</li>
+            <li>{BUSINESS.hours.summary}</li>
+            <li>{BUSINESS.hours.closedSummary}</li>
           </ul>
         </div>
 
@@ -90,8 +92,8 @@ export default function SiteFooter() {
               </li>
             ))}
             <li>
-              <a className="sweep" href="tel:+15415505311">
-                (541) 550-5311
+              <a className="sweep" href={BUSINESS.phoneHref}>
+                {BUSINESS.phoneDisplay}
               </a>
             </li>
           </ul>
@@ -99,8 +101,10 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-cream-soft/15">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-3 px-6 py-6 text-[12px] text-cream-soft/60 md:flex-row md:items-center">
-          <p>© 2026 Living Dental Health, PLLC</p>
+        <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-3 px-6 py-6 text-[12px] text-cream-soft/65 md:flex-row md:items-center">
+          <p>
+            © 2026 {BUSINESS.legalName} · Practice NPI {BUSINESS.npi}
+          </p>
           <div className="flex gap-6">
             <Link href="/privacy" className="sweep">
               Privacy

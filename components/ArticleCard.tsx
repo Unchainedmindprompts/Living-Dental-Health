@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDate, type ArticleMeta } from "@/lib/articles";
 
-const SAGE_LABEL = "#9CAF88";
+const SAGE_LABEL = "#A8BA96";
 const CREAM_SOFT = "#F5F0E8";
 
 export default function ArticleCard({

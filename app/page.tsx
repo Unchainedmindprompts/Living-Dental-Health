@@ -7,15 +7,15 @@ import ServiceCard from "@/components/ServiceCard";
 import { LeafToothMark } from "@/components/SiteFooter";
 import { formatDate, getAllArticles } from "@/lib/articles";
 import type { Metadata } from "next";
-import { homeSchema, homeFaq, sanitizeJsonLd } from "@/lib/schema";
+import { homeSchema, homeFaq, serializeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://livingdentalhealth.com/" },
+  alternates: { canonical: "https://livingdentalhealth.com" },
   openGraph: {
     title: "Living Dental Health — Family Dentist in Bend, Oregon",
     description:
       "Customized care, with a gentle touch. Dr. Andy Engel, DMD — a private dental studio serving Central Oregonians age 12+ in Bend since 1998.",
-    url: "https://livingdentalhealth.com/",
+    url: "https://livingdentalhealth.com",
     images: ["/hero-couple-enhanced.jpg"],
     type: "website",
   },
@@ -100,7 +100,7 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(withCareEvidence(homeSchema, "home"))),
+          __html: serializeJsonLd(withCareEvidence(homeSchema, "home")),
         }}
       />
       <main id="top" className="min-h-screen bg-cream text-charcoal">
@@ -266,7 +266,7 @@ export default function HomePage() {
                 <div className="max-w-[540px]">
                   <p
                     className="font-inter text-[11px] font-light uppercase tracking-[0.2em]"
-                    style={{ color: "#9CAF88" }}
+                    style={{ color: "#A8BA96" }}
                   >
                     Featured &middot; {formatDate(featured.datePublished)}
                   </p>
@@ -284,7 +284,7 @@ export default function HomePage() {
                   </p>
                   <span
                     className="mt-5 inline-flex items-center gap-2 font-inter text-[12px] uppercase tracking-[0.2em] sm:mt-6 sm:text-[13px]"
-                    style={{ color: "#9CAF88" }}
+                    style={{ color: "#A8BA96" }}
                   >
                     Read featured article
                     <svg
@@ -320,7 +320,7 @@ export default function HomePage() {
                 >
                   <p
                     className="font-inter text-[11px] font-light uppercase tracking-[0.2em]"
-                    style={{ color: "#9CAF88" }}
+                    style={{ color: "#A8BA96" }}
                   >
                     {formatDate(a.datePublished)}
                   </p>
@@ -338,7 +338,7 @@ export default function HomePage() {
                   </p>
                   <span
                     className="mt-auto inline-flex items-center gap-2 pt-5 font-inter text-[11px] uppercase tracking-[0.18em]"
-                    style={{ color: "#9CAF88" }}
+                    style={{ color: "#A8BA96" }}
                   >
                     Read article
                     <svg

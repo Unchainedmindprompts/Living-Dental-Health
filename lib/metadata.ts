@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { BUSINESS } from "./business";
 
-const BASE_URL = "https://livingdentalhealth.com";
+const BASE_URL = BUSINESS.origin;
 
 export function serviceMetadata(
   path: string,
@@ -8,7 +9,7 @@ export function serviceMetadata(
   description: string,
   image: string,
 ): Metadata {
-  const canonicalUrl = path === "/" ? `${BASE_URL}/` : `${BASE_URL}${path}`;
+  const canonicalUrl = path === "/" ? BASE_URL : `${BASE_URL}${path}`;
   const absoluteImage = image.startsWith("http") ? image : `${BASE_URL}${image}`;
   return {
     title,

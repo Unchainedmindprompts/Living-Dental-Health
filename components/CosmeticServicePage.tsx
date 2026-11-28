@@ -5,7 +5,7 @@ import { cosmeticServices, CosmeticServiceKey } from "@/lib/cosmetic-services";
 import {
   whiteningPageSchema,
   alignersPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
 export default function CosmeticServicePage({
@@ -19,11 +19,9 @@ export default function CosmeticServicePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            sanitizeJsonLd(
+          __html: serializeJsonLd(
               kind === "whitening" ? whiteningPageSchema : alignersPageSchema,
             ),
-          ),
         }}
       />
       <Nav />

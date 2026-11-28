@@ -5,11 +5,11 @@ import Nav from "@/components/Nav";
 import {
   wisdomTeethFaq,
   wisdomTeethPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 const PAGE_TITLE = "Wisdom Teeth Removal in Bend, Oregon | Living Dental Health";
 const PAGE_DESCRIPTION =
@@ -83,7 +83,7 @@ export default function WisdomTeethRemovalPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(wisdomTeethPageSchema)),
+          __html: serializeJsonLd(wisdomTeethPageSchema),
         }}
       />
       <main

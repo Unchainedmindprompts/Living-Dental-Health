@@ -261,7 +261,7 @@ function walk(dir, out) {
 const surfaces = [];
 walk("lib", surfaces);
 walk("app", surfaces);
-for (const extra of ["public/agent.json", "public/llms.txt"])
+for (const extra of ["public/agent.json", "public/llms.txt", "public/llms-full.txt"])
   if (fs.existsSync(extra)) surfaces.push(extra);
 for (const file of surfaces) {
   const text = fs.readFileSync(file, "utf8");

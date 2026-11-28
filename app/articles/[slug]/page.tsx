@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
-import { articlePostSchema, sanitizeJsonLd, toPacificIso8601 } from "@/lib/schema";
+import { articlePostSchema, serializeJsonLd, toUtcIso8601 } from "@/lib/schema";
 import { formatDate, getArticle, getArticleSlugs } from "@/lib/articles";
 
 const SAGE = "#556649";
-const SAGE_LABEL = "#9CAF88";
+const SAGE_LABEL = "#556649";
 
 export const dynamicParams = false;
 
@@ -23,8 +23,8 @@ export function generateMetadata({
   if (!article) return {};
   const { meta } = article;
   const url = `https://livingdentalhealth.com/articles/${meta.slug}`;
-  const publishedTime = toPacificIso8601(meta.datePublished);
-  const rawModified = toPacificIso8601(meta.dateModified || meta.datePublished);
+  const publishedTime = toUtcIso8601(meta.datePublished);
+  const rawModified = toUtcIso8601(meta.dateModified || meta.datePublished);
   const modifiedTime =
     new Date(rawModified) < new Date(publishedTime) ? publishedTime : rawModified;
   const imageUrl = meta.featuredImage
@@ -84,7 +84,7 @@ export default function ArticlePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(schema)),
+          __html: serializeJsonLd(schema),
         }}
       />
       <main
@@ -123,7 +123,7 @@ export default function ArticlePage({
         {/* HEADER */}
         <header className="mx-auto max-w-[760px] px-6 pt-8 sm:pt-10">
           <p className="eyebrow">
-            <time dateTime={toPacificIso8601(meta.datePublished)}>
+            <time dateTime={toUtcIso8601(meta.datePublished)}>
               {formatDate(meta.datePublished)}
             </time>
           </p>
@@ -133,7 +133,7 @@ export default function ArticlePage({
           <p className="mt-4 font-inter text-[13px] leading-relaxed text-charcoal-soft">
             Living Dental Health · <Link href="/about" className="underline underline-offset-4">About Dr. Andy Engel</Link>
             {meta.dateModified.slice(0, 10) > meta.datePublished.slice(0, 10) ? (
-              <> · Updated <time dateTime={toPacificIso8601(meta.dateModified)}>{formatDate(meta.dateModified)}</time></>
+              <> · Updated <time dateTime={toUtcIso8601(meta.dateModified)}>{formatDate(meta.dateModified)}</time></>
             ) : null}
           </p>
         </header>

@@ -1,8 +1,8 @@
 ---
 title: "Meet Your New Dentist"
 slug: "meet-your-new-dentist"
-datePublished: "2021-03-31T15:55:29-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2021-03-31T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Meet Dr. Andy Engel — from a Boise kid who took apart his toys to a Bend dentist who takes the time to know you. His story, his training, and his approach to care."
 featuredImage: "/images/articles/uploads/2021/08/Andrew-W.-Engel-DMD-horiz-web2.jpg"
 imageAlt: "Dr. Andy Engel, DMD, of Living Dental Health in Bend, Oregon."

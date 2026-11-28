@@ -1,3 +1,4 @@
+import { BUSINESS } from "./business";
 import { cosmeticServices } from "./cosmetic-services";
 import { careEvidence, EvidenceKey, EvidenceLink, practiceAwards } from "./care-evidence";
 
@@ -12,7 +13,7 @@ export type JsonLdGraph = {
   "@graph": JsonLdNode[];
 };
 
-const BASE_URL = "https://livingdentalhealth.com";
+const BASE_URL = BUSINESS.origin;
 const PLACEHOLDER_TOKEN = /^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$/;
 const PLACEHOLDER_IMAGE_PATH = /\/images\/placeholder-[^/]+\.(jpg|jpeg|png|webp|svg)$/i;
 
@@ -60,27 +61,23 @@ export function sanitizeJsonLd<T>(value: T): T {
   return value;
 }
 
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(sanitizeJsonLd(value)).replace(/</g, "\\u003c");
+}
+
 /**
- * Normalizes bare ISO date/datetime strings to explicit America/Los_Angeles
- * ISO 8601 timestamps (-08:00 PST / -07:00 PDT) for Bend, Oregon.
+ * Standardizes article date/datetime strings to consistent UTC ISO 8601
+ * (`YYYY-MM-DDT12:00:00Z`) so summer vs. winter updates never mix offsets.
  */
-export function toPacificIso8601(raw: string): string {
+export function toUtcIso8601(raw: string): string {
   if (!raw) return raw;
   const trimmed = raw.trim();
-  if (/(Z|[+-]\d{2}:\d{2})$/.test(trimmed)) return trimmed;
-  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
-    ? `${trimmed}T08:00:00`
-    : trimmed;
-  const probe = new Date(`${normalized}Z`);
-  if (Number.isNaN(probe.getTime())) return trimmed;
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
-    timeZoneName: "longOffset",
-  }).formatToParts(probe);
-  const tz = parts.find((p) => p.type === "timeZoneName")?.value ?? "GMT-08:00";
-  const offset = tz.replace("GMT", "") || "-08:00";
-  return `${normalized}${offset}`;
+  const datePart = /^(\d{4}-\d{2}-\d{2})/.exec(trimmed);
+  if (datePart) return `${datePart[1]}T12:00:00Z`;
+  return trimmed;
 }
+
+export const toPacificIso8601 = toUtcIso8601;
 
 function pageImage(pathOrUrl: string, width?: number, height?: number): Record<string, unknown> {
   const url = pathOrUrl.startsWith("http") ? pathOrUrl : `${BASE_URL}${pathOrUrl}`;
@@ -135,58 +132,64 @@ const brandLogoEntity: JsonLdNode = {
 };
 
 // Core practice NAP anchor — included once per rendered page via composeRouteGraph.
-const businessNapStub: JsonLdNode = {
+export const businessNapStub: JsonLdNode = {
   "@type": ["Dentist", "MedicalBusiness"],
   "@id": "https://livingdentalhealth.com/#business",
-  "name": "Living Dental Health",
-  "legalName": "Living Dental Health, PLLC",
-  "url": "https://livingdentalhealth.com",
+  "name": BUSINESS.name,
+  "legalName": BUSINESS.legalName,
+  "url": BUSINESS.origin,
   "logo": { "@id": "https://livingdentalhealth.com/#logo" },
   "image": "https://livingdentalhealth.com/hero-couple-enhanced.jpg",
-  "telephone": "+1-541-550-5311",
-  "email": "info@livingdentalhealth.com",
+  "telephone": BUSINESS.phoneE164,
+  "email": BUSINESS.email,
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "930 SW Yates Dr",
-    "addressLocality": "Bend",
-    "addressRegion": "OR",
-    "postalCode": "97702",
-    "addressCountry": "US",
+    "streetAddress": BUSINESS.address.streetAddress,
+    "addressLocality": BUSINESS.address.addressLocality,
+    "addressRegion": BUSINESS.address.addressRegion,
+    "postalCode": BUSINESS.address.postalCode,
+    "addressCountry": BUSINESS.address.addressCountry,
   },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "patient scheduling and inquiries",
+      "telephone": BUSINESS.phoneE164,
+      "email": BUSINESS.email,
+      "url": `${BUSINESS.origin}/contact`,
+      "areaServed": AREA_SERVED_REFS,
+      "availableLanguage": ["English"],
+    },
+  ],
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 44.0413898,
-    "longitude": -121.3340262,
+    "latitude": BUSINESS.geo.latitude,
+    "longitude": BUSINESS.geo.longitude,
   },
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "08:00",
-      "closes": "17:00",
+      "dayOfWeek": [...BUSINESS.hours.daysOfWeek],
+      "opens": BUSINESS.hours.opens,
+      "closes": BUSINESS.hours.closes,
     },
   ],
   "areaServed": AREA_SERVED_REFS,
 };
 
-// Full practice enrichment — merged onto #business on `/` and `/contact`.
+// Full practice enrichment — merged onto #business on `/` only.
 const businessEnrichment: Record<string, unknown> = {
   "identifier": {
     "@type": "PropertyValue",
     "propertyID": "NPI",
-    "value": "1700144870",
+    "value": BUSINESS.npi,
   },
-  "alternateName": "Living Dental Health Bend Oregon",
+  "alternateName": BUSINESS.alternateName,
   "description":
     "Living Dental Health is a Bend, Oregon dental practice led by Dr. Andrew W. Engel, DMD, providing general dentistry, cosmetic dentistry, dental implants, oral surgery, preventive care, and patient-focused dental treatment for adults and families.",
-  "slogan": "Focused on customized care with a gentle touch",
-  "priceRange": "$$",
-  "foundingDate": "2013",
-  "award": [
-    "CommunityVotes Bend 2026 Platinum Winner — Dental Hygiene Clinic",
-    "CommunityVotes Bend 2025 Platinum Winner — Dental Hygiene Clinic",
-    "CommunityVotes Bend 2025 Gold Winner — Dental Clinic",
-  ],
+  "slogan": BUSINESS.slogan,
+  "foundingDate": BUSINESS.foundingYear,
+  "award": BUSINESS.awards.map((a) => a.fullTitle),
   "founder": {
     "@id": "https://livingdentalhealth.com/#doctor",
   },
@@ -240,30 +243,20 @@ const businessEnrichment: Record<string, unknown> = {
     "in-house 3D CBCT dental imaging",
     "panoramic dental X-rays",
   ],
-  "sameAs": [
-    "https://npiregistry.cms.hhs.gov/provider-view/1700144870",
-    "https://www.google.com/maps/place/Living+Dental+Health/@44.0413898,-121.3340262,17z/data=!3m1!4b1!4m6!3m5!1s0x54b8c7c4d1e44381:0xd160c3863d913f92!8m2!3d44.0413898!4d-121.3340262!16s%2Fg%2F1q2w9q7d5",
-    "https://www.bing.com/maps?ss=id.ypid%3AYN37673BB561363F36&q=Living+Dental+Health",
-    "https://maps.apple.com/place?place-id=IA9A533B964A8ECD6&address=930+SW+Yates+Dr%2C+Bend%2C+OR++97702%2C+United+States&coordinate=44.041362%2C-121.333961&name=Living+Dental+Health",
-    "https://www.yelp.com/biz/living-dental-health-bend",
-    "https://www.bbb.org/us/or/bend/profile/dentist/living-dental-health-llc-1296-1000184711",
-    "https://www.patientconnect365.com/Dentists/Oregon/Bend/97702/Living_Dental_Health",
-    "https://www.facebook.com/LivingDentalHealth",
-    "https://www.linkedin.com/company/living-dental-health/",
-  ],
+  "sameAs": [...BUSINESS.sameAs],
 };
 
-const businessFull: JsonLdNode = {
+export const businessFull: JsonLdNode = {
   ...businessNapStub,
   ...businessEnrichment,
 };
 
-const doctorEntity: JsonLdNode = {
+export const doctorEntity: JsonLdNode = {
   "@type": "Person",
   "@id": "https://livingdentalhealth.com/#doctor",
-  "name": "Andrew W. Engel DMD",
-  "alternateName": ["Dr. Andy Engel", "Dr. Andrew Engel"],
-  "jobTitle": "Dentist",
+  "name": BUSINESS.doctor.name,
+  "alternateName": [...BUSINESS.doctor.alternateNames],
+  "jobTitle": BUSINESS.doctor.jobTitle,
   "hasOccupation": {
     "@type": "Occupation",
     "name": "Dentist",
@@ -320,7 +313,7 @@ const doctorEntity: JsonLdNode = {
   "identifier": {
     "@type": "PropertyValue",
     "propertyID": "NPI",
-    "value": "1417943010",
+    "value": BUSINESS.doctor.npi,
   },
   "knowsAbout": [
     "full mouth reconstruction",
@@ -334,10 +327,7 @@ const doctorEntity: JsonLdNode = {
     "CBCT cone-beam dental imaging",
     "3D diagnostic imaging for implant planning",
   ],
-  "sameAs": [
-    "https://www.healthgrades.com/dentist/dr-andrew-engel-yyh3w",
-    "https://npiregistry.cms.hhs.gov/provider-view/1417943010",
-  ],
+  "sameAs": [BUSINESS.doctor.healthgradesUrl, BUSINESS.doctor.npiRegistryUrl],
 };
 
 const websiteEntity: JsonLdNode = {
@@ -990,8 +980,7 @@ export const contactPageSchema: JsonLdGraph = composeRouteGraph(
       "publisher": { "@id": "https://livingdentalhealth.com/#business" },
       "inLanguage": "en-US",
     },
-  ],
-  { fullBusiness: true, includeDoctor: true }
+  ]
 );
 
 export const generalDentistryPageSchema: JsonLdGraph = composeRouteGraph(

@@ -7,11 +7,11 @@ import Nav from "@/components/Nav";
 import {
   dentalImplantsFaq,
   dentalImplantsPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 const PAGE_TITLE = "Dental Implants in Bend, Oregon | Living Dental Health";
 const PAGE_DESCRIPTION =
@@ -80,7 +80,7 @@ export default function DentalImplantsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(withCareEvidence(dentalImplantsPageSchema, "implants"))),
+          __html: serializeJsonLd(withCareEvidence(dentalImplantsPageSchema, "implants")),
         }}
       />
       <main

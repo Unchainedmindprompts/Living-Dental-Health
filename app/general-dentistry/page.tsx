@@ -8,11 +8,11 @@ import Nav from "@/components/Nav";
 import {
   generalDentistryFaq as FAQ,
   generalDentistryPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
 const SAGE = "#556649";
-const SAGE_LABEL = "#9CAF88";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/general-dentistry",
@@ -28,9 +28,6 @@ const SERVICES = [
     body:
       "A professional cleaning does what brushing and flossing can’t — remove built-up tartar, check for early signs of decay, and give Dr. Engel a chance to catch small problems before they become expensive ones. We recommend visits every six months. Most appointments run about 60 minutes. Digital X-rays and, when needed, in-house 3D CBCT imaging mean we can catch what flat X-rays would miss — without sending you to a separate imaging center.",
     detail: "60 min · digital x-rays + 3D CBCT in-house · ages 12 and up",
-    image: "/patient-cleanings.webp",
-    imageAlt:
-      "Patient smiling after dental cleaning at Living Dental Health Bend Oregon",
   },
   {
     id: "fillings",
@@ -38,9 +35,6 @@ const SERVICES = [
     body:
       "When decay happens, tooth-colored composite fillings restore the tooth to full function without the silver. They bond directly to the tooth structure, look natural, and are completed in a single visit.",
     detail: "tooth-colored composite · single visit · no metal",
-    image: "/patient-fillings.webp",
-    imageAlt:
-      "Man smiling after dental filling at Living Dental Health Bend Oregon",
   },
   {
     id: "crowns",
@@ -49,9 +43,6 @@ const SERVICES = [
       "A crown fully covers a damaged or weakened tooth, restoring its shape, strength, and appearance. Dr. Engel uses crowns to protect teeth after root canals, repair cracked teeth, or anchor a dental bridge. Custom-fitted and natural looking.",
     detail:
       "porcelain or ceramic · custom fitted · protects and restores",
-    image: "/patient-crowns.webp",
-    imageAlt:
-      "Woman smiling after dental crown at Living Dental Health Bend Oregon",
   },
   {
     id: "bridges",
@@ -60,9 +51,6 @@ const SERVICES = [
       "A bridge fills the gap left by a missing tooth using the surrounding teeth as anchors. It restores your bite, prevents neighboring teeth from shifting, and looks completely natural. A reliable, non-surgical option for tooth replacement.",
     detail:
       "fixed restoration · natural appearance · prevents shifting",
-    image: "/patient-bridges.webp",
-    imageAlt:
-      "Man smiling after dental bridge at Living Dental Health Bend Oregon",
   },
   {
     id: "dentures",
@@ -71,9 +59,6 @@ const SERVICES = [
       "Whether you need a full or partial denture, Dr. Engel custom fits every appliance to your mouth for comfort and function. We also work with implant-supported dentures for patients who want a more permanent solution.",
     detail:
       "full and partial · implant-supported options · custom fitted",
-    image: "/patient-dentures.webp",
-    imageAlt:
-      "Woman smiling after dentures at Living Dental Health Bend Oregon",
   },
 ];
 
@@ -83,7 +68,7 @@ export default function GeneralDentistryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(withCareEvidence(generalDentistryPageSchema, "general"))),
+          __html: serializeJsonLd(withCareEvidence(generalDentistryPageSchema, "general")),
         }}
       />
       <main

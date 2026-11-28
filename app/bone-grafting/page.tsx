@@ -5,11 +5,11 @@ import Nav from "@/components/Nav";
 import {
   boneGraftingFaq,
   boneGraftingPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 const PAGE_TITLE = "Bone Grafting in Bend, Oregon | Living Dental Health";
 const PAGE_DESCRIPTION =
@@ -82,7 +82,7 @@ export default function BoneGraftingPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(boneGraftingPageSchema)),
+          __html: serializeJsonLd(boneGraftingPageSchema),
         }}
       />
       <main

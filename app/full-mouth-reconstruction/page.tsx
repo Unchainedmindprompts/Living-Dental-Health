@@ -8,11 +8,11 @@ import Nav from "@/components/Nav";
 import {
   fullMouthReconstructionFaq as FAQ,
   fullMouthReconstructionPageSchema,
-  sanitizeJsonLd,
+  serializeJsonLd,
 } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/full-mouth-reconstruction",
@@ -90,9 +90,7 @@ export default function FullMouthReconstructionPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            sanitizeJsonLd(withCareEvidence(fullMouthReconstructionPageSchema, "reconstruction"))
-          ),
+          __html: serializeJsonLd(withCareEvidence(fullMouthReconstructionPageSchema, "reconstruction")),
         }}
       />
       <main

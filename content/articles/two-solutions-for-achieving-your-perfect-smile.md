@@ -1,8 +1,8 @@
 ---
 title: "Two Solutions for Achieving Your Perfect Smile"
 slug: "two-solutions-for-achieving-your-perfect-smile"
-datePublished: "2021-04-21T16:37:36-07:00"
-dateModified: "2026-07-21T00:00:00-07:00"
+datePublished: "2021-04-21T12:00:00Z"
+dateModified: "2026-07-21T12:00:00Z"
 excerpt: "The definition of a great smile will vary depending on who you ask. And while as dentists, we’d like to think we are the ‘great smile’ experts, we tend to find beauty in all kinds of smiles. However, over one-third of Americans are unhappy with something about their smile and want to have it fixed."
 featuredImage: "/images/articles/uploads/2021/08/LivingDentalHealth-6922.jpg"
 imageAlt: "A bright, natural smile after professional whitening and custom veneers at Living Dental Health in Bend, Oregon."

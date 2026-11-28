@@ -1,8 +1,8 @@
 ---
 title: "Three Crucial Questions to Ask When Choosing the Best Dentist in Bend, OR"
 slug: "three-crucial-questions-to-ask-when-choosing-the-best-dentist-in-bend-or"
-datePublished: "2025-02-01T05:00:22-08:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2025-02-01T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Choosing a dentist? Ask three questions first — about communication, insurance and billing, and their experience with your specific concerns. Here's why each one matters, in Bend."
 featuredImage: "/images/articles/uploads/2021/08/HOME_ORALSURGERY-web-750x500-1.jpg"
 imageAlt: "A prospective patient asking a dentist questions during a consultation, at Living Dental Health in Bend, Oregon."

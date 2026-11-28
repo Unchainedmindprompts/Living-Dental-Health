@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { privacyPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { BUSINESS } from "@/lib/business";
+import { serviceMetadata } from "@/lib/metadata";
+import { privacyPageSchema, serializeJsonLd } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/privacy",
-  "Privacy Policy — Living Dental Health, Bend Oregon",
-  "How Living Dental Health collects, uses, and protects patient information.",
-  "/hero-couple-enhanced.jpg",
+  "Website Privacy Policy & HIPAA Notice — Living Dental Health",
+  "How Living Dental Health, PLLC in Bend, Oregon handles website inquiries, cookies, analytics, and clinical patient privacy.",
+  "/hero-couple-enhanced.jpg"
 );
 
 const h2 =
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(privacyPageSchema)),
+          __html: serializeJsonLd(privacyPageSchema),
         }}
       />
       <main
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
                 Home
               </Link>
             </li>
-            <li aria-hidden style={{ color: SAGE_LABEL }}>
+            <li aria-hidden style={{ color: SAGE }}>
               /
             </li>
             <li style={{ color: SAGE }}>Privacy Policy</li>
@@ -59,98 +59,163 @@ export default function PrivacyPage() {
             className="font-inter text-[11px] font-light uppercase tracking-widest"
             style={{ color: SAGE }}
           >
-            &mdash; legal &mdash;
+            &mdash; legal &amp; patient privacy &mdash;
           </p>
           <h1 className="mt-5 font-serif text-[40px] leading-[1.05] text-charcoal sm:text-[56px]">
             Privacy <span className="font-serif-italic">Policy</span>
           </h1>
+          <p className="mt-4 font-inter text-[13px] font-light text-warm-gray">
+            Effective November 2026 &middot; {BUSINESS.legalName} ({BUSINESS.address.formatted})
+          </p>
 
           <p className={`${p} mt-8`}>
-            We&rsquo;re committed to protecting your privacy. Our Privacy Policy
-            will walk you through any personal data we may obtain or that you
-            provide to us. Please read the following carefully to understand
-            our policies regarding your personal data and how we will treat it.
+            {BUSINESS.legalName}, doing business as{" "}
+            <strong className="font-normal text-charcoal">
+              {BUSINESS.name}
+            </strong>{" "}
+            at {BUSINESS.address.formatted}, respects your privacy. This Website
+            Privacy Policy explains what information is collected when you visit{" "}
+            <span className="text-charcoal">{BUSINESS.origin}</span> or submit a
+            website inquiry, how we use and protect that information, and how
+            website inquiries differ from clinical dental records.
           </p>
+
+          <h2 className={h2}>
+            Website inquiries vs. in-office HIPAA clinical records
+          </h2>
           <p className={p}>
-            You can review our full{" "}
+            When you become a patient of {BUSINESS.name}, your dental charts,
+            digital X-rays, 3D CBCT scans, medical history forms, treatment
+            plans, and billing records are Protected Health Information (PHI)
+            governed by the federal Health Insurance Portability and
+            Accountability Act (HIPAA) and applicable Oregon health-privacy
+            laws. You can review our office{" "}
             <a
               href="/documents/consent-services-insurance-financial-hipaa.pdf"
-              className="underline"
+              className="underline transition-colors hover:text-charcoal"
             >
               Consent for Services, Insurance Coverage, Financial Policy &amp;
-              HIPAA document
+              HIPAA Notice (PDF)
+            </a>{" "}
+            at any time, or request a printed copy at our front desk.
+          </p>
+          <p className={p}>
+            Public website contact forms and standard unencrypted email are
+            designed for general questions and callback requests—not clinical
+            record transmission.{" "}
+            <strong className="font-normal text-charcoal">
+              Please do not include sensitive medical history, prescription
+              lists, Social Security numbers, insurance member IDs, or payment
+              card numbers in our website form.
+            </strong>{" "}
+            Our team gathers clinical health history directly through our
+            new-patient intake process or by phone at{" "}
+            <a href={BUSINESS.phoneHref} className="underline">
+              {BUSINESS.phoneDisplay}
             </a>
             .
           </p>
 
-          <h2 className={h2}>Information we may collect from you</h2>
-          <ol className="mt-4 list-decimal space-y-2 pl-5">
+          <h2 className={h2}>Information we collect on this website</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5">
             <li className={li}>
-              If you email us or fill out a contact form, we may keep a record
-              of that correspondence.
+              <strong className="font-normal text-charcoal">
+                Appointment &amp; contact inquiries:
+              </strong>{" "}
+              When you submit our{" "}
+              <Link href="/contact" className="underline">
+                contact form
+              </Link>{" "}
+              or email us, we receive your name, the phone number and/or email
+              address you provide, and any optional message you share.
             </li>
             <li className={li}>
-              If you contact us, we may keep a record of that correspondence.
+              <strong className="font-normal text-charcoal">
+                Technical &amp; security logs:
+              </strong>{" "}
+              Our website hosting provider processes standard HTTP request data
+              (such as IP address, browser type, requested page, and timestamp)
+              to deliver pages reliably, block automated spam, and maintain site
+              security.
             </li>
             <li className={li}>
-              We may also ask you to complete surveys that we use for research
-              purposes, although you do not have to respond to them.
+              <strong className="font-normal text-charcoal">
+                Aggregated site analytics:
+              </strong>{" "}
+              When analytics are enabled, we measure general page traffic and
+              appointment-button interactions in aggregate so we can improve
+              navigation and patient education guides.
+            </li>
+          </ul>
+
+          <h2 className={h2}>How we use website information</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5">
+            <li className={li}>
+              Calling or emailing you back to answer questions and schedule
+              dental appointments at our Bend office.
             </li>
             <li className={li}>
-              Details of transactions you initiate through our website and the
-              personal information we need to collect to fulfil your orders.
+              Operating, securing, and troubleshooting this website and our
+              contact form.
             </li>
             <li className={li}>
-              We may track your visits to our site through our website
-              analytics. This anonymous data is used to track general traffic
-              behaviour.
+              Complying with applicable Oregon and federal legal obligations.
             </li>
-          </ol>
+          </ul>
+          <p className={p}>
+            We <strong className="font-normal text-charcoal">never</strong>{" "}
+            sell, rent, or trade visitor names, phone numbers, or email
+            addresses to data brokers, ad networks, or third-party marketers.
+          </p>
+
+          <h2 className={h2}>Service providers &amp; data security</h2>
+          <p className={p}>
+            This website is hosted on Vercel and transmits contact-form messages
+            to our practice inbox ({BUSINESS.email}) via Resend over encrypted
+            HTTPS connections. Access to our practice inbox and office phone
+            records is restricted to authorized {BUSINESS.name} team members.
+          </p>
 
           <h2 className={h2}>Cookies</h2>
           <p className={p}>
-            This site has the capability to track cookies which if used would
-            help us to distinguish you from other users of our website. This
-            helps us to provide you with a great customer experience when you
-            browse our website and also allows us to improve our site by
-            understanding our users&rsquo; online viewing behaviour.
+            Our site uses only essential technical and analytics cookies as
+            needed to keep pages responsive and understand aggregate site usage.
+            You can block or clear cookies at any time in your browser settings
+            without losing access to our service pages, downloadable patient
+            forms, or phone contact details.
           </p>
 
-          <h2 className={h2}>Where we store your personal data</h2>
+          <h2 className={h2}>Children&rsquo;s privacy</h2>
           <p className={p}>
-            Once we have received your information, we will use strict
-            procedures and security features to try to prevent unauthorised
-            access.
+            {BUSINESS.name} welcomes dental patients {BUSINESS.newPatientAges},
+            and this website is intended for adults and parents or legal
+            guardians coordinating family dental care. We do not knowingly
+            solicit personal information online from children under 13.
           </p>
 
-          <h2 className={h2}>Uses made of the information</h2>
-          <ol className="mt-4 list-decimal space-y-2 pl-5">
-            <li className={li}>
-              To provide you with information in the instances where you have
-              consented to be contacted for such purposes.
-            </li>
-            <li className={li}>
-              To fulfil any contracts entered into between you and us.
-            </li>
-            <li className={li}>To notify you about changes to our service.</li>
-          </ol>
-
-          <h2 className={h2}>Disclosure of your information</h2>
+          <h2 className={h2}>Questions or privacy requests</h2>
           <p className={p}>
-            Information submitted through this website may be processed by service providers that host the website and transmit contact-form emails on our behalf. We use this information to respond to inquiries, operate and secure the website, and comply with applicable legal requirements.
+            To ask a question about this Privacy Policy, request updates or
+            deletion of a website inquiry you sent, or speak with our Privacy
+            Officer regarding in-office HIPAA records, contact us directly:
           </p>
-
-          <h2 className={h2}>Changes to our Privacy Policy</h2>
           <p className={p}>
-            This Privacy Policy may be updated from time to time. We encourage
-            you to revisit this page on your next visit.
-          </p>
-
-          <h2 className={h2}>Contact</h2>
-          <p className={p}>
-            Please feel free to contact us at the number provided on the
-            website if you have any questions, comments or requests regarding
-            this Privacy Policy.
+            <strong className="font-normal text-charcoal">
+              {BUSINESS.legalName}
+            </strong>
+            <br />
+            {BUSINESS.address.formatted}
+            <br />
+            Phone:{" "}
+            <a href={BUSINESS.phoneHref} className="underline">
+              {BUSINESS.phoneDisplay}
+            </a>{" "}
+            ({BUSINESS.hours.inlineSummary})
+            <br />
+            Email:{" "}
+            <a href={BUSINESS.emailHref} className="underline">
+              {BUSINESS.email}
+            </a>
           </p>
         </section>
       </main>

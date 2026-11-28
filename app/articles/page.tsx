@@ -3,11 +3,11 @@ import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ArticleCard from "@/components/ArticleCard";
-import { articlesPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { articlesPageSchema, serializeJsonLd } from "@/lib/schema";
 import { getAllArticles } from "@/lib/articles";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
 
 export const metadata: Metadata = serviceMetadata(
   "/articles",
@@ -24,7 +24,7 @@ export default function ArticlesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(articlesPageSchema)),
+          __html: serializeJsonLd(articlesPageSchema),
         }}
       />
       <main

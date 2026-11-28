@@ -1,8 +1,8 @@
 ---
 title: "Back to the Basics: Dental Tips from Your Dentist"
 slug: "back-to-the-basics"
-datePublished: "2021-08-25T13:10:58-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2021-08-25T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Dr. Andy Engel shares his top dental tips — the right toothbrush, why to floss before you brush, how your drinks affect your mouth's pH, and more — to keep your teeth healthy in Bend."
 featuredImage: "/images/articles/uploads/2021/08/veneers2.jpg"
 imageAlt: "A healthy, active middle-aged couple smiling outdoors on a hike, reflecting the payoff of good preventive dental care, at Living Dental Health in Bend, Oregon."

@@ -1,8 +1,8 @@
 ---
 title: "Your Gut Health Could be Ruining Your Teeth"
 slug: "your-gut-health-could-be-ruining-your-teeth"
-datePublished: "2023-12-01T04:33:52-08:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2023-12-01T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Acid reflux and GI problems can quietly erode your back teeth — often with no heartburn to warn you. Here's the gut-to-mouth connection, and how Dr. Andy Engel helps you stop the damage."
 featuredImage: "/images/articles/uploads/2023/11/gut-health-and-teeth.jpg"
 imageAlt: "Illustration of the link between gut health, acid reflux, and tooth erosion, at Living Dental Health in Bend, Oregon."

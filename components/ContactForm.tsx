@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { trackConversion } from "@/lib/analytics";
+import { validateInquiry } from "@/lib/inquiry-validation";
 
 const CREAM = "#F5F0E8";
 const SAGE_DEEP = "#556649";
@@ -26,10 +27,10 @@ export default function ContactForm() {
     if (sending.current) return;
     setErrorMsg("");
 
-    const trimmed = email.trim();
-    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+    const check = validateInquiry({ name, email, phone, message, website });
+    if (!check.ok) {
       setStatus("error");
-      setErrorMsg("Please enter a valid email so we can write back.");
+      setErrorMsg(check.error);
       return;
     }
 
@@ -39,19 +40,26 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email: trimmed, phone, message, website }),
+        body: JSON.stringify(check.data),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || "Something went wrong. Please try again.");
+        throw new Error(
+          data.error || "Something went wrong. Please try again."
+        );
       }
       const result = await res.json();
-      if (result.ok !== true) throw new Error("Please call (541) 550-5311 to confirm your request.");
+      if (result.ok !== true)
+        throw new Error(
+          "Please call (541) 550-5311 to confirm your request."
+        );
       setStatus("sent");
       trackConversion("contact_request_sent");
     } catch (err) {
       setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
+      setErrorMsg(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
     } finally {
       sending.current = false;
     }
@@ -78,8 +86,9 @@ export default function ContactForm() {
           className="mx-auto mt-4 max-w-[380px] font-inter text-[14px] font-light leading-[1.7]"
           style={{ color: CREAM }}
         >
-          Your appointment is not booked yet. Our front desk will contact you to confirm a visit, usually within one business day.
-          For anything urgent, please call (541) 550&#8209;5311.
+          Your appointment is not booked yet. Our front desk will contact you to
+          confirm a visit, usually within one business day. For anything urgent,
+          please call (541) 550&#8209;5311.
         </p>
       </div>
     );
@@ -92,37 +101,48 @@ export default function ContactForm() {
       onSubmit={onSubmit}
       noValidate
       className="mx-auto max-w-[640px]"
-      aria-describedby={errorMsg ? "contact-error" : undefined}
+      aria-describedby={errorMsg ? "contact-error" : "contact-helper"}
     >
-      <div hidden aria-hidden="true"><label>Leave this field empty<input name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
+      <div hidden aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
         <Field
           label="Name"
           name="name"
+          required
           value={name}
           onChange={setName}
           autoComplete="name"
           disabled={submitting}
         />
         <Field
-          label="Email"
-          name="email"
-          type="email"
-          required
-          value={email}
-          onChange={setEmail}
-          autoComplete="email"
-          disabled={submitting}
-        />
-      </div>
-      <div className="mt-5 sm:mt-6">
-        <Field
-          label="Phone (optional)"
+          label="Phone (or email below)"
           name="phone"
           type="tel"
           value={phone}
           onChange={setPhone}
           autoComplete="tel"
+          disabled={submitting}
+        />
+      </div>
+      <div className="mt-5 sm:mt-6">
+        <Field
+          label="Email (or phone above)"
+          name="email"
+          type="email"
+          value={email}
+          onChange={setEmail}
+          autoComplete="email"
           disabled={submitting}
         />
       </div>
@@ -164,10 +184,12 @@ export default function ContactForm() {
           {submitting ? "Sending…" : "Request an appointment"}
         </button>
         <p
-          className="font-inter text-[12px] font-light leading-[1.6]"
+          id="contact-helper"
+          className="max-w-[300px] font-inter text-[12px] font-light leading-[1.6]"
           style={{ color: LABEL_COLOR }}
         >
-          Only email is required. Please do not include private medical details.
+          Share your name and either a phone number or email. Please do not
+          include sensitive medical history in this public form.
         </p>
       </div>
     </form>

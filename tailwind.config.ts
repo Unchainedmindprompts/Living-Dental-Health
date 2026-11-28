@@ -13,7 +13,7 @@ const config: Config = {
         "charcoal-soft": "#3A3631",
         "warm-gray": "#625C52",
         sage: "#556649",
-        "sage-deep": "#5C6B4A",
+        "sage-deep": "#45563B",
         "sage-soft": "#B6C0A6",
         rule: "rgba(28,26,23,0.10)",
         line: "rgba(28,26,23,0.18)",

@@ -1,5 +1,6 @@
+import { BUSINESS } from "./business";
 export type EvidenceLink = { title: string; description: string; href: string; entity?: string; image?: string; alt?: string };
-const origin = "https://livingdentalhealth.com";
+const origin = BUSINESS.origin;
 const doctor: EvidenceLink = { title: "Meet Dr. Andy Engel", description: "Practicing in Bend since 1998. OHSU DMD, with more than 1,000 hours of continuing education in smile design, cosmetic dentistry, and full mouth reconstruction.", href: "/about", entity: `${origin}/#doctor` };
 const veneers: EvidenceLink = { title: "Porcelain veneers: a fuller smile", description: "Explore how photography, a diagnostic wax-up, and smile design guided treatment for chipped and discolored teeth.", href: "/before-and-after#case-01", entity: `${origin}/before-and-after#case-01`, image: "/case-01.webp", alt: "Before and after porcelain veneers by Dr. Andy Engel — Case 01" };
 const reconstruction: EvidenceLink = { title: "Rebuilding worn and damaged teeth", description: "Explore a full mouth reconstruction combining crowns and veneers to restore worn teeth and improve function and appearance.", href: "/before-and-after#case-02", entity: `${origin}/before-and-after#case-02`, image: "/case-02.webp", alt: "Before and after full mouth reconstruction by Dr. Andy Engel — Case 02" };
@@ -18,8 +19,4 @@ export const careEvidence = {
   general: { title: "Meet your dentist and explore his restorative work", intro: "From preventive visits to restoring damaged teeth, learn who will provide your care and see examples of his work.", links: [doctor, crowns, { title: "Your first dental appointment", description: "Find out what to bring, what the examination includes, and how your next steps are planned.", href: "/articles/understanding-your-first-dental-appointment-at-living-dental-health" }] }
 } satisfies Record<string, {title: string; intro: string; links: EvidenceLink[]}>;
 export type EvidenceKey = keyof typeof careEvidence;
-export const practiceAwards = [
-  { label: "2026 Platinum — Dental Hygiene Clinic", href: "https://bend.communityvotes.com/2026/01/healthcare/dental-hygiene-clinic" },
-  { label: "2025 Platinum — Dental Hygiene Clinic", href: "https://bend.communityvotes.com/2025/01/healthcare/dental-hygiene-clinic" },
-  { label: "2025 Gold — Dental Clinic", href: "https://bend.communityvotes.com/2025/01/healthcare/dental-clinic" }
-];
+export const practiceAwards = BUSINESS.awards.map(({ label, href }) => ({ label, href }));

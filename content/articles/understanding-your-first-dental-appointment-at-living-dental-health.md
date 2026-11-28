@@ -1,6 +1,6 @@
 ---
 slug: understanding-your-first-dental-appointment-at-living-dental-health
-datePublished: '2025-08-01T05:00:36-07:00'
+datePublished: '2025-08-01T12:00:00Z'
 featuredImage: /images/articles/uploads/2025/07/LDH-Blog-Images.jpg
 imageAlt: >-
   A new patient at their first comprehensive dental exam with Dr. Andy Engel at
@@ -22,7 +22,7 @@ excerpt: >-
   Your first dental visit in Bend: what to bring, what the exam includes, why
   cleaning is scheduled separately, and how to discuss treatment and costs.
 alternativeHeadline: 'First Dental Appointment: What to Expect at Living Dental Health'
-dateModified: '2026-09-25T00:00:00-07:00'
+dateModified: '2026-09-25T12:00:00Z'
 keywords:
   - first dental appointment what to expect
   - new patient dental exam Bend

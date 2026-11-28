@@ -3,10 +3,11 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import { teamPageSchema, sanitizeJsonLd } from "@/lib/schema";
+import { teamPageSchema, serializeJsonLd } from "@/lib/schema";
 
-const SAGE = "#6B7C5C";
-const SAGE_LABEL = "#9CAF88";
+const SAGE = "#556649";
+const SAGE_LABEL = "#556649";
+const SAGE_ON_DARK = "#A8BA96";
 
 export const metadata: Metadata = serviceMetadata(
   "/team",
@@ -97,7 +98,7 @@ export default function TeamPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(sanitizeJsonLd(teamPageSchema)),
+          __html: serializeJsonLd(teamPageSchema),
         }}
       />
       <main
@@ -227,11 +228,11 @@ export default function TeamPage() {
                 <figure
                   key={r.author}
                   className="flex flex-col gap-5 border-l-2 bg-[#1C1A17] p-7"
-                  style={{ borderColor: SAGE }}
+                  style={{ borderColor: SAGE_ON_DARK }}
                 >
                   <span
                     className="font-inter text-[12px] tracking-[0.2em]"
-                    style={{ color: SAGE }}
+                    style={{ color: SAGE_ON_DARK }}
                   >
                     ★★★★★
                   </span>
@@ -239,7 +240,7 @@ export default function TeamPage() {
                     “{r.quote}”
                   </blockquote>
                   <figcaption className="mt-auto font-inter text-[12px] font-light uppercase tracking-[0.16em] text-cream-soft/65">
-                    {r.author} <span style={{ color: SAGE_LABEL }}>·</span>{" "}
+                    {r.author} <span style={{ color: SAGE_ON_DARK }}>·</span>{" "}
                     Google
                   </figcaption>
                 </figure>

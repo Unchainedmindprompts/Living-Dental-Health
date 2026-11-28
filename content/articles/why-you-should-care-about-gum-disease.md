@@ -1,8 +1,8 @@
 ---
 title: "The Icky Truth About Gum Disease and Why You Should Care"
 slug: "why-you-should-care-about-gum-disease"
-datePublished: "2021-07-26T16:22:19-07:00"
-dateModified: "2026-07-22T00:00:00-07:00"
+datePublished: "2021-07-26T12:00:00Z"
+dateModified: "2026-07-22T12:00:00Z"
 excerpt: "Bleeding gums are a red flag, not a normal thing. Learn what causes gum disease, why flossing and cleanings matter, and the health risks of ignoring it — from Living Dental Health in Bend."
 featuredImage: "/images/articles/uploads/2021/08/gum-disease.jpg"
 imageAlt: "A close-up of teeth and gums being examined for gum disease at Living Dental Health in Bend, Oregon."
