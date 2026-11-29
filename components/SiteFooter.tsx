@@ -105,6 +105,17 @@ export default function SiteFooter() {
           <p>
             © 2026 {BUSINESS.legalName} · Practice NPI {BUSINESS.npi}
           </p>
+          <p>
+            Website by{" "}
+            <a
+              href="https://www.kodecite.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sweep"
+            >
+              Kodecite
+            </a>
+          </p>
           <div className="flex gap-6">
             <Link href="/privacy" className="sweep">
               Privacy
