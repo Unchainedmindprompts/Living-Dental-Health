@@ -3,6 +3,8 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   sedationDentistryFaq as FAQ,
   sedationDentistryPageSchema,
@@ -273,6 +275,74 @@ export default function SedationDentistryPage() {
             </p>
           </div>
         </section>
+
+        <ComparisonTable
+          id="comfort-options-comparison"
+          eyebrow="comfort & sedation comparison"
+          heading="Matching comfort options to"
+          headingItalic="your level of anxiety"
+          intro="Most nervous patients in Bend discover that an unhurried appointment and gentle local anesthesia are enough—while others sleep much better knowing mild oral Halcion sedation is available."
+          caption="Comparison of unhurried chairside care with local anesthesia, mild oral Halcion conscious sedation, and outside specialist referral for IV sedation or general anesthesia."
+          columns={[
+            "What to Expect",
+            "Unrushed Pace + Gentle Local Anesthesia",
+            "Mild Oral Sedation (Halcion / Triazolam)",
+            "IV Sedation or General Anesthesia (Referred Out)",
+          ]}
+          rows={[
+            [
+              "Provided in-house at Living Dental Health?",
+              "Yes — standard at every hygiene, restorative, and surgical visit",
+              "Yes — prescribed selectively by Dr. Engel after reviewing your medical history",
+              "No — referred to a trusted Bend oral surgeon or dental anesthesiologist when appropriate",
+            ],
+            [
+              "Level of awareness",
+              "Fully awake, calm, and in complete control with pause signals anytime",
+              "Conscious and responsive, yet deeply relaxed (light chairside sleep is common)",
+              "Deep IV sedation or full unconsciousness with specialized anesthesia monitoring",
+            ],
+            [
+              "Driving & recovery after your visit",
+              "Drive yourself home and return to normal Bend activities once numbness fades",
+              "Adult driver required to and from 930 SW Yates Dr; rest at home for the remainder of the day",
+              "Escort, fasting, and surgical-center recovery protocols managed by the specialist",
+            ],
+            [
+              "Best fit for (ages 12+)",
+              "Routine 60-minute cleanings, talk-first consults, fillings, crowns, and mild apprehension",
+              "Moderate dental anxiety, strong gag reflex, past rough experiences, or longer implant/surgical visits",
+              "Severe medical phobia, complex hospital-grade cases, or patients who require being completely asleep",
+            ],
+          ]}
+          footnote="Safety comes first: bring a complete list of current medications and supplements to your consultation so Dr. Engel can verify whether Halcion (triazolam) is safe and appropriate for you."
+        />
+
+        <RelatedGuides
+          eyebrow="dental anxiety patient guides"
+          heading="Judgment-free reading for"
+          headingItalic="nervous patients"
+          guides={[
+            {
+              title: "Dental Anxiety in Bend, OR: Gentle Pace, First Visits & Oral Sedation Guide",
+              href: "/articles/dental-anxiety-gentle-dentist-bend-oregon-oral-sedation-guide",
+              summary:
+                "What happens at a talk-first visit if you have avoided the dentist for years—and how 60-minute hygiene visits and Halcion work.",
+            },
+            {
+              title: "Dental Anxiety and Sedation Options at Living Dental Health",
+              href: "/articles/dental-anxiety-and-sedation-options",
+              summary:
+                "How chairside communication, thorough numbing, and mild oral sedation work together—plus safety and driver planning.",
+            },
+            {
+              title: "Hate the Dentist? Get Connected to a Bend Team That Listens",
+              href: "/articles/hate-the-dentist-have-dental-anxiety-get-connected-to-a-dentist-who-cares",
+              summary:
+                "Practical ways to regain control over dental appointments without feeling lectured or rushed.",
+            },
+          ]}
+        />
 
         {/* FAQ */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">

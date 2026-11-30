@@ -10,19 +10,23 @@ import type { Metadata } from "next";
 import { homeSchema, homeFaq, serializeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
+  title: "Living Dental Health — Family, Cosmetic & Implant Dentist in Bend, OR",
+  description:
+    "Dr. Andy Engel, DMD — Westside Bend dental studio (930 SW Yates Dr) providing family dentistry (ages 12+), cosmetic dentistry, ClearCorrect, 3D-guided dental implants, and full mouth reconstruction since 1998.",
   alternates: { canonical: "https://livingdentalhealth.com" },
   openGraph: {
-    title: "Living Dental Health — Family Dentist in Bend, Oregon",
+    title: "Living Dental Health — Family, Cosmetic & Implant Dentist in Bend, OR",
     description:
-      "Customized care, with a gentle touch. Dr. Andy Engel, DMD — a private dental studio serving Central Oregonians age 12+ in Bend since 1998.",
+      "Dr. Andy Engel, DMD — Westside Bend dental studio providing family, cosmetic, and 3D-guided implant dentistry in Bend since 1998.",
     url: "https://livingdentalhealth.com",
     images: ["/hero-couple-enhanced.jpg"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Living Dental Health — Family Dentist in Bend, Oregon",
-    description: "Customized care, with a gentle touch. Dr. Andy Engel, DMD.",
+    title: "Living Dental Health — Family, Cosmetic & Implant Dentist in Bend, OR",
+    description:
+      "Family, cosmetic, and 3D-guided implant dentistry in Westside Bend, OR with Dr. Andy Engel, DMD.",
     images: ["/hero-couple-enhanced.jpg"],
   },
 };
@@ -125,11 +129,12 @@ export default function HomePage() {
               Bend&rsquo;s Dentist Since 1998.
             </h1>
           </div>
-          <p className="mx-auto mt-6 max-w-[640px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray sm:mt-8 sm:text-[17px]">
-            Some patients have been with us since the beginning. Families,
-            neighbors, people we see at the mountain and wave to at
-            Phil&rsquo;s Trailhead. If you&rsquo;re looking for a dentist who
-            will still know your name in ten years, you&rsquo;ve found him.
+          <p className="mx-auto mt-6 max-w-[660px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray sm:mt-8 sm:text-[17px]">
+            In Westside Bend at 930 SW Yates Dr, Dr. Andy Engel cares for teens
+            and adults ages 12+ across family dentistry, cosmetic smile design,
+            and 3D-guided dental implants. If you&rsquo;re looking for a dentist
+            who waves to you at Phil&rsquo;s Trailhead and still knows your name
+            in ten years, you&rsquo;ve found him.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href="/contact" className="rounded-full bg-sage px-7 py-3.5 text-[13px] font-medium text-cream transition-colors hover:bg-charcoal">Request an Appointment</Link>

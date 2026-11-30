@@ -3,6 +3,8 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   patientInfoFaq as FAQ,
   patientInfoPageSchema,
@@ -318,6 +320,75 @@ export default function PatientInfoPage() {
             </div>
           </div>
         </section>
+
+        <ComparisonTable
+          id="coverage-options"
+          eyebrow="payment & coverage comparison"
+          heading="How Bend patients cover"
+          headingItalic="preventive & restorative care"
+          intro="Whether you carry employer PPO dental insurance, recently moved or retired to Central Oregon without coverage, or are phasing a larger restorative plan, our team reviews every option clearly before treatment begins."
+          caption="Comparison of in-network PPO dental insurance, out-of-network PPO benefits, the Living Dental Health In-Office Dental Plan, and CareCredit financing."
+          columns={[
+            "Coverage Path",
+            "How It Works at Living Dental Health",
+            "Best Suited For",
+          ]}
+          rows={[
+            [
+              "In-Network PPO Insurance",
+              "Contracted plan allowances apply; our Bend front desk submits claims and provides pre-treatment estimates",
+              "Patients enrolled in one of our participating PPO dental plans",
+            ],
+            [
+              "Out-of-Network PPO Insurance",
+              "You can still choose Dr. Engel with most PPO plans; we file claims on your behalf and help verify how your plan reimburses out-of-network care",
+              "Patients keeping an employer or retiree PPO who prioritize a single-dentist relationship over insurer-assigned rosters",
+            ],
+            [
+              "Living Dental Health In-Office Plan",
+              "Direct membership with our practice covering preventive care (cleanings, exams, routine X-rays) plus options for ongoing care—no deductibles or claim denials",
+              "Self-employed Central Oregonians, retirees, and families without traditional dental insurance",
+            ],
+            [
+              "CareCredit Monthly Financing",
+              "Spreads larger restorative, cosmetic, implant, or phased reconstruction plans into predictable monthly payments",
+              "Implants, crowns, ClearCorrect, or multi-stage care alongside or independent of insurance",
+            ],
+          ]}
+          footnote="Call (541) 550-5311 with your insurance card—or ask about our in-office dental plan—and Samantha and our front-office team will walk through your exact options before your appointment."
+        />
+
+        <RelatedGuides
+          eyebrow="new patient & insurance guides"
+          heading="Helpful guides for"
+          headingItalic="new Bend patients"
+          guides={[
+            {
+              title: "New to Bend? PPO Dental Insurance, Out-of-Network Care & Membership Guide",
+              href: "/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide",
+              summary:
+                "Plain-English guide to PPO annual maximums, in-network vs. out-of-network claims, CareCredit, and our in-office dental plan.",
+            },
+            {
+              title: "Understanding Your First Dental Appointment at Living Dental Health",
+              href: "/articles/understanding-your-first-dental-appointment-at-living-dental-health",
+              summary:
+                "What happens during your initial conversation, exam, and 60-minute hygiene visit at 930 SW Yates Dr.",
+            },
+            {
+              title: "How Going Out-of-Network for Dental Care May Save Your Teeth & Wallet",
+              href: "/articles/how-going-out-of-network-for-dental-care-may-save-your-teeth-and-wallet",
+              summary:
+                "Why conservative, unhurried diagnostics often cost less long term than high-volume insurance-driven dentistry.",
+            },
+            {
+              title: "Dental Anxiety in Bend, OR: Gentle Pace & Oral Sedation Guide",
+              href: "/articles/dental-anxiety-gentle-dentist-bend-oregon-oral-sedation-guide",
+              summary:
+                "Returning after years away from the dentist? Here is how we pace first visits with zero lectures or rushing.",
+            },
+          ]}
+        />
 
         {/* FAQ — visible, mirrors FAQPage schema */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">

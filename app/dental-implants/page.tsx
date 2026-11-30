@@ -1,4 +1,6 @@
 import CareEvidence from "@/components/CareEvidence";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import { withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -309,6 +311,112 @@ export default function DentalImplantsPage() {
           <p className="mt-7 text-[15px] leading-relaxed text-charcoal-soft">Start by telling us which tooth or teeth concern you, whether you have recent dental records, and what you hope to achieve. We will arrange an examination so you can discuss implants and alternatives with Dr. Engel.</p>
           <Link href="/contact" className="mt-6 inline-block rounded-full bg-sage px-7 py-3 text-cream">Request an implant consultation</Link>
         </section>
+
+        <ComparisonTable
+          id="workflow-comparison"
+          eyebrow="care model comparison"
+          heading="Single-dentist 3D-guided implants vs."
+          headingItalic="multi-office referrals"
+          intro="At Living Dental Health in Westside Bend, Dr. Andy Engel plans your implant on in-house 3D CBCT imaging, prints a custom surgical guide in-house, places the implant, and designs the final porcelain crown under one roof."
+          caption="Comparison of single-dentist 3D-guided implant workflow at Living Dental Health versus a multi-office surgical referral model."
+          columns={[
+            "Stage of Care",
+            "Living Dental Health (Under One Roof in Bend)",
+            "Typical Multi-Office Referral Workflow",
+          ]}
+          rows={[
+            [
+              "3D CBCT Bone & Nerve Scan",
+              "Captured in-house at 930 SW Yates Dr during your planning visit",
+              "Often referred to an outside imaging center or separate surgical clinic",
+            ],
+            [
+              "Crown-Down Surgical Planning",
+              "Dr. Engel plans final crown bite and angle first, then 3D-prints a custom surgical guide in-house",
+              "Surgeon places the fixture; restorative dentist adapts the crown months later",
+            ],
+            [
+              "Extraction & Bone Grafting (If Needed)",
+              "Performed in-house by Dr. Engel with optional mild oral Halcion sedation",
+              "Coordinated across separate surgical and restorative offices",
+            ],
+            [
+              "Final Abutment, Crown & Follow-Up",
+              "Restored and maintained by the same dentist and hygiene team who planned your surgery",
+              "Split records, separate billing offices, and handoffs between providers",
+            ],
+          ]}
+          footnote="When a case involves complex medical needs or requires IV sedation or general anesthesia, Dr. Engel coordinates transparently with trusted Bend specialists."
+        />
+
+        <ComparisonTable
+          id="estimate-checklist"
+          eyebrow="transparent fee checklist"
+          heading="What every Bend dental implant estimate"
+          headingItalic="should itemize"
+          intro="Advertised 'implant-only' prices often cover just the titanium post. When comparing quotes in Central Oregon, ask each office to confirm which clinical stages are included in writing."
+          caption="Itemized dental implant estimate checklist comparing full-scope treatment plans versus implant-fixture-only quotes."
+          columns={[
+            "Treatment Component",
+            "Why It Matters Clinically",
+            "Questions to Ask Before Starting",
+          ]}
+          rows={[
+            [
+              "Exam & 3D CBCT Imaging",
+              "Measures exact bone height, width, sinus floor, and nerve position before surgery",
+              "Is the 3D CBCT scan included in my diagnostic or surgical estimate?",
+            ],
+            [
+              "Tooth Removal & Socket Graft",
+              "Preserves jawbone ridge volume when a failing tooth must be removed first",
+              "Do I need an extraction or bone graft, and how does that affect healing time?",
+            ],
+            [
+              "Custom 3D Surgical Guide & Implant Post",
+              "Guides precise angle and depth so the implant supports natural chewing forces",
+              "Does the quote use a custom 3D surgical guide, and is post-op follow-up included?",
+            ],
+            [
+              "Temporary Tooth (When Needed)",
+              "Maintains appearance or spacing while bone integrates over several months",
+              "What will I wear in a visible smile zone while the implant heals?",
+            ],
+            [
+              "Custom Abutment & Final Crown",
+              "The connector and custom ceramic tooth you actually see and chew with every day",
+              "Are both the abutment and final custom crown included, or billed separately later?",
+            ],
+          ]}
+          footnote="Living Dental Health provides written, itemized treatment estimates after your examination—never teaser pricing. PPO out-of-network and in-network benefits, CareCredit, and our in-office dental plan can all be reviewed up front."
+        />
+
+        <RelatedGuides
+          eyebrow="bend implant patient guides"
+          heading="Read before your"
+          headingItalic="implant consultation"
+          guides={[
+            {
+              title: "3D-Guided Dental Implants in Bend, OR: One-Dentist Planning & Estimate Guide",
+              href: "/articles/dental-implants-bend-oregon-3d-guided-single-dentist-guide",
+              summary:
+                "Step-by-step look at in-house 3D CBCT scans, 3D-printed surgical guides, healing timelines, and how to compare Bend implant quotes.",
+            },
+            {
+              title: "Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?",
+              href: "/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile",
+              summary:
+                "Compare jawbone support, neighboring tooth preparation, hygiene maintenance, and timing for single-tooth replacement.",
+            },
+            {
+              title: "Why a Missing Tooth and a Bone Graft Often Go Hand in Hand",
+              href: "/articles/a-missing-tooth-and-a-bone-graft-goes-hand-in-hand-understanding-the-importance-of-bone-grafts-to-long-term-oral-health",
+              summary:
+                "How jawbone volume changes after tooth loss and when socket preservation or ridge grafting protects your future implant.",
+            },
+          ]}
+        />
+
         <CareEvidence kind="implants" awards={false} />
 
         {/* FAQ — visible, mirrors FAQPage schema */}

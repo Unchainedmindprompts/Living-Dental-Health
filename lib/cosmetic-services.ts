@@ -40,6 +40,69 @@ export const cosmeticServices = {
         },
       },
     ],
+    comparisonTable: {
+      eyebrow: "cosmetic option comparison",
+      heading: "Comparing whitening, bonding, and",
+      headingItalic: "porcelain veneers",
+      intro:
+        "Different cosmetic concerns call for different tools. Use this overview to frame your conversation with Dr. Engel.",
+      caption:
+        "Comparison of professional teeth whitening, cosmetic dental bonding, and porcelain veneers at Living Dental Health in Bend, Oregon.",
+      columns: [
+        "Factor",
+        "Professional Whitening",
+        "Cosmetic Bonding",
+        "Porcelain Veneers",
+      ],
+      rows: [
+        [
+          "Best suited for",
+          "Natural enamel staining or yellowing on healthy teeth",
+          "Small chips, minor gaps, or single-tooth edge wear",
+          "Deep discoloration, worn edges, shape asymmetry, or multi-tooth smile design",
+        ],
+        [
+          "Effect on existing crowns or fillings",
+          "Does not lighten existing porcelain or composite work",
+          "Shade-matched resin sculpted directly to the tooth",
+          "Replaces visible front surface with custom-shaded ceramic",
+        ],
+        [
+          "Tooth preparation",
+          "None (non-invasive)",
+          "Minimal or none",
+          "Conservative enamel preparation tailored to bite and smile line",
+        ],
+        [
+          "Typical visit sequence",
+          "Exam + custom bleaching or in-office plan",
+          "Often completed in a single visit",
+          "Smile design planning + preparation and final placement visits",
+        ],
+      ],
+      footnote:
+        "Suitability, sequence, and itemized fees depend on your clinical exam, tooth sensitivity, and any existing restorations.",
+    },
+    relatedGuides: [
+      {
+        title: "The Benefits of Cosmetic Dentistry for Your Smile & Confidence",
+        href: "/articles/the-benefits-of-cosmetic-dentistry-and-how-it-can-improve-your-smile-and-confidence",
+        summary:
+          "How Dr. Engel sequences whitening, conservative bonding, veneers, and aligners around your goals.",
+      },
+      {
+        title: "Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Reconstruction?",
+        href: "/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction",
+        summary:
+          "When enamel wear or chipping needs structural bite protection alongside cosmetic brightness.",
+      },
+      {
+        title: "Sparkling Water and Your Teeth: What to Know About Enamel",
+        href: "/articles/sparkling-water-and-your-teeth",
+        summary:
+          "Everyday habits in Central Oregon that affect enamel brightness, acid wear, and sensitivity.",
+      },
+    ],
     faq: [
       {
         q: "Does Living Dental Health offer teeth whitening in Bend?",
@@ -103,6 +166,74 @@ export const cosmeticServices = {
       {
         heading: "ClearCorrect and Invisalign are different brands",
         body: "Living Dental Health offers ClearCorrect. Invisalign is a separate clear-aligner brand. If you have been researching Invisalign, you are welcome to ask about ClearCorrect and whether it suits your goals. The recommendation starts with your examination, not a brand preference.",
+      },
+    ],
+    comparisonTable: {
+      eyebrow: "aligner & smile options",
+      heading: "Comparing ClearCorrect with",
+      headingItalic: "other alignment paths",
+      intro:
+        "Dr. Engel has provided clear aligner therapy in Bend since 2001 for adults and teens (ages 12+). Here is how in-office ClearCorrect compares with other ways patients consider straightening or refining teeth.",
+      caption:
+        "Comparison of ClearCorrect clear aligners at Living Dental Health versus unsupervised mail-order aligners, bonding or veneers, and specialist orthodontics.",
+      columns: [
+        "Consideration",
+        "In-Office ClearCorrect (Dr. Engel)",
+        "Mail-Order / Remote Trays",
+        "Bonding or Porcelain Veneers",
+        "Specialist Orthodontist (Braces)",
+      ],
+      rows: [
+        [
+          "Diagnostic exam & X-rays first",
+          "Yes — full gum, bone, cavity, and bite exam in Bend before any tooth movement",
+          "Often relies on self-impressions or scan kiosks without a complete periodontal/cavity exam",
+          "Yes — evaluates enamel thickness, bite load, and shade harmony",
+          "Yes — comprehensive orthodontic cephalometric and skeletal assessment",
+        ],
+        [
+          "Best candidate profile (ages 12+)",
+          "Mild-to-moderate crowding, spacing, orthodontic relapse, or pre-restorative alignment",
+          "High risk if hidden gum disease, root issues, or bite interference go undiagnosed",
+          "Minor gaps, chipped edges, or shape/color changes where tooth roots are already well positioned",
+          "Severe skeletal jaw discrepancies, complex bite corrections, or children under age 12",
+        ],
+        [
+          "In-person supervision & refinements",
+          "Monitored chairside by Dr. Engel with bite checks, attachments if needed, and retention planning",
+          "Remote app check-ins; no chairside bite calibration",
+          "Completed in 1–2 restorative visits; does not move tooth roots",
+          "Managed in-person with brackets, wires, or specialist appliances",
+        ],
+        [
+          "Retention & restorative coordination",
+          "Custom retainers planned up front; seamless coordination if whitening or bonding follows",
+          "Retainers often sold separately without in-person bite verification",
+          "Nightguard often recommended if clenching or bruxism is present",
+          "Orthodontic retainers managed by the specialist office",
+        ],
+      ],
+      footnote:
+        "ClearCorrect and Invisalign are separate doctor-supervised clear aligner brands; Living Dental Health provides ClearCorrect. When complex skeletal orthodontics is the smarter path, Dr. Engel refers directly to a trusted Bend orthodontist.",
+    },
+    relatedGuides: [
+      {
+        title: "ClearCorrect Clear Aligners for Adults & Teens (12+) in Bend, OR",
+        href: "/articles/clearcorrect-clear-aligners-adults-teens-bend-oregon-guide",
+        summary:
+          "What 25 years of clear aligner care in Bend taught Dr. Engel about predictable movement, daily wear, and retainers.",
+      },
+      {
+        title: "The Advantages of Clear Aligner Braces for Adults",
+        href: "/articles/the-advantages-of-clear-aligner-braces-for-adults",
+        summary:
+          "How removable aligners fit around meals, work, hygiene, and active Central Oregon routines.",
+      },
+      {
+        title: "Two Solutions for Achieving Your Perfect Smile",
+        href: "/articles/two-solutions-for-achieving-your-perfect-smile",
+        summary:
+          "Comparing tooth movement with cosmetic restorations when spacing, crowding, or worn edges overlap.",
       },
     ],
     faq: [

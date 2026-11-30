@@ -1,4 +1,6 @@
 import CareEvidence from "@/components/CareEvidence";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import { withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
@@ -297,6 +299,74 @@ export default function FullMouthReconstructionPage() {
             </ul>
           </div>
         </section>
+
+        <ComparisonTable
+          id="reconstruction-comparison"
+          eyebrow="scope & bite architecture"
+          heading="Single-tooth care vs. smile design vs."
+          headingItalic="full mouth reconstruction"
+          intro="Not every worn or damaged smile needs a full reconstruction—and not every worn bite is safe to treat with cosmetic veneers alone. Dr. Engel evaluates joints, muscles, and occlusion first so the plan matches the real cause."
+          caption="Comparison of single-tooth restorative dentistry, cosmetic smile design, and bite-calibrated full mouth reconstruction in Bend, Oregon."
+          columns={[
+            "Clinical Factor",
+            "Single-Tooth Crown or Filling",
+            "Cosmetic Smile Design",
+            "Full Mouth Reconstruction",
+          ]}
+          rows={[
+            [
+              "Primary clinical goal",
+              "Repair isolated decay, a cracked cusp, or a single worn restoration",
+              "Improve tooth color, symmetry, spacing, or shape in a stable, healthy bite",
+              "Rebuild lost vertical bite height, chewing function, jaw comfort, and aesthetics together",
+            ],
+            [
+              "Typical starting condition",
+              "1–2 affected teeth while neighboring teeth and jaw joints function comfortably",
+              "Healthy gums and balanced occlusion with aesthetic concerns on visible front teeth",
+              "Generalized bruxism/acid wear, multiple missing or failing teeth, collapsed bite, or chronic jaw strain",
+            ],
+            [
+              "Occlusal (bite) engineering",
+              "Conforms new crown or filling to your existing bite",
+              "Preserves existing functional guidance while refining smile proportions",
+              "Re-establishes balanced jaw joint (TMJ) position, anterior guidance, and even posterior force distribution",
+            ],
+            [
+              "Treatment pacing",
+              "Usually 1–2 appointments",
+              "Typically 2–3 visits (longer if paired with ClearCorrect alignment)",
+              "Comprehensive diagnostic records first, often sequenced in comfortable, predictable phases over months",
+            ],
+          ]}
+          footnote="When an individual tooth has nerve involvement requiring root canal therapy before crown restoration, Dr. Engel coordinates with a trusted Bend endodontist and completes the final bite-calibrated restoration in-house."
+        />
+
+        <RelatedGuides
+          eyebrow="reconstructive & bite guides"
+          heading="Related guides for"
+          headingItalic="worn or damaged teeth"
+          guides={[
+            {
+              title: "Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Reconstruction?",
+              href: "/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction",
+              summary:
+                "How Dr. Engel diagnoses grinding, acid erosion, cracked molars, and flattened front teeth—and chooses the most conservative lasting fix.",
+            },
+            {
+              title: "Unmasking the Damage of Clenching and Grinding Teeth",
+              href: "/articles/unmasking-the-damage-of-clenching-and-grinding-teeth-and-how-to-fight-back",
+              summary:
+                "Why Central Oregon stress and nighttime bruxism fracture enamel—and how custom occlusal guards and bite calibration protect restorations.",
+            },
+            {
+              title: "Why Your Chronic Headache May Be TMD—and How Your Dentist Can Help",
+              href: "/articles/why-your-chronic-headache-may-be-tmd-and-how-your-dentist-can-help",
+              summary:
+                "Understanding the connection between an unbalanced bite, jaw muscle fatigue, temple headaches, and restorative planning.",
+            },
+          ]}
+        />
 
         <CareEvidence kind="reconstruction" awards={false} />
 

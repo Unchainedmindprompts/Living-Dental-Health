@@ -2,7 +2,7 @@
 title: "Unmasking the Damage of Clenching and Grinding Teeth (and How to Fight Back!)"
 slug: "unmasking-the-damage-of-clenching-and-grinding-teeth-and-how-to-fight-back"
 datePublished: "2025-07-01T12:00:00Z"
-dateModified: "2026-07-21T12:00:00Z"
+dateModified: "2026-11-30T12:00:00Z"
 excerpt: "Clenching and grinding can quietly wreck your teeth and jaw. Dr. Andy Engel explains the damage they cause, why we do it, and how a custom night guard fights back."
 featuredImage: "/images/articles/uploads/2025/06/LDH-Blog-Images.jpg"
 imageAlt: "Teeth worn from clenching and grinding, and the custom night guard used to protect them, at Living Dental Health in Bend, Oregon."
@@ -99,4 +99,4 @@ So, how do you know if you’re part of the clenching and grinding teeth club?
 -   **The Morning After:** Waking up with a headache, a sore jaw, or even a sore TMJ (which can be more pronounced on one side if your clenching/grinding is imbalanced) are strong indicators — and if headaches are your main clue, a [chronic headache is often TMD in disguise](/articles/why-your-chronic-headache-may-be-tmd-and-how-your-dentist-can-help). You might also notice tightness in your sternocleidomastoid (SCM) neck muscles.
 -   **Your Sleep Partner:** Sometimes, the most direct evidence comes from your partner. If they’ve told you they hear you clenching or grinding in your sleep, take it seriously!
 
-Clenching and grinding teeth are more than just annoying habits; they are silent destroyers that can have serious ramifications on your oral health. Being proactive before things go south is a wise investment in your teeth. So go to the restroom and take a look at your mouth in the mirror. How do your teeth look? Or better yet, give us a call and schedule a dental exam with [Dr. Andy Engel](/about). Assessing for clenching and grinding is part of a normal exam. He will give you his honest opinion and if he notes signs of clenching and grinding, will provide a conservative plan to address it.
+Clenching and grinding teeth are more than just annoying habits; they are silent destroyers that can have serious ramifications on your oral health. If grinding has already chipped or flattened your teeth, read our [Bend guide to crowns, veneers, nightguards, and bite reconstruction](/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction). Being proactive before things go south is a wise investment in your teeth—so review our [new patient & insurance details](/patient-info), [request an appointment online](/contact), or call us to schedule a dental exam with [Dr. Andy Engel](/about). Assessing for clenching and grinding is part of a normal exam. He will give you his honest opinion and if he notes signs of clenching and grinding, will provide a conservative plan to address it.

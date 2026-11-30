@@ -33,18 +33,29 @@ export function LeafToothMark({
   );
 }
 
+const TREATMENT_LINKS: { label: string; href: string }[] = [
+  { label: "Dental Implants", href: "/dental-implants" },
+  { label: "Full Mouth Reconstruction", href: "/full-mouth-reconstruction" },
+  { label: "Cosmetic Dentistry", href: "/cosmetic-dentistry" },
+  { label: "ClearCorrect Aligners", href: "/clear-correct-braces" },
+  { label: "General Dentistry & Crowns", href: "/general-dentistry" },
+  { label: "Sedation Dentistry", href: "/sedation-dentistry" },
+  { label: "Implants & Oral Surgery", href: "/implants-surgery" },
+];
+
 const PRACTICE_LINKS: { label: string; href: string }[] = [
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/#services" },
+  { label: "Meet Dr. Engel", href: "/about" },
+  { label: "The Team", href: "/team" },
   { label: "Smile Gallery", href: "/before-and-after" },
-  { label: "New Patients", href: "/patient-info" },
+  { label: "New Patients & Insurance", href: "/patient-info" },
+  { label: "Patient Guides", href: "/articles" },
   { label: "Contact", href: "/contact" },
 ];
 
 export default function SiteFooter() {
   return (
     <footer className="bg-[#1C1A17] text-cream-soft">
-      <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-14 sm:gap-12 sm:px-6 sm:py-20 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:gap-12 sm:px-6 sm:py-20 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1.15fr_0.95fr]">
         <div>
           <div className="flex items-center gap-3">
             <LeafToothMark color="var(--sage-soft)" />
@@ -61,23 +72,35 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <p className="eyebrow mb-4 text-sage-soft">Visit</p>
+          <p className="eyebrow mb-4 text-sage-soft">Visit &amp; Hours</p>
           <ul className="space-y-2 text-[14px] text-cream-soft/85">
             <li>{BUSINESS.address.streetAddress}</li>
             <li>{BUSINESS.address.cityStateZip}</li>
+            <li>
+              <a className="sweep" href={BUSINESS.phoneHref}>
+                {BUSINESS.phoneDisplay}
+              </a>
+            </li>
             <li>
               <a className="sweep" href={BUSINESS.emailHref}>
                 {BUSINESS.email}
               </a>
             </li>
+            <li className="pt-2 text-cream-soft/75">{BUSINESS.hours.summary}</li>
+            <li className="text-cream-soft/65">{BUSINESS.hours.closedSummary}</li>
           </ul>
         </div>
 
         <div>
-          <p className="eyebrow mb-4 text-sage-soft">Hours</p>
+          <p className="eyebrow mb-4 text-sage-soft">Treatments</p>
           <ul className="space-y-2 text-[14px] text-cream-soft/85">
-            <li>{BUSINESS.hours.summary}</li>
-            <li>{BUSINESS.hours.closedSummary}</li>
+            {TREATMENT_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link className="sweep" href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -85,17 +108,12 @@ export default function SiteFooter() {
           <p className="eyebrow mb-4 text-sage-soft">Practice</p>
           <ul className="space-y-2 text-[14px] text-cream-soft/85">
             {PRACTICE_LINKS.map((item) => (
-              <li key={item.label}>
+              <li key={item.href}>
                 <Link className="sweep" href={item.href}>
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <a className="sweep" href={BUSINESS.phoneHref}>
-                {BUSINESS.phoneDisplay}
-              </a>
-            </li>
           </ul>
         </div>
       </div>

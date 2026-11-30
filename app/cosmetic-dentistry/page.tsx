@@ -1,4 +1,6 @@
 import CareEvidence from "@/components/CareEvidence";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import { withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
@@ -306,6 +308,74 @@ export default function CosmeticDentistryPage() {
             </p>
           </div>
         </section>
+
+        <ComparisonTable
+          id="cosmetic-modalities"
+          eyebrow="smile design guide"
+          heading="Matching cosmetic treatments to"
+          headingItalic="what you want to change"
+          intro="Dr. Engel has practiced cosmetic dentistry in Bend since 1999 and ClearCorrect since 2001. Rather than pushing one procedure, he matches conservative options to your enamel, bite, and timeline."
+          caption="Comparison of cosmetic dental treatments at Living Dental Health: professional whitening, dental bonding, ClearCorrect aligners, and porcelain veneers."
+          columns={[
+            "Primary Goal",
+            "Recommended Approach",
+            "How Natural Enamel Is Treated",
+            "Typical Timeline",
+          ]}
+          rows={[
+            [
+              "Brighten natural tooth shade",
+              "Professional Teeth Whitening (/teeth-whitening)",
+              "Non-invasive; lifts staining on natural enamel (does not change existing crowns or fillings)",
+              "Consultation + custom bleaching or in-office plan",
+            ],
+            [
+              "Fix a small chip, worn edge, or narrow gap",
+              "Cosmetic Dental Bonding",
+              "Mercury-free composite sculpted conservatively onto the tooth in one visit",
+              "Often 1 appointment",
+            ],
+            [
+              "Straighten crowded, rotated, or spaced teeth (ages 12+)",
+              "ClearCorrect Clear Aligners (/clear-correct-braces)",
+              "Moves natural teeth into healthier alignment without metal brackets, preserving enamel",
+              "Individualized series of removable trays + custom retainers",
+            ],
+            [
+              "Reshape discolored, worn, or uneven front teeth",
+              "Custom Porcelain Veneers",
+              "Conservative ceramic shells designed around facial proportions, lip line, and bite harmony",
+              "Smile design planning + preparation & seating visits",
+            ],
+          ]}
+          footnote="When front-tooth wear comes from heavy grinding or bite collapse rather than surface cosmetics alone, Dr. Engel evaluates whether bite-calibrated Full Mouth Reconstruction or a custom nightguard is needed to protect your ceramic work."
+        />
+
+        <RelatedGuides
+          eyebrow="cosmetic & smile design guides"
+          heading="Explore Bend guides on"
+          headingItalic="veneers, aligners & smile care"
+          guides={[
+            {
+              title: "ClearCorrect Clear Aligners for Adults & Teens (12+) in Bend, OR",
+              href: "/articles/clearcorrect-clear-aligners-adults-teens-bend-oregon-guide",
+              summary:
+                "How doctor-supervised ClearCorrect works in Bend—including candidacy, everyday wear, retainers, and when veneers or orthodontics make more sense.",
+            },
+            {
+              title: "Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Reconstruction?",
+              href: "/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction",
+              summary:
+                "How to tell whether chipped or flattened front teeth need cosmetic bonding/veneers or structural bite protection first.",
+            },
+            {
+              title: "The Benefits of Cosmetic Dentistry for Your Smile & Confidence",
+              href: "/articles/the-benefits-of-cosmetic-dentistry-and-how-it-can-improve-your-smile-and-confidence",
+              summary:
+                "What a listening-first cosmetic consultation looks like and how phased smile plans come together.",
+            },
+          ]}
+        />
 
         {/* FAQ — visible, mirrors FAQPage schema */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">

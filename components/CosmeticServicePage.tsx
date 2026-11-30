@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "@/components/Nav";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import { cosmeticServices, CosmeticServiceKey } from "@/lib/cosmetic-services";
 import {
   whiteningPageSchema,
@@ -20,8 +22,8 @@ export default function CosmeticServicePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
-              kind === "whitening" ? whiteningPageSchema : alignersPageSchema,
-            ),
+            kind === "whitening" ? whiteningPageSchema : alignersPageSchema
+          ),
         }}
       />
       <Nav />
@@ -36,39 +38,43 @@ export default function CosmeticServicePage({
         </nav>
         <header className="mx-auto grid max-w-[1200px] items-center gap-8 px-6 py-10 lg:grid-cols-2 lg:gap-14 lg:py-16">
           <div>
-            <p className="eyebrow">Living Dental Health · Bend, Oregon</p>
-            <h1 className="mt-5 font-serif text-[40px] leading-[1.08] sm:text-[56px]">
+            <p className="font-inter text-[11px] uppercase tracking-eyebrow text-sage">
+              Cosmetic Dentistry · Bend, Oregon
+            </p>
+            <h1 className="mt-4 font-serif text-[42px] leading-[1.06] sm:text-[56px]">
               {service.title}
             </h1>
-            <p className="mt-6 text-[17px] leading-relaxed text-charcoal-soft">
+            <p className="mt-5 text-[17px] leading-[1.7] text-charcoal-soft">
               {service.intro}
             </p>
-            <Link
-              href="/contact"
-              className="mt-7 inline-block rounded-full bg-sage px-7 py-3.5 text-[13px] text-cream hover:bg-charcoal"
-            >
-              {service.cta}
-            </Link>
-            <a
-              href="tel:+15415505311"
-              className="mt-4 block text-[14px] underline underline-offset-4"
-            >
-              Call (541) 550-5311
-            </a>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="rounded-full bg-sage px-7 py-3.5 font-inter text-[13px] uppercase tracking-[0.18em] text-cream transition-opacity hover:opacity-90"
+              >
+                {service.cta}
+              </Link>
+              <a
+                href="tel:+15415505311"
+                className="rounded-full border border-line px-7 py-3.5 font-inter text-[13px] uppercase tracking-[0.18em] text-charcoal transition-colors hover:border-charcoal"
+              >
+                Call (541) 550-5311
+              </a>
+            </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-cream-deep">
             <Image
               src={service.image}
               alt={service.imageAlt}
               fill
               priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-right"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="object-cover"
             />
           </div>
         </header>
         <div className="mx-auto max-w-[1200px] px-6">
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {service.sections.map((section) => (
               <section
                 key={section.heading}
@@ -99,7 +105,24 @@ export default function CosmeticServicePage({
               </section>
             ))}
           </div>
-          <section className="mx-auto max-w-[800px] py-16">
+        </div>
+
+        <div className="mt-16">
+          <ComparisonTable
+            eyebrow={service.comparisonTable.eyebrow}
+            heading={service.comparisonTable.heading}
+            headingItalic={service.comparisonTable.headingItalic}
+            intro={service.comparisonTable.intro}
+            caption={service.comparisonTable.caption}
+            columns={[...service.comparisonTable.columns]}
+            rows={service.comparisonTable.rows.map((r) => [...r])}
+            footnote={service.comparisonTable.footnote}
+          />
+          <RelatedGuides guides={service.relatedGuides} />
+        </div>
+
+        <div className="mx-auto max-w-[1200px] px-6">
+          <section className="mx-auto max-w-[800px] pb-16">
             <h2 className="font-serif text-[34px]">
               Your questions, answered.
             </h2>

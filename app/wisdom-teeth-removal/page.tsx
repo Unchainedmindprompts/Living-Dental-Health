@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   wisdomTeethFaq,
   wisdomTeethPageSchema,
@@ -301,6 +302,32 @@ export default function WisdomTeethRemovalPage() {
             />
           </div>
         </section>
+
+        <RelatedGuides
+          eyebrow="wisdom teeth patient guides"
+          heading="Helpful guides on"
+          headingItalic="third-molar evaluation & recovery"
+          guides={[
+            {
+              title: "Is Wisdom Teeth Removal Really Necessary?",
+              href: "/articles/is-wisdom-teeth-removal-really-necessary",
+              summary:
+                "Why healthy, well-positioned third molars can sometimes be monitored—and the clear clinical signs that call for removal.",
+            },
+            {
+              title: "What to Expect When Getting Your Wisdom Teeth Removed",
+              href: "/articles/what-to-expect-when-getting-your-wisdom-teeth-removed",
+              summary:
+                "Step-by-step preparation, local anesthesia and Halcion comfort options, and protecting the healing blood clot afterward.",
+            },
+            {
+              title: "Dental Anxiety in Bend, OR: Gentle Pace & Oral Sedation Guide",
+              href: "/articles/dental-anxiety-gentle-dentist-bend-oregon-oral-sedation-guide",
+              summary:
+                "How our unhurried surgical pace and mild oral Halcion conscious sedation work—and when we refer out for IV sedation.",
+            },
+          ]}
+        />
 
         {/* FAQ — visible, mirrors FAQPage schema */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">

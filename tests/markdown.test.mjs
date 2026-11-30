@@ -52,18 +52,18 @@ test("isNegotiablePath excludes API, Next internals, and static files while allo
   assert.equal(isNegotiablePath("/dr-andy.png"), false);
 });
 
-test("every active Next.js route (22 static + 53 articles = 75 routes) renders rich Markdown with frontmatter and H1", () => {
+test("every active Next.js route (22 static + 58 articles = 80 routes) renders rich Markdown with frontmatter and H1", () => {
   const staticRoutes = discoverStaticRoutes(path.join(process.cwd(), "app"));
   assert.equal(staticRoutes.length, 22, `Expected 22 static routes, got ${staticRoutes.length}`);
 
   const slugs = getArticleSlugs();
-  assert.equal(slugs.length, 53, `Expected 53 article slugs, got ${slugs.length}`);
+  assert.equal(slugs.length, 58, `Expected 58 article slugs, got ${slugs.length}`);
 
   const allRoutes = [
     ...staticRoutes,
     ...slugs.map((slug) => `/articles/${slug}`),
   ];
-  assert.equal(allRoutes.length, 75);
+  assert.equal(allRoutes.length, 80);
 
   for (const route of allRoutes) {
     const res = renderMarkdownForPath(route);

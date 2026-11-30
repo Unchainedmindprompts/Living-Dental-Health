@@ -922,9 +922,9 @@ export const homeSchema: JsonLdGraph = composeRouteGraph(
       "@type": "WebPage",
       "@id": "https://livingdentalhealth.com/#webpage",
       "url": "https://livingdentalhealth.com",
-      "name": "Living Dental Health — Family Dentist in Bend, Oregon",
+      "name": "Living Dental Health — Family, Cosmetic & Implant Dentist in Bend, OR",
       "description":
-        "Customized care, with a gentle touch. Dr. Andy Engel, DMD — a private dental studio serving Central Oregonians age 12+ in Bend since 1998.",
+        "Dr. Andy Engel, DMD — Westside Bend dental studio (930 SW Yates Dr) providing family dentistry (ages 12+), cosmetic dentistry, ClearCorrect, 3D-guided dental implants, and full mouth reconstruction since 1998.",
       "isPartOf": { "@id": "https://livingdentalhealth.com/#website" },
       "mainEntity": { "@id": "https://livingdentalhealth.com/#business" },
       "primaryImageOfPage": pageImage("/hero-couple-enhanced.jpg", 1536, 1024),

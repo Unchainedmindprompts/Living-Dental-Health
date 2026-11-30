@@ -3,6 +3,7 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   implantsSurgeryFaq as FAQ,
   implantsSurgeryPageSchema,
@@ -250,6 +251,32 @@ export default function ImplantsSurgeryPage() {
             />
           </div>
         </section>
+
+        <RelatedGuides
+          eyebrow="surgical & 3d cbct guides"
+          heading="Bend surgical & implant"
+          headingItalic="patient guides"
+          guides={[
+            {
+              title: "3D-Guided Dental Implants in Bend, OR: One-Dentist Planning & Estimate Guide",
+              href: "/articles/dental-implants-bend-oregon-3d-guided-single-dentist-guide",
+              summary:
+                "How in-house 3D CBCT scans and custom 3D-printed surgical guides keep surgical planning and final crowns under one roof.",
+            },
+            {
+              title: "Why a Missing Tooth and a Bone Graft Often Go Hand in Hand",
+              href: "/articles/a-missing-tooth-and-a-bone-graft-goes-hand-in-hand-understanding-the-importance-of-bone-grafts-to-long-term-oral-health",
+              summary:
+                "Understanding socket preservation, ridge grafting, and healing timelines before implant placement.",
+            },
+            {
+              title: "What to Expect When Getting Your Wisdom Teeth Removed",
+              href: "/articles/what-to-expect-when-getting-your-wisdom-teeth-removed",
+              summary:
+                "In-office third-molar evaluation, comfort planning, and smooth recovery in Bend.",
+            },
+          ]}
+        />
 
         {/* FAQ — visible, mirrors FAQPage schema */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">

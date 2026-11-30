@@ -2,7 +2,7 @@
 title: "How Going Out-of-Network for Dental Care May Save Your Teeth and Wallet"
 slug: "how-going-out-of-network-for-dental-care-may-save-your-teeth-and-wallet"
 datePublished: "2021-05-26T12:00:00Z"
-dateModified: "2026-07-22T12:00:00Z"
+dateModified: "2026-11-30T12:00:00Z"
 excerpt: "In-network isn't always better. Learn how out-of-network dental care works, why cheaper plans can mean lower-quality treatment, and how to protect your teeth and your wallet, in Bend."
 featuredImage: "/images/articles/uploads/2021/08/mother-daughter.jpg"
 imageAlt: "A mother and daughter smiling, illustrating how choosing out-of-network dental care can protect your teeth and wallet, at Living Dental Health in Bend, Oregon."
@@ -24,6 +24,8 @@ mentions:
   - name: "Health insurance"
     sameAs: "https://en.wikipedia.org/wiki/Health_insurance"
   - id: "https://livingdentalhealth.com/#business"
+  - id: "https://livingdentalhealth.com/general-dentistry#cleanings"
+  - id: "https://livingdentalhealth.com/general-dentistry#crowns"
 faq:
   - q: "What's the difference between in-network and out-of-network dental care?"
     a: "In-network dentists agree to a contracted rate; out-of-network dentists don't, so if their fee is higher than your plan pays, you cover the difference. Reputable offices base fees on the usual and customary rate for the area rather than charging whatever they want."
@@ -62,6 +64,6 @@ When verifying eligibility, dental offices are provided a summary of your covera
 
 **Closing Thoughts**
 
-At Living Dental Health, we don’t compromise patient care due to insurance restrictions. We no longer contract with some of the worst offenders and now offer an in-office savings plan. Our plan takes the guesswork out of treatment planning and provides patients with peace of mind – knowing they are getting the best treatment for their condition without fear of replacement clauses or plan exclusions. Don’t compromise your care. Your teeth and your wallet depend on it.
+At Living Dental Health, we don’t compromise [preventive and restorative dental care](/general-dentistry) due to insurance restrictions. We no longer contract with some of the worst offenders and offer a transparent [in-office dental plan and PPO claim support](/patient-info#dental-plan). Our plan takes the guesswork out of treatment planning and provides patients with peace of mind – knowing they are getting the best treatment for their condition without fear of replacement clauses or plan exclusions. Don’t compromise your care. Your teeth and your wallet depend on it.
 
-For more, here's [how to navigate dental insurance and choose the right dentist](/articles/navigating-dental-insurance-the-importance-of-choosing-the-right-dentist-over-an-insurance-plan), why [transparency in dentistry matters](/articles/is-transparency-in-dentistry-possible-we-think-so), and [why not all dentists are created equal](/articles/why-not-all-dentists-are-created-equal). Questions about your options? [Reach out anytime.](/contact)
+For more, read our [Bend PPO dental insurance, out-of-network, and membership guide](/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide), [how to navigate dental insurance and choose the right dentist](/articles/navigating-dental-insurance-the-importance-of-choosing-the-right-dentist-over-an-insurance-plan), why [transparency in dentistry matters](/articles/is-transparency-in-dentistry-possible-we-think-so), and [why not all dentists are created equal](/articles/why-not-all-dentists-are-created-equal). Questions about your options? [Reach out anytime.](/contact)

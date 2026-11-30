@@ -79,8 +79,8 @@ if (!fs.existsSync(APP_BUILD_DIR)) {
 }
 
 const htmlFiles = collectHtmlFiles(APP_BUILD_DIR);
-if (htmlFiles.length < 75) {
-  fail(`Expected >= 75 prerendered HTML pages, found ${htmlFiles.length}`);
+if (htmlFiles.length < 80) {
+  fail(`Expected >= 80 prerendered HTML pages, found ${htmlFiles.length}`);
 }
 
 const globalDefs = new Map(); // id -> { routes: string[], node }

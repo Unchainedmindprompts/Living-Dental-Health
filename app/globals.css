@@ -207,6 +207,13 @@ body {
   border-collapse: collapse;
   font-size: 15px;
 }
+@media (max-width: 639px) {
+  .article-prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
 .article-prose th,
 .article-prose td {
   border: 1px solid var(--line);

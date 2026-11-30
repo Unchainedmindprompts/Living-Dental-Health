@@ -57,6 +57,25 @@ function renderCosmeticServiceMarkdown(key: CosmeticServiceKey): {
       lines.push(`Related: [${section.link.label}](${url})`, "");
     }
   }
+  if (s.comparisonTable) {
+    const t = s.comparisonTable;
+    lines.push(`## ${t.heading} ${t.headingItalic}`.trim(), "");
+    if (t.intro) lines.push(t.intro, "");
+    lines.push(`| ${t.columns.join(" | ")} |`);
+    lines.push(`| ${t.columns.map(() => "---").join(" | ")} |`);
+    for (const row of t.rows) {
+      lines.push(`| ${row.join(" | ")} |`);
+    }
+    if (t.footnote) lines.push("", `*${t.footnote}*`);
+    lines.push("");
+  }
+  if (s.relatedGuides.length > 0) {
+    lines.push("## Related Bend Patient Guides", "");
+    for (const g of s.relatedGuides) {
+      lines.push(`- **[${g.title}](${ORIGIN}${g.href}):** ${g.summary}`);
+    }
+    lines.push("");
+  }
   if (s.faq.length > 0) {
     lines.push("## Frequently Asked Questions", "");
     for (const item of s.faq) {
@@ -268,6 +287,13 @@ Preventive and restorative dental care with [${BUSINESS.doctor.fullDisplayName}]
 
 When a tooth requires root canal therapy (endodontics) or pediatric specialty care for children under age 12, Dr. Engel coordinates directly with trusted Bend specialists and restores the tooth in-house afterward when needed.
 
+## Related Bend Patient Guides
+
+- [Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Bite Reconstruction?](${ORIGIN}/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction)
+- [Not All Dental Cleanings Are the Same: Prophy vs. Perio](${ORIGIN}/articles/not-all-dental-cleanings-are-the-same-understanding-the-difference-between-prophy-and-perio-cleanings)
+- [Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?](${ORIGIN}/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile)
+- [New to Bend? PPO Dental Insurance, Out-of-Network Care & Membership Guide](${ORIGIN}/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide)
+
 ${CONTACT_BLOCK}`,
   },
 
@@ -353,6 +379,12 @@ ${CONTACT_BLOCK}`,
 
 Implant timelines depend on healing, bone volume, and whether grafting is needed. During a dedicated consultation, Dr. Engel reviews your 3D scan, compares implants with bridges or partials, and provides a transparent written fee estimate before treatment begins.
 
+## Related Bend Patient Guides
+
+- [3D-Guided Dental Implants in Bend, OR: One-Dentist Planning & Estimate Guide](${ORIGIN}/articles/dental-implants-bend-oregon-3d-guided-single-dentist-guide)
+- [Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?](${ORIGIN}/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile)
+- [Why a Missing Tooth and a Bone Graft Often Go Hand in Hand](${ORIGIN}/articles/a-missing-tooth-and-a-bone-graft-goes-hand-in-hand-understanding-the-importance-of-bone-grafts-to-long-term-oral-health)
+
 ${CONTACT_BLOCK}`,
   },
 
@@ -427,6 +459,12 @@ Rebuilding a bite without precise occlusal planning can trigger jaw joint (TMJ) 
 - **Coordinated Modalities:** Custom porcelain crowns, veneers, [dental implants](${ORIGIN}/dental-implants), bridges, [bone grafting](${ORIGIN}/bone-grafting), and bite equilibration sequenced logically—often in manageable phases.
 - **Documented Results:** View real full-mouth and cosmetic cases on our [Before & After Gallery](${ORIGIN}/before-and-after).
 
+## Related Bend Patient Guides
+
+- [Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Bite Reconstruction?](${ORIGIN}/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction)
+- [Unmasking the Damage of Clenching and Grinding Teeth](${ORIGIN}/articles/unmasking-the-damage-of-clenching-and-grinding-teeth-and-how-to-fight-back)
+- [Why Your Chronic Headache May Be TMD](${ORIGIN}/articles/why-your-chronic-headache-may-be-tmd-and-how-your-dentist-can-help)
+
 ${CONTACT_BLOCK}`,
   },
 
@@ -444,6 +482,11 @@ Dental anxiety, a sensitive gag reflex, past traumatic dental experiences, or a 
 - **Medical Safety Screening:** Dr. Engel reviews your health history, current medications, and allergies in advance to confirm oral sedation is safe for you.
 - **Escort Requirement:** Because drowsiness lingers for several hours, patients taking Halcion must have a trusted adult drive them to and from our Bend office.
 - **Scope Clarity:** Living Dental Health provides mild oral sedation and thorough local anesthesia in-house; we do **not** administer IV sedation or general anesthesia.
+
+## Related Bend Patient Guides
+
+- [Dental Anxiety in Bend, OR: Talk-First Visits, 60-Minute Pace & Mild Oral Sedation Guide](${ORIGIN}/articles/dental-anxiety-gentle-dentist-bend-oregon-oral-sedation-guide)
+- [Dental Anxiety: How to Get Comfortable With a Dentist in Bend](${ORIGIN}/articles/dental-anxiety-and-sedation-options)
 
 ${CONTACT_BLOCK}`,
   },
@@ -487,6 +530,8 @@ Expect a thorough conversation with [${BUSINESS.doctor.fullDisplayName}](${ORIGI
 
 - [Consent for Services, Insurance Coverage, Financial Policy & HIPAA Notice (PDF)](${ORIGIN}/documents/consent-services-insurance-financial-hipaa.pdf)
 - [Post-Operative Care Instructions](${ORIGIN}/patient-info/post-op)
+- [New to Bend, OR? PPO Dental Insurance, Out-of-Network Care & Membership Guide](${ORIGIN}/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide)
+- [Understanding Your First Dental Appointment at Living Dental Health](${ORIGIN}/articles/understanding-your-first-dental-appointment-at-living-dental-health)
 
 ${CONTACT_BLOCK}`,
   },
@@ -641,7 +686,7 @@ The requested path (\`${rawPathname}\`) does not exist on **livingdentalhealth.c
 - **Concise LLM overview & agent instructions:** ${ORIGIN}/llms.txt
 - **Expanded LLM reference (services, credentials, all articles):** ${ORIGIN}/llms-full.txt
 - **Structured capability & entity descriptor:** ${ORIGIN}/.well-known/agent.json
-- **XML Sitemap (all 75 canonical URLs):** ${ORIGIN}/sitemap.xml
+- **XML Sitemap (all 80 canonical URLs):** ${ORIGIN}/sitemap.xml
 - **Homepage:** ${ORIGIN}
 - **Meet ${BUSINESS.doctor.fullDisplayName}:** ${ORIGIN}/about
 - **General Dentistry:** ${ORIGIN}/general-dentistry

@@ -18,13 +18,15 @@ mentions:
     sameAs: 'https://en.wikipedia.org/wiki/Triazolam'
   - name: Benzodiazepine
     sameAs: 'https://en.wikipedia.org/wiki/Benzodiazepine'
+  - id: 'https://livingdentalhealth.com/#business'
   - id: 'https://livingdentalhealth.com/sedation-dentistry#procedure'
+  - id: 'https://livingdentalhealth.com/general-dentistry#cleanings'
 title: 'Dental Anxiety: How to Get Comfortable With a Dentist in Bend'
 excerpt: >-
   Afraid of the dentist? Learn how a meet and greet, clear communication, and
   carefully selected oral sedation can help at Living Dental Health in Bend.
 alternativeHeadline: 'Dental Anxiety: How to Get Comfortable With a Dentist in Bend'
-dateModified: '2026-09-25T12:00:00Z'
+dateModified: '2026-11-30T12:00:00Z'
 keywords:
   - dental anxiety Bend Oregon
   - dentist for anxious patients Bend
@@ -113,7 +115,7 @@ Take medication only as prescribed. Do not use someone else’s pills or add an 
 
 ## What if you are worried about the cost, too?
 
-Ask for the expected fees and whether any sedation charges are separate from treatment. Our [insurance and payment guide](/articles/navigating-dental-insurance-the-importance-of-choosing-the-right-dentist-over-an-insurance-plan) explains what to verify. You can discuss options before deciding how to proceed.
+Ask for the expected fees and whether any sedation charges are separate from treatment. Review our [new patient insurance and financing page](/patient-info#insurance), our [Bend guide to 60-minute unrushed visits and oral sedation](/articles/dental-anxiety-gentle-dentist-bend-oregon-oral-sedation-guide), and our [insurance and payment guide](/articles/navigating-dental-insurance-the-importance-of-choosing-the-right-dentist-over-an-insurance-plan) for what to verify. You can discuss options before deciding how to proceed.
 
 ## Take the first step at your own pace
 

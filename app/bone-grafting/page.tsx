@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import RelatedGuides from "@/components/RelatedGuides";
 import {
   boneGraftingFaq,
   boneGraftingPageSchema,
@@ -291,6 +292,32 @@ export default function BoneGraftingPage() {
             />
           </div>
         </section>
+
+        <RelatedGuides
+          eyebrow="bone grafting & implant guides"
+          heading="Patient guides on"
+          headingItalic="jawbone preservation"
+          guides={[
+            {
+              title: "Why a Missing Tooth and a Bone Graft Often Go Hand in Hand",
+              href: "/articles/a-missing-tooth-and-a-bone-graft-goes-hand-in-hand-understanding-the-importance-of-bone-grafts-to-long-term-oral-health",
+              summary:
+                "Why jawbone resorbs after tooth loss and how socket preservation or ridge grafting supports future implants.",
+            },
+            {
+              title: "3D-Guided Dental Implants in Bend, OR: One-Dentist Planning & Estimate Guide",
+              href: "/articles/dental-implants-bend-oregon-3d-guided-single-dentist-guide",
+              summary:
+                "How in-house 3D CBCT scans measure exact bone volume before Dr. Engel recommends grafting or guided implant placement.",
+            },
+            {
+              title: "Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?",
+              href: "/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile",
+              summary:
+                "Comparing bone-supported implants with tooth-supported bridges when planning replacement in Bend.",
+            },
+          ]}
+        />
 
         {/* FAQ — visible, mirrors FAQPage schema */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">

@@ -1,4 +1,6 @@
 import CareEvidence from "@/components/CareEvidence";
+import ComparisonTable from "@/components/ComparisonTable";
+import RelatedGuides from "@/components/RelatedGuides";
 import { withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
@@ -202,6 +204,85 @@ export default function GeneralDentistryPage() {
             />
           </div>
         </section>
+
+        <ComparisonTable
+          id="restorative-comparison"
+          eyebrow="restorative decision guide"
+          heading="Fillings vs. dental crowns vs."
+          headingItalic="bridges & implants"
+          intro="When a tooth in Bend is decayed, cracked, or missing, Dr. Engel recommends the most conservative restoration that will hold up under everyday chewing forces."
+          caption="Comparison of tooth-colored composite fillings, full-coverage porcelain crowns, fixed dental bridges, and single dental implants at Living Dental Health."
+          columns={[
+            "Clinical Question",
+            "Composite Filling",
+            "Porcelain Dental Crown",
+            "Fixed Dental Bridge",
+            "Single Dental Implant",
+          ]}
+          rows={[
+            [
+              "When Dr. Engel recommends it",
+              "Small-to-moderate cavity or minor chip with strong surrounding enamel walls",
+              "Cracked tooth, failing large silver/composite filling, severe wear, or protection after a root canal",
+              "One or two missing teeth when neighboring anchor teeth already benefit from full crowns",
+              "Missing or non-restorable tooth when preserving healthy adjacent teeth and jawbone is a priority",
+            ],
+            [
+              "Natural root status",
+              "Healthy natural root preserved",
+              "Natural root preserved (endodontic referral coordinated first if nerve is infected)",
+              "Missing tooth bridged across crowned adjacent roots",
+              "Titanium implant replaces the missing root in the jawbone",
+            ],
+            [
+              "Effect on neighboring teeth",
+              "None",
+              "None — covers only the weakened tooth",
+              "Adjacent supporting teeth are shaped to receive anchor crowns",
+              "None — neighboring healthy teeth remain untouched",
+            ],
+            [
+              "Typical appointment timeline",
+              "Single visit",
+              "Preparation & custom digital/shade design, followed by final crown seating",
+              "Preparation, custom bridge fabrication, and final cementation",
+              "3D CBCT guided placement, bone integration healing phase, then custom abutment & crown",
+            ],
+          ]}
+          footnote="Living Dental Health does not perform root canals in-house; when a cracked or deeply decayed tooth needs endodontic care first, we refer to a trusted Bend endodontist and place your custom porcelain crown here afterward."
+        />
+
+        <RelatedGuides
+          eyebrow="preventive & restorative guides"
+          heading="Bend patient guides on"
+          headingItalic="cleanings, crowns & tooth care"
+          guides={[
+            {
+              title: "Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Reconstruction?",
+              href: "/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction",
+              summary:
+                "When a cracked molar or worn front tooth needs a custom nightguard, a full-coverage porcelain crown, or broader bite care.",
+            },
+            {
+              title: "Not All Dental Cleanings Are the Same: Prophy vs. Perio Maintenance",
+              href: "/articles/not-all-dental-cleanings-are-the-same-understanding-the-difference-between-prophy-and-perio-cleanings",
+              summary:
+                "What happens during our 60-minute hygiene visits and why routine cleanings differ from periodontal gum therapy.",
+            },
+            {
+              title: "Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?",
+              href: "/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile",
+              summary:
+                "How to weigh neighboring tooth health, bone support, healing time, and itemized treatment estimates.",
+            },
+            {
+              title: "New to Bend? PPO Dental Insurance, Out-of-Network Care & Membership Guide",
+              href: "/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide",
+              summary:
+                "How PPO dental benefits, CareCredit, and our in-office dental plan work for Central Oregon families and retirees.",
+            },
+          ]}
+        />
 
         {/* FAQ — visible, mirrors FAQPage schema */}
         <section className="mx-auto max-w-[1320px] px-6 pb-20 sm:pb-24">
