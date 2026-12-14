@@ -1,5 +1,6 @@
 import CareEvidence from "@/components/CareEvidence";
 import LogicalNextStepCard from "@/components/LogicalNextStepCard";
+import { BUSINESS } from "@/lib/business";
 import { aboutPageSchema, serializeJsonLd, withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
@@ -13,7 +14,7 @@ export const metadata: Metadata = serviceMetadata(
   "/about",
   "Meet Dr. Andy Engel — Living Dental Health",
   "Dr. Andrew W. Engel DMD, founder of Living Dental Health in Bend, Oregon. OHSU graduate with 28 years caring for Bend families and complex cases.",
-  "/dr-andy.png",
+  "/images/brand/dr-andy-engel-og.webp",
 );
 
 const CREDENTIALS: Array<{ label: string; detail: string; href?: string }> = [
@@ -38,13 +39,13 @@ const CREDENTIALS: Array<{ label: string; detail: string; href?: string }> = [
     label: "Advanced training",
     detail: "Cosmetic Smile Design",
   },
-  { label: "Founder", detail: "Living Dental Health, PLLC" },
+  { label: "Founder", detail: BUSINESS.legalName },
   { label: "Practice", detail: "28 years in Bend, since 1998" },
   { label: "New patients", detail: "Accepting ages 12 and up" },
   {
     label: "Provider & Practice NPI",
-    detail: "Dr. Engel NPI 1417943010 · Practice NPI 1700144870",
-    href: "https://npiregistry.cms.hhs.gov/provider-view/1417943010",
+    detail: `Dr. Engel NPI ${BUSINESS.doctor.npi} · Practice NPI ${BUSINESS.npi}`,
+    href: BUSINESS.doctor.npiRegistryUrl,
   },
 ];
 
@@ -101,7 +102,7 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-start lg:gap-16">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden bg-cream-deep sm:max-w-[420px] lg:mx-0 lg:w-[420px]">
             <Image
-              src="/dr-andy.png"
+              src="/dr-andy.webp"
               alt="Dr. Andy Engel, founder of Living Dental Health in Bend Oregon"
               fill
               sizes="(min-width: 1024px) 420px, (min-width: 640px) 420px, 340px"

@@ -2,7 +2,7 @@ import ConversionTracking from "@/components/ConversionTracking";
 import SiteFooter from "@/components/SiteFooter";
 import WebMcpBridge from "@/components/WebMcpBridge";
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -11,13 +11,6 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-cormorant",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-dm-sans",
 });
 
 const inter = Inter({
@@ -55,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable} ${inter.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body>
         {children}
         <SiteFooter />

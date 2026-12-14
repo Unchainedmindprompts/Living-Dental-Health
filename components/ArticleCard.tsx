@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatDate, type ArticleMeta } from "@/lib/articles";
 
@@ -10,6 +11,7 @@ export default function ArticleCard({
   datePublished,
   excerpt,
   featuredImage,
+  imageAlt,
 }: ArticleMeta) {
   return (
     <Link
@@ -17,13 +19,13 @@ export default function ArticleCard({
       className="service-card group flex w-full flex-col overflow-hidden text-left"
     >
       {featuredImage ? (
-        <div className="aspect-[16/10] w-full overflow-hidden bg-cream-deep">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream-deep">
+          <Image
             src={featuredImage}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            alt={imageAlt || title}
+            fill
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 94vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         </div>
       ) : null}

@@ -49,7 +49,7 @@ test("isNegotiablePath excludes API, Next internals, and static files while allo
   assert.equal(isNegotiablePath("/llms.txt"), false);
   assert.equal(isNegotiablePath("/sitemap.xml"), false);
   assert.equal(isNegotiablePath("/robots.txt"), false);
-  assert.equal(isNegotiablePath("/dr-andy.png"), false);
+  assert.equal(isNegotiablePath("/dr-andy.webp"), false);
 });
 
 test("every active Next.js route (22 static + 58 articles = 80 routes) renders rich Markdown with frontmatter and H1", () => {

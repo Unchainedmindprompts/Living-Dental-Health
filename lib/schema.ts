@@ -2019,7 +2019,7 @@ export const aboutPageSchema: JsonLdGraph = composeRouteGraph(
       "isPartOf": { "@id": "https://livingdentalhealth.com/#website" },
       "about": { "@id": "https://livingdentalhealth.com/#business" },
       "mainEntity": { "@id": "https://livingdentalhealth.com/#doctor" },
-      "primaryImageOfPage": pageImage("/dr-andy.png", 1120, 1404),
+      "primaryImageOfPage": pageImage("/images/brand/dr-andy-engel-og.webp", 1200, 630),
       "breadcrumb": { "@id": "https://livingdentalhealth.com/about#breadcrumbs" },
       "inLanguage": "en-US",
       "publisher": { "@id": "https://livingdentalhealth.com/#business" },

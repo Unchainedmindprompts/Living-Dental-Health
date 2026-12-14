@@ -3,6 +3,7 @@ import { serviceMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import { BUSINESS } from "@/lib/business";
 import { teamPageSchema, serializeJsonLd } from "@/lib/schema";
 
 const SAGE = "#556649";
@@ -28,7 +29,7 @@ const TEAM: {
     name: "Dr. Andy Engel",
     role: "Founder & Dentist",
     bio: "Founder of Living Dental Health, caring for Bend families since 1998. OHSU-trained, with over 1,000 hours of continuing education in smile design, cosmetic dentistry, and full mouth reconstruction. Full bio on the Meet Dr. Engel page.",
-    image: "/dr-andy.png",
+    image: "/dr-andy.webp",
     imageAlt:
       "Dr. Andy Engel DMD, founder of Living Dental Health in Bend, Oregon",
     imageObjectPosition: "center 0%",
@@ -37,7 +38,7 @@ const TEAM: {
     name: "Samantha Gassman",
     role: "Office Manager",
     bio: "Samantha keeps Living Dental Health running smoothly. From scheduling to insurance to making sure every patient feels welcome the moment they walk in, she’s the steady hand behind the front office.",
-    image: "/team-samantha.png",
+    image: "/team-samantha.webp",
     imageAlt:
       "Samantha Gassman, Office Manager at Living Dental Health in Bend, Oregon",
     imageObjectPosition: "center 20%",
@@ -62,7 +63,7 @@ const TEAM: {
     name: "Sacha Lodge",
     role: "Dental Hygienist",
     bio: "Sacha brings warmth and a steady hand to every cleaning and periodontal visit.",
-    image: "/team-sacha.png",
+    image: "/team-sacha.webp",
     imageAlt:
       "Sacha Lodge, Dental Hygienist at Living Dental Health in Bend, Oregon",
   },
@@ -259,7 +260,7 @@ export default function TeamPage() {
               Come <span className="font-serif-italic">see us.</span>
             </h2>
             <div className="mt-6 space-y-1 font-inter text-[15px] font-light text-charcoal-soft sm:text-[16px]">
-              <p>930 SW Yates Dr, Bend, OR 97702</p>
+              <p>{BUSINESS.address.formatted}</p>
               <p>Tue–Fri 8AM–5PM</p>
             </div>
             <p className="mx-auto mt-5 max-w-[440px] font-inter text-[14px] font-light leading-[1.7] text-warm-gray">
@@ -275,7 +276,7 @@ export default function TeamPage() {
                 Request a Visit Online
               </Link>
               <a
-                href="tel:+15415505311"
+                href={BUSINESS.phoneHref}
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{
                   backgroundColor: "transparent",
@@ -283,7 +284,7 @@ export default function TeamPage() {
                   boxShadow: `inset 0 0 0 1px ${SAGE}`,
                 }}
               >
-                Call (541) 550&#8209;5311
+                Call {BUSINESS.phoneDisplay}
               </a>
             </div>
           </div>

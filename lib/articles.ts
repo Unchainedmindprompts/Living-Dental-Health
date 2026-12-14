@@ -33,6 +33,8 @@ export type ArticleMeta = {
   dateModified: string;
   excerpt: string;
   featuredImage: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt?: string;
   alternativeHeadline?: string;
   articleSection?: string;
@@ -47,14 +49,86 @@ function nonEmptyArray<T>(v: unknown): T[] | undefined {
   return Array.isArray(v) && v.length > 0 ? (v as T[]) : undefined;
 }
 
+function readLocalImageDimensions(
+  publicPath: string
+): { width: number; height: number } | null {
+  if (!publicPath || publicPath.startsWith("http")) return null;
+  const abs = path.join(process.cwd(), "public", publicPath.replace(/^\/+/, ""));
+  if (!fs.existsSync(abs)) return null;
+  try {
+    const buf = fs.readFileSync(abs);
+    if (
+      buf.length >= 24 &&
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47
+    ) {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    }
+    if (
+      buf.length >= 30 &&
+      buf.toString("ascii", 0, 4) === "RIFF" &&
+      buf.toString("ascii", 8, 12) === "WEBP"
+    ) {
+      const chunk = buf.toString("ascii", 12, 16);
+      if (chunk === "VP8 ") {
+        return {
+          width: buf.readUInt16LE(26) & 0x3fff,
+          height: buf.readUInt16LE(28) & 0x3fff,
+        };
+      }
+      if (chunk === "VP8L") {
+        const b = buf.readUInt32LE(21);
+        return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 };
+      }
+      if (chunk === "VP8X") {
+        return {
+          width: 1 + buf.readUIntLE(24, 3),
+          height: 1 + buf.readUIntLE(27, 3),
+        };
+      }
+    }
+    if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let offset = 2;
+      while (offset + 8 < buf.length) {
+        if (buf[offset] !== 0xff) {
+          offset++;
+          continue;
+        }
+        const marker = buf[offset + 1];
+        if (
+          marker >= 0xc0 &&
+          marker <= 0xcf &&
+          marker !== 0xc4 &&
+          marker !== 0xc8 &&
+          marker !== 0xcc
+        ) {
+          return {
+            height: buf.readUInt16BE(offset + 5),
+            width: buf.readUInt16BE(offset + 7),
+          };
+        }
+        offset += 2 + buf.readUInt16BE(offset + 2);
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function metaFrom(slug: string, data: Record<string, unknown>): ArticleMeta {
+  const featuredImage = String(data.featuredImage ?? "");
+  const dims = readLocalImageDimensions(featuredImage);
   const meta: ArticleMeta = {
     slug,
     title: String(data.title ?? ""),
     datePublished: String(data.datePublished ?? ""),
     dateModified: String(data.dateModified ?? ""),
     excerpt: String(data.excerpt ?? ""),
-    featuredImage: String(data.featuredImage ?? ""),
+    featuredImage,
+    ...(dims ? { imageWidth: dims.width, imageHeight: dims.height } : {}),
   };
   if (data.seoTitle) meta.seoTitle = String(data.seoTitle);
   if (data.imageAlt) meta.imageAlt = String(data.imageAlt);

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { BUSINESS } from "@/lib/business";
 
 type Link = { label: string; href: string };
 
@@ -87,7 +88,7 @@ export default function Nav() {
           className="flex items-center gap-5"
         >
           <a
-            href="tel:5415505311"
+            href={BUSINESS.phoneHref}
             className="hover:underline underline-offset-4"
           >
             Call

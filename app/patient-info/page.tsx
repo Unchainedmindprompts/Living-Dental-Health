@@ -5,6 +5,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import ComparisonTable from "@/components/ComparisonTable";
 import RelatedGuides from "@/components/RelatedGuides";
+import { BUSINESS } from "@/lib/business";
 import {
   patientInfoFaq as FAQ,
   patientInfoPageSchema,
@@ -209,7 +210,7 @@ export default function PatientInfoPage() {
                   ))}
                 </dl>
                 <a
-                  href="tel:5415505311"
+                  href={BUSINESS.phoneHref}
                   className={ctaButtonClass}
                   style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
                 >
@@ -281,7 +282,7 @@ export default function PatientInfoPage() {
                   </p>
                 </div>
                 <a
-                  href="tel:5415505311"
+                  href={BUSINESS.phoneHref}
                   className={ctaButtonClass}
                   style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
                 >
@@ -441,7 +442,7 @@ export default function PatientInfoPage() {
                 Request a New-Patient Visit
               </Link>
               <a
-                href="tel:+15415505311"
+                href={BUSINESS.phoneHref}
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{
                   backgroundColor: "transparent",
@@ -449,7 +450,7 @@ export default function PatientInfoPage() {
                   boxShadow: `inset 0 0 0 1px ${SAGE}`,
                 }}
               >
-                Call (541) 550&#8209;5311
+                Call {BUSINESS.phoneDisplay}
               </a>
             </div>
           </div>

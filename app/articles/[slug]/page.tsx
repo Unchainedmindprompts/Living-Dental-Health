@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import LogicalNextStepCard from "@/components/LogicalNextStepCard";
 import { matchArticleTreatment } from "@/lib/agent-handoff";
+import { BUSINESS } from "@/lib/business";
 import { articlePostSchema, serializeJsonLd, toUtcIso8601 } from "@/lib/schema";
 import { formatDate, getArticle, getArticleSlugs } from "@/lib/articles";
 
@@ -143,10 +145,13 @@ export default function ArticlePage({
         {/* FEATURED IMAGE */}
         {meta.featuredImage ? (
           <figure className="mx-auto mt-8 max-w-[1000px] px-6 sm:mt-10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={meta.featuredImage}
-              alt={meta.imageAlt ?? ""}
+              alt={meta.imageAlt || meta.title}
+              width={meta.imageWidth ?? 1200}
+              height={meta.imageHeight ?? 750}
+              priority
+              sizes="(min-width: 1024px) 952px, 94vw"
               className="h-auto w-full rounded-[2px] object-cover"
             />
           </figure>
@@ -214,7 +219,7 @@ export default function ArticlePage({
               </h2>
               <p className="mt-3 font-inter text-[13px] font-light leading-[1.65] text-warm-gray">
                 Reviewed for educational clarity by Dr. Andrew W. Engel, DMD
-                (OHSU School of Dentistry; Individual NPI 1417943010). Patient
+                (OHSU School of Dentistry; Individual NPI {BUSINESS.doctor.npi}). Patient
                 guides summarize general dental evidence and never replace an
                 individual in-office examination.
               </p>

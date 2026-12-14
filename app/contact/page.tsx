@@ -3,6 +3,7 @@ import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ContactForm from "@/components/ContactForm";
+import { BUSINESS } from "@/lib/business";
 import { contactPageSchema, serializeJsonLd } from "@/lib/schema";
 
 const SAGE = "#556649";
@@ -72,7 +73,7 @@ export default function ContactPage() {
           >
             Tell us how to reach you and we&rsquo;ll find a time that works.
             This is an appointment request; our team will contact you to confirm
-            a visit. Prefer to talk? Call (541) 550-5311.
+            a visit. Prefer to talk? Call {BUSINESS.phoneDisplay}.
           </p>
         </section>
 
@@ -90,12 +91,12 @@ export default function ContactPage() {
             — or call —
           </p>
           <a
-            href="tel:+15415505311"
-            aria-label="Call Living Dental Health at (541) 550-5311"
+            href={BUSINESS.phoneHref}
+            aria-label={`Call ${BUSINESS.name} at ${BUSINESS.phoneDisplay}`}
             className="mt-4 inline-block font-serif text-[34px] leading-none hover:underline underline-offset-4 sm:text-[44px]"
             style={{ color: CREAM, letterSpacing: "-0.01em" }}
           >
-            (541) 550&#8209;5311
+            {BUSINESS.phoneDisplay}
           </a>
         </section>
 
@@ -113,11 +114,11 @@ export default function ContactPage() {
                 Email
               </p>
               <a
-                href="mailto:info@livingdentalhealth.com"
+                href={`mailto:${BUSINESS.email}`}
                 className="mt-4 inline-block font-serif-italic text-[20px] leading-tight hover:underline underline-offset-4 sm:text-[22px]"
                 style={{ color: CREAM }}
               >
-                info@livingdentalhealth.com
+                {BUSINESS.email}
               </a>
             </div>
 
@@ -132,9 +133,10 @@ export default function ContactPage() {
                 className="mt-4 font-serif-italic text-[20px] not-italic leading-[1.35] sm:text-[22px]"
                 style={{ color: CREAM }}
               >
-                930 SW Yates Dr
+                {BUSINESS.address.streetAddress}
                 <br />
-                Bend, OR 97702
+                {BUSINESS.address.addressLocality}, {BUSINESS.address.addressRegion}{" "}
+                {BUSINESS.address.postalCode}
               </address>
             </div>
 

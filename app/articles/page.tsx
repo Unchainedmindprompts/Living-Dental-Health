@@ -67,38 +67,13 @@ export default function ArticlesPage() {
           </p>
         </section>
 
-        {/* GRID / EMPTY STATE */}
+        {/* ARTICLES GRID */}
         <section className="mx-auto max-w-[1320px] px-6 pt-6 pb-24 sm:pt-10 sm:pb-32">
-          {articles.length > 0 ? (
-            <div className="mx-auto grid max-w-[1200px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {articles.map((a) => (
-                <ArticleCard key={a.slug} {...a} />
-              ))}
-            </div>
-          ) : (
-            <div
-              className="mx-auto max-w-[600px] border p-10 text-center sm:p-12"
-              style={{
-                borderColor: "rgba(28,26,23,0.18)",
-                backgroundColor: "#FBF8F2",
-              }}
-            >
-              <p
-                className="font-inter text-[11px] font-light uppercase tracking-widest"
-                style={{ color: SAGE }}
-              >
-                Coming soon
-              </p>
-              <h2 className="mt-4 font-serif-italic text-[30px] leading-[1.1] text-charcoal sm:text-[36px]">
-                Articles coming soon
-              </h2>
-              <p className="mx-auto mt-4 max-w-[440px] font-inter text-[15px] font-light leading-[1.7] text-charcoal-soft sm:text-[16px]">
-                Dr. Engel will be sharing insights on dental health, implants,
-                cosmetic dentistry, and what it means to take care of your smile
-                for life.
-              </p>
-            </div>
-          )}
+          <div className="mx-auto grid max-w-[1200px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((a) => (
+              <ArticleCard key={a.slug} {...a} />
+            ))}
+          </div>
         </section>
 
         <LogicalNextStepCard

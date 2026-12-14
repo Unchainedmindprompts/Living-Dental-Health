@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import { BUSINESS } from "@/lib/business";
 import { postOpPageSchema, serializeJsonLd } from "@/lib/schema";
 
 const SAGE = "#556649";
@@ -204,10 +205,10 @@ export default function PostOpPage() {
             Questions after your procedure? Call us directly.
           </p>
           <a
-            href="tel:+15415505311"
+            href={BUSINESS.phoneHref}
             className="font-serif text-[28px] leading-none sm:text-[34px]"
           >
-            (541) 550&#8209;5311
+            {BUSINESS.phoneDisplay}
           </a>
           <p className="font-inter text-[11px] font-light uppercase tracking-[0.18em]">
             Tue–Fri 8AM–5PM
@@ -432,7 +433,7 @@ export default function PostOpPage() {
           <p className="mt-5 font-inter text-[15px] font-light text-charcoal-soft sm:text-[16px]">
             Call{" "}
             <a
-              href="tel:5415505311"
+              href={BUSINESS.phoneHref}
               className="underline"
               style={{ color: SAGE }}
             >
@@ -503,7 +504,7 @@ export default function PostOpPage() {
             </Link>
           </div>
           <div className="mt-6 space-y-1 font-inter text-[14px] font-light text-charcoal-soft">
-            <p>930 SW Yates Dr, Bend, OR 97702 · Tue–Fri 8AM–5PM</p>
+            <p>{BUSINESS.address.formatted} · Tue–Fri 8AM–5PM</p>
           </div>
         </div>
       </section>

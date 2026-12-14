@@ -8,7 +8,7 @@ export default function CareEvidence({ kind, awards = false }: { kind: EvidenceK
     <section id="dentist" aria-labelledby="care-evidence-home" className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16">
       <div className="grid overflow-hidden rounded-2xl bg-cream-deep md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr]">
         <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] md:mx-0 md:h-full md:max-w-none">
-          <Image src="/dr-andy.png" alt="Dr. Andy Engel, founder of Living Dental Health in Bend, Oregon" fill sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 320px" className="object-cover object-top" />
+          <Image src="/dr-andy.webp" alt="Dr. Andy Engel, founder of Living Dental Health in Bend, Oregon" fill sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 320px" className="object-cover object-top" />
         </div>
         <div className="p-6 sm:p-9 lg:p-10">
           <p className="eyebrow">Meet your dentist</p>
