@@ -30,6 +30,22 @@ faq:
     a: "Clear aligners work by making many small movements with constant, gentle pressure, which often makes them faster than traditional braces and causes less soreness. You receive new aligners about every six to eight weeks to keep your teeth moving toward the final result."
   - q: "Can clear aligners fix any orthodontic problem?"
     a: "Clear aligners effectively address almost every problem for which orthodontia would be recommended. They're an excellent option for adults who want to straighten their teeth discreetly — a consultation with Dr. Andy confirms whether they're the right fit for your case."
+citations:
+  - name: "Why You Should See an Orthodontist or Dentist In Person Before Aligners — AAO"
+    url: "https://aaoinfo.org/whats-trending/online-orthodontic-companies/"
+    publisher: "American Association of Orthodontists"
+    publisherType: "Organization"
+    description: "AAO clinical advisory explaining why in-person X-rays, periodontal evaluation, and doctor supervision are essential for safe clear aligner movement."
+  - name: "Malocclusion (Misaligned Bite): Types & Treatment — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/diseases/22010-malocclusion"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic overview of crowding, spacing, and bite misalignment and how clear aligners improve hygiene access and enamel wear."
+  - name: "Teeth Retainers — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/treatments/10899-teeth-retainers"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic guide to maintaining tooth alignment with custom retainers after orthodontic or clear aligner therapy."
 ---
 For many, the thought of wearing braces as an adult is a complete and utter no-way! Braces are a right of passage for kids, but most adults outgrow the patience and willingness to undergo uncomfortable tooth movement. Do you want to be a brace face in your 40s or 50s? Not likely. 
 

@@ -6,6 +6,17 @@ dateModified: "2022-06-28T12:00:00Z"
 excerpt: "Don’t Shortchange Your Health – Slow Down When You Eat. You’ve heard the saying, “You are what you eat,” but did you know that the food you eat and even the speed with which you eat your food has been found to have significant life-saving benefits. The French and Italians had it right all along."
 featuredImage: "/images/articles/uploads/2022/05/healthy-food.jpeg"
 status: "migrated-as-is"
+citations:
+  - name: "Oral health: A window to your overall health — Mayo Clinic"
+    url: "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/dental/art-20047475"
+    publisher: "Mayo Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Mayo Clinic review of how oral inflammation and periodontal bacteria interact with cardiovascular health, diabetes, and systemic wellness."
+  - name: "Dental Health — MedlinePlus, U.S. National Library of Medicine"
+    url: "https://medlineplus.gov/dentalhealth.html"
+    publisher: "U.S. National Library of Medicine"
+    publisherType: "GovernmentOrganization"
+    description: "NIH MedlinePlus consumer health reference covering chewing function, saliva protection, enamel health, and preventive dental care."
 ---
 ![Health food for the teeth](/images/articles/uploads/2022/05/healthy-food.jpeg "Health food for the teeth")
 

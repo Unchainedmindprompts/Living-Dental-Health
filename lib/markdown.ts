@@ -1,6 +1,24 @@
 import { BUSINESS } from "./business";
+import {
+  matchArticleTreatment,
+  type TreatmentSlug,
+} from "./agent-handoff";
 import { cosmeticServices, type CosmeticServiceKey } from "./cosmetic-services";
 import { formatDate, getAllArticles, getArticleMarkdown } from "./articles";
+import {
+  boneGraftingFaq,
+  cosmeticDentistryFaq,
+  dentalExtractionsFaq,
+  dentalImplantsFaq,
+  fullMouthReconstructionFaq,
+  generalDentistryFaq,
+  homeFaq,
+  implantsSurgeryFaq,
+  oralCancerScreeningFaq,
+  patientInfoFaq,
+  sedationDentistryFaq,
+  wisdomTeethFaq,
+} from "./schema";
 import {
   DISCOVERY_LINK_HEADER,
   isNegotiablePath,
@@ -17,14 +35,46 @@ export {
 
 const ORIGIN = BUSINESS.origin;
 
-const CONTACT_BLOCK = `## Schedule or Contact Living Dental Health
+function renderContactBlock(treatment: TreatmentSlug = "new-patient"): string {
+  return `## Schedule or Contact Living Dental Health
 
 - **Phone:** ${BUSINESS.phoneDisplay} (${BUSINESS.hours.inlineSummary})
 - **Email:** ${BUSINESS.email}
 - **Address:** ${BUSINESS.address.formatted}
 - **Area Served:** ${BUSINESS.areaServedSummary}
 - **New Patients:** Welcome (${BUSINESS.newPatientAges})
+- **1-Click Non-PHI Handoff URL:** ${ORIGIN}/contact?treatment=${treatment}&via=agent#appointment-request
 - **Online Inquiry:** ${ORIGIN}/contact`;
+}
+
+const CONTACT_BLOCK = renderContactBlock("new-patient");
+
+function renderMdTable(
+  heading: string,
+  columns: string[],
+  rows: string[][],
+  footnote?: string
+): string {
+  const lines = [
+    `## ${heading}`,
+    "",
+    `| ${columns.join(" | ")} |`,
+    `| ${columns.map(() => "---").join(" | ")} |`,
+    ...rows.map((row) => `| ${row.join(" | ")} |`),
+  ];
+  if (footnote) {
+    lines.push("", `*${footnote}*`);
+  }
+  return lines.join("\n");
+}
+
+function renderMdFaq(items: Array<{ q: string; a: string }>): string {
+  const lines = ["## Frequently Asked Questions", ""];
+  for (const item of items) {
+    lines.push(`### ${item.q}`, "", item.a, "");
+  }
+  return lines.join("\n").trimEnd();
+}
 
 function frontmatter(meta: Record<string, string>, body: string): string {
   const lines = ["---"];
@@ -82,7 +132,7 @@ function renderCosmeticServiceMarkdown(key: CosmeticServiceKey): {
       lines.push(`### ${item.q}`, "", item.a, "");
     }
   }
-  lines.push(CONTACT_BLOCK);
+  lines.push(renderContactBlock("cosmetic-aligners"));
   return {
     title: `${s.title} | ${BUSINESS.name}`,
     description: s.description,
@@ -137,7 +187,9 @@ ${BUSINESS.services
 
 ${BUSINESS.doesNotProvide.map((item) => `- ${item}`).join("\n")}
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(homeFaq)}
+
+${renderContactBlock("new-patient")}`,
   },
 
   "/about": {
@@ -287,6 +339,48 @@ Preventive and restorative dental care with [${BUSINESS.doctor.fullDisplayName}]
 
 When a tooth requires root canal therapy (endodontics) or pediatric specialty care for children under age 12, Dr. Engel coordinates directly with trusted Bend specialists and restores the tooth in-house afterward when needed.
 
+${renderMdTable(
+  "Fillings vs. Dental Crowns vs. Bridges & Implants",
+  [
+    "Clinical Question",
+    "Composite Filling",
+    "Porcelain Dental Crown",
+    "Fixed Dental Bridge",
+    "Single Dental Implant",
+  ],
+  [
+    [
+      "When Dr. Engel recommends it",
+      "Small-to-moderate cavity or minor chip with strong surrounding enamel walls",
+      "Cracked tooth, failing large silver/composite filling, severe wear, or protection after a root canal",
+      "One or two missing teeth when neighboring anchor teeth already benefit from full crowns",
+      "Missing or non-restorable tooth when preserving healthy adjacent teeth and jawbone is a priority",
+    ],
+    [
+      "Natural root status",
+      "Healthy natural root preserved",
+      "Natural root preserved (endodontic referral coordinated first if nerve is infected)",
+      "Missing tooth bridged across crowned adjacent roots",
+      "Titanium implant replaces the missing root in the jawbone",
+    ],
+    [
+      "Effect on neighboring teeth",
+      "None",
+      "None — covers only the weakened tooth",
+      "Adjacent supporting teeth are shaped to receive anchor crowns",
+      "None — neighboring healthy teeth remain untouched",
+    ],
+    [
+      "Typical appointment timeline",
+      "Single visit",
+      "Preparation & custom digital/shade design, followed by final crown seating",
+      "Preparation, custom bridge fabrication, and final cementation",
+      "3D CBCT guided placement, bone integration healing phase, then custom abutment & crown",
+    ],
+  ],
+  "Living Dental Health does not perform root canals in-house; when a cracked or deeply decayed tooth needs endodontic care first, we refer to a trusted Bend endodontist and place your custom porcelain crown here afterward."
+)}
+
 ## Related Bend Patient Guides
 
 - [Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Bite Reconstruction?](${ORIGIN}/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction)
@@ -294,7 +388,9 @@ When a tooth requires root canal therapy (endodontics) or pediatric specialty ca
 - [Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?](${ORIGIN}/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile)
 - [New to Bend? PPO Dental Insurance, Out-of-Network Care & Membership Guide](${ORIGIN}/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide)
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(generalDentistryFaq)}
+
+${renderContactBlock("cleaning-exam")}`,
   },
 
   "/cosmetic-dentistry": {
@@ -315,7 +411,46 @@ Natural, conservative smile design planned and performed personally by [${BUSINE
 
 See documented clinical cases from Dr. Engel's chair on our [Before & After Gallery](${ORIGIN}/before-and-after).
 
-${CONTACT_BLOCK}`,
+${renderMdTable(
+  "Matching Cosmetic Treatments to What You Want to Change",
+  [
+    "Primary Goal",
+    "Recommended Approach",
+    "How Natural Enamel Is Treated",
+    "Typical Timeline",
+  ],
+  [
+    [
+      "Brighten natural tooth shade",
+      "Professional Teeth Whitening (/teeth-whitening)",
+      "Non-invasive; lifts staining on natural enamel (does not change existing crowns or fillings)",
+      "Consultation + custom bleaching or in-office plan",
+    ],
+    [
+      "Fix a small chip, worn edge, or narrow gap",
+      "Cosmetic Dental Bonding",
+      "Mercury-free composite sculpted conservatively onto the tooth in one visit",
+      "Often 1 appointment",
+    ],
+    [
+      "Straighten crowded, rotated, or spaced teeth (ages 12+)",
+      "ClearCorrect Clear Aligners (/clear-correct-braces)",
+      "Moves natural teeth into healthier alignment without metal brackets, preserving enamel",
+      "Individualized series of removable trays + custom retainers",
+    ],
+    [
+      "Reshape discolored, worn, or uneven front teeth",
+      "Custom Porcelain Veneers",
+      "Conservative ceramic shells designed around facial proportions, lip line, and bite harmony",
+      "Smile design planning + preparation & seating visits",
+    ],
+  ],
+  "When front-tooth wear comes from heavy grinding or bite collapse rather than surface cosmetics alone, Dr. Engel evaluates whether bite-calibrated Full Mouth Reconstruction or a custom nightguard is needed to protect your ceramic work."
+)}
+
+${renderMdFaq(cosmeticDentistryFaq)}
+
+${renderContactBlock("cosmetic-aligners")}`,
   },
 
   "/teeth-whitening": {
@@ -357,7 +492,9 @@ At ${BUSINESS.name}, [${BUSINESS.doctor.fullDisplayName}](${ORIGIN}/about) plans
 
 Review recovery guidance anytime on our [Post-Operative Instructions](${ORIGIN}/patient-info/post-op) page.
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(implantsSurgeryFaq)}
+
+${renderContactBlock("dental-implants")}`,
   },
 
   "/dental-implants": {
@@ -379,13 +516,84 @@ ${CONTACT_BLOCK}`,
 
 Implant timelines depend on healing, bone volume, and whether grafting is needed. During a dedicated consultation, Dr. Engel reviews your 3D scan, compares implants with bridges or partials, and provides a transparent written fee estimate before treatment begins.
 
+${renderMdTable(
+  "Single-Dentist 3D-Guided Implants vs. Multi-Office Referrals",
+  [
+    "Stage of Care",
+    "Living Dental Health (Under One Roof in Bend)",
+    "Typical Multi-Office Referral Workflow",
+  ],
+  [
+    [
+      "3D CBCT Bone & Nerve Scan",
+      "Captured in-house at 930 SW Yates Dr during your planning visit",
+      "Often referred to an outside imaging center or separate surgical clinic",
+    ],
+    [
+      "Crown-Down Surgical Planning",
+      "Dr. Engel plans final crown bite and angle first, then 3D-prints a custom surgical guide in-house",
+      "Surgeon places the fixture; restorative dentist adapts the crown months later",
+    ],
+    [
+      "Extraction & Bone Grafting (If Needed)",
+      "Performed in-house by Dr. Engel with optional mild oral Halcion sedation",
+      "Coordinated across separate surgical and restorative offices",
+    ],
+    [
+      "Final Abutment, Crown & Follow-Up",
+      "Restored and maintained by the same dentist and hygiene team who planned your surgery",
+      "Split records, separate billing offices, and handoffs between providers",
+    ],
+  ],
+  "When a case involves complex medical needs or requires IV sedation or general anesthesia, Dr. Engel coordinates transparently with trusted Bend specialists."
+)}
+
+${renderMdTable(
+  "What Every Bend Dental Implant Estimate Should Itemize",
+  [
+    "Treatment Component",
+    "Why It Matters Clinically",
+    "Questions to Ask Before Starting",
+  ],
+  [
+    [
+      "Exam & 3D CBCT Imaging",
+      "Measures exact bone height, width, sinus floor, and nerve position before surgery",
+      "Is the 3D CBCT scan included in my diagnostic or surgical estimate?",
+    ],
+    [
+      "Tooth Removal & Socket Graft",
+      "Preserves jawbone ridge volume when a failing tooth must be removed first",
+      "Do I need an extraction or bone graft, and how does that affect healing time?",
+    ],
+    [
+      "Custom 3D Surgical Guide & Implant Post",
+      "Guides precise angle and depth so the implant supports natural chewing forces",
+      "Does the quote use a custom 3D surgical guide, and is post-op follow-up included?",
+    ],
+    [
+      "Temporary Tooth (When Needed)",
+      "Maintains appearance or spacing while bone integrates over several months",
+      "What will I wear in a visible smile zone while the implant heals?",
+    ],
+    [
+      "Custom Abutment & Final Crown",
+      "The connector and custom ceramic tooth you actually see and chew with every day",
+      "Are both the abutment and final custom crown included, or billed separately later?",
+    ],
+  ],
+  "Living Dental Health provides written, itemized treatment estimates after your examination—never teaser pricing."
+)}
+
 ## Related Bend Patient Guides
 
 - [3D-Guided Dental Implants in Bend, OR: One-Dentist Planning & Estimate Guide](${ORIGIN}/articles/dental-implants-bend-oregon-3d-guided-single-dentist-guide)
 - [Dental Implant vs. Bridge: Which Is Right for a Missing Tooth?](${ORIGIN}/articles/dental-implants-vs-dental-bridges-filling-the-gap-in-your-smile)
 - [Why a Missing Tooth and a Bone Graft Often Go Hand in Hand](${ORIGIN}/articles/a-missing-tooth-and-a-bone-graft-goes-hand-in-hand-understanding-the-importance-of-bone-grafts-to-long-term-oral-health)
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(dentalImplantsFaq)}
+
+${renderContactBlock("dental-implants")}`,
   },
 
   "/bone-grafting": {
@@ -403,7 +611,9 @@ When a tooth is lost, infected, or affected by periodontal bone loss, the surrou
 - **Ridge & Implant-Site Grafting:** Targeted grafting restores bone support where teeth have been missing for months or years.
 - **Comfort & Aftercare:** Procedures are completed under profound local anesthesia with optional [oral conscious sedation](${ORIGIN}/sedation-dentistry) and clear [post-op instructions](${ORIGIN}/patient-info/post-op).
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(boneGraftingFaq)}
+
+${renderContactBlock("oral-surgery-extraction")}`,
   },
 
   "/wisdom-teeth-removal": {
@@ -420,7 +630,9 @@ Not every wisdom tooth needs automatic extraction—and not every impacted wisdo
 - **In-Office Comfort Options:** Procedures are performed under thorough local anesthesia, with optional [Halcion oral conscious sedation](${ORIGIN}/sedation-dentistry) for anxious patients. (Patients requiring IV sedation or general anesthesia are referred to a trusted Bend oral surgeon.)
 - **Clear Recovery Support:** Every surgical patient receives written and verbal [post-operative care instructions](${ORIGIN}/patient-info/post-op) and direct follow-up access to our Bend team.
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(wisdomTeethFaq)}
+
+${renderContactBlock("oral-surgery-extraction")}`,
   },
 
   "/dental-extractions": {
@@ -438,7 +650,9 @@ Saving your natural tooth is always our first priority. When deep structural fra
 3. **Socket Preservation & Replacement Planning:** Before removing a tooth, Dr. Engel discusses whether [bone grafting](${ORIGIN}/bone-grafting) at the time of extraction is advisable to preserve jawbone for a future [dental implant](${ORIGIN}/dental-implants) or bridge.
 4. **Guided Healing:** Detailed [post-op instructions](${ORIGIN}/patient-info/post-op) protect the healing blood clot and minimize dry-socket risk.
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(dentalExtractionsFaq)}
+
+${renderContactBlock("oral-surgery-extraction")}`,
   },
 
   "/full-mouth-reconstruction": {
@@ -459,13 +673,52 @@ Rebuilding a bite without precise occlusal planning can trigger jaw joint (TMJ) 
 - **Coordinated Modalities:** Custom porcelain crowns, veneers, [dental implants](${ORIGIN}/dental-implants), bridges, [bone grafting](${ORIGIN}/bone-grafting), and bite equilibration sequenced logically—often in manageable phases.
 - **Documented Results:** View real full-mouth and cosmetic cases on our [Before & After Gallery](${ORIGIN}/before-and-after).
 
+${renderMdTable(
+  "Single-Tooth Care vs. Smile Design vs. Full Mouth Reconstruction",
+  [
+    "Clinical Factor",
+    "Single-Tooth Crown or Filling",
+    "Cosmetic Smile Design",
+    "Full Mouth Reconstruction",
+  ],
+  [
+    [
+      "Primary clinical goal",
+      "Repair isolated decay, a cracked cusp, or a single worn restoration",
+      "Improve tooth color, symmetry, spacing, or shape in a stable, healthy bite",
+      "Rebuild lost vertical bite height, chewing function, jaw comfort, and aesthetics together",
+    ],
+    [
+      "Typical starting condition",
+      "1–2 affected teeth while neighboring teeth and jaw joints function comfortably",
+      "Healthy gums and balanced occlusion with aesthetic concerns on visible front teeth",
+      "Generalized bruxism/acid wear, multiple missing or failing teeth, collapsed bite, or chronic jaw strain",
+    ],
+    [
+      "Occlusal (bite) engineering",
+      "Conforms new crown or filling to your existing bite",
+      "Preserves existing functional guidance while refining smile proportions",
+      "Re-establishes balanced jaw joint (TMJ) position, anterior guidance, and even posterior force distribution",
+    ],
+    [
+      "Treatment pacing",
+      "Usually 1–2 appointments",
+      "Typically 2–3 visits (longer if paired with ClearCorrect alignment)",
+      "Comprehensive diagnostic records first, often sequenced in comfortable, predictable phases over months",
+    ],
+  ],
+  "When an individual tooth has nerve involvement requiring root canal therapy before crown restoration, Dr. Engel coordinates with a trusted Bend endodontist and completes the final bite-calibrated restoration in-house."
+)}
+
 ## Related Bend Patient Guides
 
 - [Worn-Down or Cracked Teeth in Bend: Crowns, Veneers, or Bite Reconstruction?](${ORIGIN}/articles/worn-down-cracked-teeth-bend-oregon-crowns-veneers-or-bite-reconstruction)
 - [Unmasking the Damage of Clenching and Grinding Teeth](${ORIGIN}/articles/unmasking-the-damage-of-clenching-and-grinding-teeth-and-how-to-fight-back)
 - [Why Your Chronic Headache May Be TMD](${ORIGIN}/articles/why-your-chronic-headache-may-be-tmd-and-how-your-dentist-can-help)
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(fullMouthReconstructionFaq)}
+
+${renderContactBlock("crowns-reconstruction")}`,
   },
 
   "/sedation-dentistry": {
@@ -478,17 +731,57 @@ Dental anxiety, a sensitive gag reflex, past traumatic dental experiences, or a 
 
 ## How Oral Conscious Sedation Works
 
+- **Complimentary 15-Minute Talk-Only Meet & Greet:** Nervous patients can visit our Westside Bend office to talk with Dr. Engel for 15 minutes—no exam chair, no dental instruments, and zero pressure—before scheduling clinical care.
 - **Awake Yet Deeply Relaxed:** Taken by mouth shortly before your appointment, Halcion eases anxiety and time awareness while allowing you to breathe on your own and respond to Dr. Engel.
 - **Medical Safety Screening:** Dr. Engel reviews your health history, current medications, and allergies in advance to confirm oral sedation is safe for you.
 - **Escort Requirement:** Because drowsiness lingers for several hours, patients taking Halcion must have a trusted adult drive them to and from our Bend office.
 - **Scope Clarity:** Living Dental Health provides mild oral sedation and thorough local anesthesia in-house; we do **not** administer IV sedation or general anesthesia.
+
+${renderMdTable(
+  "Matching Comfort Options to Your Level of Anxiety",
+  [
+    "What to Expect",
+    "Unrushed Pace + Gentle Local Anesthesia",
+    "Mild Oral Sedation (Halcion / Triazolam)",
+    "IV Sedation or General Anesthesia (Referred Out)",
+  ],
+  [
+    [
+      "Provided in-house at Living Dental Health?",
+      "Yes — standard at every hygiene, restorative, and surgical visit",
+      "Yes — prescribed selectively by Dr. Engel after reviewing your medical history",
+      "No — referred to a trusted Bend oral surgeon or dental anesthesiologist when appropriate",
+    ],
+    [
+      "Level of awareness",
+      "Fully awake, calm, and in complete control with pause signals anytime",
+      "Conscious and responsive, yet deeply relaxed (light chairside sleep is common)",
+      "Deep IV sedation or full unconsciousness with specialized anesthesia monitoring",
+    ],
+    [
+      "Driving & recovery after your visit",
+      "Drive yourself home and return to normal Bend activities once numbness fades",
+      "Adult driver required to and from 930 SW Yates Dr; rest at home for the remainder of the day",
+      "Escort, fasting, and surgical-center recovery protocols managed by the specialist",
+    ],
+    [
+      "Best fit for (ages 12+)",
+      "Routine 60-minute cleanings, talk-first consults, fillings, crowns, and mild apprehension",
+      "Moderate dental anxiety, strong gag reflex, past rough experiences, or longer implant/surgical visits",
+      "Severe medical phobia, complex hospital-grade cases, or patients who require being completely asleep",
+    ],
+  ],
+  "Safety comes first: bring a complete list of current medications and supplements to your consultation so Dr. Engel can verify whether Halcion (triazolam) is safe and appropriate for you."
+)}
 
 ## Related Bend Patient Guides
 
 - [Dental Anxiety in Bend, OR: Talk-First Visits, 60-Minute Pace & Mild Oral Sedation Guide](${ORIGIN}/articles/dental-anxiety-gentle-dentist-bend-oregon-oral-sedation-guide)
 - [Dental Anxiety: How to Get Comfortable With a Dentist in Bend](${ORIGIN}/articles/dental-anxiety-and-sedation-options)
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(sedationDentistryFaq)}
+
+${renderContactBlock("sedation-meet-and-greet")}`,
   },
 
   "/oral-cancer-screening": {
@@ -505,7 +798,9 @@ Early detection dramatically improves outcomes for oral and oropharyngeal cancer
 - **Gentle Palpation:** Checking the jawline, neck, and oral tissues for unusual lumps, firmness, or asymmetry.
 - **When to Call Sooner:** If you notice a mouth sore, lump, numbness, or hoarseness that lasts longer than **two weeks**, call ${BUSINESS.phoneDisplay} promptly rather than waiting for your next six-month cleaning.
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(oralCancerScreeningFaq)}
+
+${renderContactBlock("cleaning-exam")}`,
   },
 
   "/patient-info": {
@@ -526,6 +821,38 @@ Expect a thorough conversation with [${BUSINESS.doctor.fullDisplayName}](${ORIGI
 - **Living Dental Health In-Office Plan:** Designed for patients without traditional dental insurance, ranging from preventive coverage (cleanings, X-rays, and exams) to comprehensive options. Call ${BUSINESS.phoneDisplay} for current plan tiers.
 - **Payment & CareCredit Financing:** Visa, Mastercard, Discover, American Express, and monthly payment options through CareCredit for larger restorative, cosmetic, or implant treatment plans.
 
+${renderMdTable(
+  "How Bend Patients Cover Preventive & Restorative Care",
+  [
+    "Coverage Path",
+    "How It Works at Living Dental Health",
+    "Best Suited For",
+  ],
+  [
+    [
+      "In-Network PPO Insurance",
+      "Contracted plan allowances apply; our Bend front desk submits claims and provides pre-treatment estimates",
+      "Patients enrolled in one of our participating PPO dental plans",
+    ],
+    [
+      "Out-of-Network PPO Insurance",
+      "You can still choose Dr. Engel with most PPO plans; we file claims on your behalf and help verify how your plan reimburses out-of-network care",
+      "Patients keeping an employer or retiree PPO who prioritize a single-dentist relationship over insurer-assigned rosters",
+    ],
+    [
+      "Living Dental Health In-Office Plan",
+      "Direct membership with our practice covering preventive care (cleanings, exams, routine X-rays) plus options for ongoing care—no deductibles or claim denials",
+      "Self-employed Central Oregonians, retirees, and families without traditional dental insurance",
+    ],
+    [
+      "CareCredit Monthly Financing",
+      "Spreads larger restorative, cosmetic, implant, or phased reconstruction plans into predictable monthly payments",
+      "Implants, crowns, ClearCorrect, or multi-stage care alongside or independent of insurance",
+    ],
+  ],
+  "Call (541) 550-5311 with your insurance card—or ask about our in-office dental plan—and Samantha and our front-office team will walk through your exact options before your appointment."
+)}
+
 ## Patient Documents & Aftercare
 
 - [Consent for Services, Insurance Coverage, Financial Policy & HIPAA Notice (PDF)](${ORIGIN}/documents/consent-services-insurance-financial-hipaa.pdf)
@@ -533,7 +860,9 @@ Expect a thorough conversation with [${BUSINESS.doctor.fullDisplayName}](${ORIGI
 - [New to Bend, OR? PPO Dental Insurance, Out-of-Network Care & Membership Guide](${ORIGIN}/articles/new-to-bend-oregon-dental-insurance-out-of-network-ppo-and-membership-guide)
 - [Understanding Your First Dental Appointment at Living Dental Health](${ORIGIN}/articles/understanding-your-first-dental-appointment-at-living-dental-health)
 
-${CONTACT_BLOCK}`,
+${renderMdFaq(patientInfoFaq)}
+
+${renderContactBlock("new-patient")}`,
   },
 
   "/patient-info/post-op": {
@@ -637,7 +966,19 @@ export function renderMarkdownForPath(rawPathname: string): {
             lines.push(`### ${item.q}`, "", item.a, "");
           }
         }
-        lines.push("", CONTACT_BLOCK);
+        if (meta.citations && meta.citations.length > 0) {
+          lines.push("", "## Sources & Verification Scope", "");
+          lines.push(
+            "Reviewed for educational clarity by Dr. Andrew W. Engel, DMD (OHSU School of Dentistry; Individual NPI 1417943010). Patient guides summarize general dental evidence and never replace an individual in-office examination.",
+            ""
+          );
+          for (const c of meta.citations) {
+            const pub = c.publisher ? ` — ${c.publisher}` : "";
+            const desc = c.description ? `: ${c.description}` : "";
+            lines.push(`- [${c.name}](${c.url})${pub}${desc}`);
+          }
+        }
+        lines.push("", renderContactBlock(matchArticleTreatment(meta)));
         return {
           status: 200,
           canonicalUrl,

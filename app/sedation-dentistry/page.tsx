@@ -123,6 +123,26 @@ export default function SedationDentistryPage() {
                   Living Dental Health. We plan your care, transportation, and
                   recovery instructions around your individual needs.
                 </p>
+                <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row lg:justify-start">
+                  <Link
+                    href="/contact?treatment=sedation-meet-and-greet#appointment-request"
+                    className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.22em] transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
+                  >
+                    Request a 15-Minute Meet &amp; Greet
+                  </Link>
+                  <a
+                    href="tel:+15415505311"
+                    className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.22em] transition-colors"
+                    style={{
+                      backgroundColor: "rgba(245,240,232,0.88)",
+                      color: SAGE,
+                      boxShadow: `inset 0 0 0 1px ${SAGE}`,
+                    }}
+                  >
+                    Call (541) 550&#8209;5311
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -240,11 +260,12 @@ export default function SedationDentistryPage() {
             </h2>
             <p className="mx-auto mt-6 max-w-[620px] font-inter text-[15px] font-light leading-[1.75] sm:text-[16px]">
               If it&rsquo;s been years since your last visit, or if past
-              dental work was rough on you, you&rsquo;re welcome here. The
-              team takes time to learn what you&rsquo;ve been through and
-              what would help you feel comfortable. Sedation is part of
-              that toolkit when it&rsquo;s appropriate. So is going slowly,
-              explaining each step, and never making you feel rushed.
+              dental work was rough on you, you&rsquo;re welcome here. We even
+              offer a complimentary 15-minute talk-only meet-and-greet with
+              Dr. Engel &mdash; no exam chair, no dental instruments &mdash; so
+              you can visit our Westside Bend office, share what you&rsquo;ve
+              been through, and decide at your own pace what would help you
+              feel comfortable.
             </p>
           </div>
         </section>
@@ -382,18 +403,32 @@ export default function SedationDentistryPage() {
               Let&rsquo;s{" "}
               <span className="font-serif-italic">make a plan.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[480px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray sm:text-[16px]">
-              Call to talk through what would help you feel comfortable.
-              Whether you need sedation, a calmer pace, or just someone
+            <p className="mx-auto mt-5 max-w-[500px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray sm:text-[16px]">
+              Request a complimentary 15-minute talk-only meet-and-greet or a
+              calm consultation online, or call our Bend team directly. Whether
+              you want mild oral sedation, an unhurried pace, or someone
               who&rsquo;ll listen first &mdash; you&rsquo;re welcome here.
             </p>
-            <a
-              href="tel:5415505311"
-              className="mt-8 inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
-              style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
-            >
-              Call (541) 550&#8209;5311
-            </a>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/contact?treatment=sedation-meet-and-greet#appointment-request"
+                className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-opacity hover:opacity-90"
+                style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
+              >
+                Request a 15-Minute Meet &amp; Greet
+              </Link>
+              <a
+                href="tel:+15415505311"
+                className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
+                style={{
+                  backgroundColor: "transparent",
+                  color: SAGE,
+                  boxShadow: `inset 0 0 0 1px ${SAGE}`,
+                }}
+              >
+                Call (541) 550&#8209;5311
+              </a>
+            </div>
           </div>
         </section>
       </main>

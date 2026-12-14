@@ -31,6 +31,17 @@ faq:
     a: "Not necessarily. In Bend, out-of-network coverage for many common insurances is often similar to in-network, so choosing solely on network can mean missing the right fit. Ask about billing, upfront estimates, and whether they offer an in-office savings plan."
   - q: "Why does communication matter so much when choosing a dentist?"
     a: "Clear communication helps you understand recommendations, builds trust, improves treatment outcomes, and reduces anxiety. If a dentist glazes over what they want you to do, you're less likely to follow through — so find one who explains things plainly and welcomes questions."
+citations:
+  - name: "How to Choose a Dentist — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/how-to-choose-a-dentist/"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on evaluating a dentist's credentials, communication style, preventive philosophy, and clinical standards."
+  - name: "Dental Cone-beam Computed Tomography — U.S. FDA"
+    url: "https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/dental-cone-beam-computed-tomography"
+    publisher: "U.S. Food and Drug Administration"
+    publisherType: "GovernmentOrganization"
+    description: "FDA overview of 3D dental cone-beam CT imaging for accurate bone, airway, impacted tooth, and dental implant surgical planning."
 ---
 Having choices is a beautiful thing. Can you imagine if everyone in town wore the same clothes or drove the same car – or – gulp – didn’t have a choice in where to go for their healthcare? While we may not have multiple options for hospitals or cancer centers, we do have a lot of dentists, which means YOU have the power to choose the best dentist for you. 
 

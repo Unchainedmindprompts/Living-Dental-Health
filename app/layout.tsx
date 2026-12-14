@@ -1,5 +1,6 @@
 import ConversionTracking from "@/components/ConversionTracking";
 import SiteFooter from "@/components/SiteFooter";
+import WebMcpBridge from "@/components/WebMcpBridge";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <ConversionTracking />
+        <WebMcpBridge />
       </body>
     </html>
   );

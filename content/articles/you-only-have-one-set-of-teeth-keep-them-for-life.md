@@ -29,12 +29,7 @@ mentions:
     sameAs: "https://en.wikipedia.org/wiki/Bone_grafting"
   - id: "https://livingdentalhealth.com/general-dentistry#cleanings"
   - id: "https://livingdentalhealth.com/implants-surgery#implants"
-citations:
-  - name: "About Periodontal (Gum) Disease — CDC"
-    url: "https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html"
-    publisher: "Centers for Disease Control and Prevention"
-    publisherType: "GovernmentOrganization"
-    description: "The CDC notes that about 4 in 10 U.S. adults aged 30 or older had some level of periodontitis in 2009–2014."
+
 faq:
   - q: "How can I keep my teeth for life?"
     a: "Brush twice a day for two minutes (an electric brush like Sonicare helps), floss daily, and see your dentist and hygienist every six months. Wait about 30 minutes after eating before brushing, limit sugary and carbonated drinks, and don't smoke."
@@ -42,6 +37,17 @@ faq:
     a: "Waiting makes problems worse and more expensive. For example, pulling a tooth without replacing it lets the bone collapse and recede, which affects the neighboring teeth — turning one problem into three. A bone graft or implant preserves the site."
   - q: "How common is gum disease?"
     a: "It's very common — a large share of U.S. adults have some form of gum disease. Daily flossing and regular professional cleanings are the best defense, since hardened tartar can only be removed by a hygienist."
+citations:
+  - name: "About Periodontal (Gum) Disease — CDC"
+    url: "https://www.cdc.gov/oral-health/about/gum-periodontal-disease.html"
+    publisher: "Centers for Disease Control and Prevention"
+    publisherType: "GovernmentOrganization"
+    description: "The CDC notes that about 4 in 10 U.S. adults aged 30 or older had some level of periodontitis in 2009–2014."
+  - name: "Periodontal (Gum) Disease — NIDCR, NIH"
+    url: "https://www.nidcr.nih.gov/health-info/gum-disease"
+    publisher: "National Institute of Dental and Craniofacial Research"
+    publisherType: "GovernmentOrganization"
+    description: "NIH NIDCR patient guide on preventing gingivitis and periodontitis through daily plaque removal and routine professional cleanings."
 ---
 ![A girl smiling with healthy teeth](/images/articles/uploads/2022/06/Girl-Smiling-With-Nice-Teeth-1.jpeg)
 

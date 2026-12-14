@@ -63,16 +63,25 @@ test("#business carries PostalAddress + ContactPoint and omits priceRange", () =
   assert.equal(doc.identifier.value, "1417943010");
 });
 
-test("contactPageSchema emits lean NAP stub without unrendered awards or catalog", () => {
+test("contactPageSchema emits uniform canonical #business without unrendered awards or catalog", () => {
+  const homeBiz = schema.homeSchema["@graph"].find(
+    (n) => n["@id"] === "https://livingdentalhealth.com/#business"
+  );
   const graph = schema.contactPageSchema["@graph"];
   const biz = graph.find(
     (n) => n["@id"] === "https://livingdentalhealth.com/#business"
   );
   assert.ok(biz);
+  assert.deepEqual(biz, homeBiz);
   assert.equal("award" in biz, false);
   assert.equal("hasOfferCatalog" in biz, false);
   const cp = Array.isArray(biz.contactPoint) ? biz.contactPoint[0] : biz.contactPoint;
   assert.equal(cp["@type"], "ContactPoint");
+
+  const logo = graph.find(
+    (n) => n["@id"] === "https://livingdentalhealth.com/#logo"
+  );
+  assert.equal(logo.url, "https://livingdentalhealth.com/logo.png");
 });
 
 test("every exported page @graph has unique @ids and no inline @id redeclarations", () => {

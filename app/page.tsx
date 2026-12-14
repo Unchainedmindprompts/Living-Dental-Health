@@ -3,6 +3,7 @@ import { withCareEvidence } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import LogicalNextStepCard from "@/components/LogicalNextStepCard";
 import ServiceCard from "@/components/ServiceCard";
 import { LeafToothMark } from "@/components/SiteFooter";
 import { formatDate, getAllArticles } from "@/lib/articles";
@@ -422,6 +423,11 @@ export default function HomePage() {
             ))}
           </dl>
         </section>
+
+        <LogicalNextStepCard
+          treatment="new-patient"
+          maxWidthClass="max-w-[900px]"
+        />
 
         {/* TRUST BAR — mocha band bridges the cream page to the dark footer */}
         <section

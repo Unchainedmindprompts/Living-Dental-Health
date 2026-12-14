@@ -6,6 +6,22 @@ dateModified: "2022-01-10T12:00:00Z"
 excerpt: "Tips for Having the Most Kissable Mouth This Valentine’s Day and Beyond February is affectionately (or not depending on your current relationship status) known as the month of love. It is also heart health month (go figure). So we wanted to provide some tips you could benefit from because who doesn’t love a good kiss?"
 featuredImage: "/images/articles/uploads/2021/10/smile-design-header.jpg"
 status: "migrated-as-is"
+citations:
+  - name: "Halitosis (Bad Breath) — Johns Hopkins Medicine"
+    url: "https://www.hopkinsmedicine.org/health/conditions-and-diseases/halitosis-bad-breath"
+    publisher: "Johns Hopkins Medicine"
+    publisherType: "MedicalOrganization"
+    description: "Clinical overview of halitosis causes and why professional dental cleanings remove odor-causing plaque and tartar along the gumline."
+  - name: "Floss/Interdental Cleaners — American Dental Association"
+    url: "https://www.ada.org/resources/ada-library/oral-health-topics/floss"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA Science & Research Institute review explaining how daily interdental cleaning removes interproximal plaque to reduce decay and gingival inflammation."
+  - name: "Mouthrinse (Mouthwash) — American Dental Association"
+    url: "https://www.ada.org/resources/ada-library/oral-health-topics/mouthrinse-mouthwash"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA overview distinguishing cosmetic breath-freshening rinses from therapeutic fluoride and antimicrobial mouthrinses."
 ---
 ![](/images/articles/uploads/2021/10/smile-design-header.jpg "smile-design-header")
 

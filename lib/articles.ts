@@ -8,8 +8,14 @@ const ARTICLES_DIR = path.join(process.cwd(), "content", "articles");
 // Optional graph-enrichment fields. Present only on articles that have been
 // through the SEO upgrade pass; absent on "migrated-as-is" posts, which keep
 // working exactly as before (every field below is optional).
-export type ArticleAbout = { name: string; sameAs?: string };
-export type ArticleMention = { name?: string; sameAs?: string; id?: string };
+export type ArticleAbout = { name: string; sameAs?: string; type?: string };
+export type ArticleMention = {
+  name?: string;
+  sameAs?: string;
+  id?: string;
+  type?: string;
+  url?: string;
+};
 export type ArticleCitation = {
   name: string;
   url: string;

@@ -49,7 +49,7 @@ export default function CosmeticServicePage({
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="/contact"
+                href="/contact?treatment=cosmetic-aligners#appointment-request"
                 className="rounded-full bg-sage px-7 py-3.5 font-inter text-[13px] uppercase tracking-[0.18em] text-cream transition-opacity hover:opacity-90"
               >
                 {service.cta}
@@ -150,11 +150,17 @@ export default function CosmeticServicePage({
             </p>
             <div className="mt-6 flex flex-wrap gap-5">
               <Link
-                href="/contact"
+                href="/contact?treatment=cosmetic-aligners#appointment-request"
                 className="rounded-full bg-cream px-7 py-3 text-sage"
               >
                 {service.cta}
               </Link>
+              <a
+                href="tel:+15415505311"
+                className="rounded-full border border-cream/55 px-7 py-3 text-cream transition-colors hover:border-cream"
+              >
+                Call (541) 550-5311
+              </a>
               <Link
                 href="/about"
                 className="self-center underline underline-offset-4"

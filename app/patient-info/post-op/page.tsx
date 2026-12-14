@@ -204,7 +204,7 @@ export default function PostOpPage() {
             Questions after your procedure? Call us directly.
           </p>
           <a
-            href="tel:5415505311"
+            href="tel:+15415505311"
             className="font-serif text-[28px] leading-none sm:text-[34px]"
           >
             (541) 550&#8209;5311
@@ -473,14 +473,37 @@ export default function PostOpPage() {
           className="border-t pt-12 text-center sm:pt-14"
           style={{ borderColor: RULE }}
         >
-          <div className="space-y-1 font-inter text-[15px] font-light text-charcoal-soft sm:text-[16px]">
-            <p>
-              <a href="tel:5415505311" className="hover:text-charcoal">
-                (541) 550-5311
-              </a>
-            </p>
-            <p>930 SW Yates Dr, Bend, OR 97702</p>
-            <p>Tue–Fri 8AM–5PM</p>
+          <p className="font-serif text-[28px] leading-[1.08] text-charcoal sm:text-[36px]">
+            Need a{" "}
+            <span className="font-serif-italic">healing check-in?</span>
+          </p>
+          <p className="mx-auto mt-4 max-w-[480px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray">
+            For urgent symptoms during office hours, please call directly. For
+            non-urgent follow-up questions, you can also request a callback
+            online.
+          </p>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="tel:+15415505311"
+              className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-opacity hover:opacity-90"
+              style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
+            >
+              Call (541) 550&#8209;5311
+            </a>
+            <Link
+              href="/contact?treatment=oral-surgery-extraction#appointment-request"
+              className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
+              style={{
+                backgroundColor: "transparent",
+                color: SAGE,
+                boxShadow: `inset 0 0 0 1px ${SAGE}`,
+              }}
+            >
+              Request a Follow-Up Callback
+            </Link>
+          </div>
+          <div className="mt-6 space-y-1 font-inter text-[14px] font-light text-charcoal-soft">
+            <p>930 SW Yates Dr, Bend, OR 97702 · Tue–Fri 8AM–5PM</p>
           </div>
         </div>
       </section>

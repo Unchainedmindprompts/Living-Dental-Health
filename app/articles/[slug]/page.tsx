@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
+import LogicalNextStepCard from "@/components/LogicalNextStepCard";
+import { matchArticleTreatment } from "@/lib/agent-handoff";
 import { articlePostSchema, serializeJsonLd, toUtcIso8601 } from "@/lib/schema";
 import { formatDate, getArticle, getArticleSlugs } from "@/lib/articles";
 
@@ -158,7 +160,7 @@ export default function ArticlePage({
 
         {/* FAQ — visible companion to the FAQPage schema (only on upgraded posts) */}
         {meta.faq && meta.faq.length > 0 ? (
-          <section className="mx-auto max-w-[680px] px-6 pb-24 sm:pb-28">
+          <section className="mx-auto max-w-[680px] px-6 pb-16 sm:pb-20">
             <div
               className="border-t pt-12 sm:pt-14"
               style={{ borderColor: "rgba(28,26,23,0.18)" }}
@@ -186,6 +188,70 @@ export default function ArticlePage({
             </div>
           </section>
         ) : null}
+
+        {/* SOURCES & VERIFICATION SCOPE */}
+        {meta.citations && meta.citations.length > 0 ? (
+          <section
+            aria-labelledby="article-sources-heading"
+            className="mx-auto max-w-[680px] px-6 pb-16 sm:pb-20"
+          >
+            <div
+              className="border-t pt-10 sm:pt-12"
+              style={{ borderColor: "rgba(28,26,23,0.18)" }}
+            >
+              <p
+                className="font-inter text-[11px] font-light uppercase tracking-widest"
+                style={{ color: SAGE }}
+              >
+                Sources &amp; Verification Scope
+              </p>
+              <h2
+                id="article-sources-heading"
+                className="mt-3 font-serif text-[24px] leading-[1.15] text-charcoal sm:text-[28px]"
+              >
+                Clinical &amp; public-health{" "}
+                <span className="font-serif-italic">references</span>
+              </h2>
+              <p className="mt-3 font-inter text-[13px] font-light leading-[1.65] text-warm-gray">
+                Reviewed for educational clarity by Dr. Andrew W. Engel, DMD
+                (OHSU School of Dentistry; Individual NPI 1417943010). Patient
+                guides summarize general dental evidence and never replace an
+                individual in-office examination.
+              </p>
+              <ul className="mt-6 space-y-3.5">
+                {meta.citations.map((c) => (
+                  <li
+                    key={c.url}
+                    className="font-inter text-[14px] font-light leading-[1.6] text-charcoal-soft"
+                  >
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 transition-colors hover:text-charcoal"
+                      style={{ color: SAGE }}
+                    >
+                      {c.name}
+                    </a>
+                    {c.publisher ? (
+                      <span className="text-warm-gray"> — {c.publisher}</span>
+                    ) : null}
+                    {c.description ? (
+                      <span className="block text-[13px] text-warm-gray">
+                        {c.description}
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
+        <LogicalNextStepCard
+          treatment={matchArticleTreatment(meta)}
+          maxWidthClass="max-w-[680px]"
+        />
 
         {/* BACK LINK */}
         <div className="mx-auto max-w-[680px] px-6 pb-28">

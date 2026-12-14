@@ -27,12 +27,7 @@ mentions:
   - name: "Bacteremia"
     sameAs: "https://en.wikipedia.org/wiki/Bacteremia"
   - id: "https://livingdentalhealth.com/general-dentistry#cleanings"
-citations:
-  - name: "Antibiotic Prophylaxis Prior to Dental Procedures — American Dental Association"
-    url: "https://www.ada.org/resources/ada-library/oral-health-topics/antibiotic-prophylaxis"
-    publisher: "American Dental Association"
-    publisherType: "Organization"
-    description: "The ADA notes that, in general, prophylactic antibiotics are not recommended before dental procedures for patients with prosthetic joint implants to prevent prosthetic joint infection."
+
 faq:
   - q: "When should I have dental work done before a joint replacement?"
     a: "Surgeons often recommend completing dental work several weeks before surgery, and most of our local surgeons follow this approach. Immunocompromised patients may need to wait longer, so ask your surgeon what they expect."
@@ -40,6 +35,17 @@ faq:
     a: "Even a routine cleaning releases bacteria, and the mouth is very vascular, so bacteria can enter the bloodstream. If that bacteria reaches a recent surgical site it could cause a serious infection. Locally the waiting period averages about three months, but it varies by surgeon and your health."
   - q: "Do I need antibiotics before dental appointments after a joint replacement?"
     a: "The ADA no longer recommends routine antibiotics before dental work for most joint-replacement patients, but many orthopedic surgeons still request them. When they do, it's typically a single dose of amoxicillin or Keflex about an hour before the appointment. Because guidance varies, confirm your specific needs with your surgeon."
+citations:
+  - name: "Antibiotic Prophylaxis Prior to Dental Procedures — American Dental Association"
+    url: "https://www.ada.org/resources/ada-library/oral-health-topics/antibiotic-prophylaxis"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "The ADA notes that, in general, prophylactic antibiotics are not recommended before dental procedures for patients with prosthetic joint implants to prevent prosthetic joint infection."
+  - name: "Oral health: A window to your overall health — Mayo Clinic"
+    url: "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/dental/art-20047475"
+    publisher: "Mayo Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Mayo Clinic review of how oral inflammation and periodontal bacteria interact with cardiovascular health, diabetes, and systemic wellness."
 ---
 Bend is home to some of the most active people in the world. Active communities typically have higher rates of total joint replacement surgeries, which is certainly true in our little corner of the world. Most people are surprised to learn that major surgeries like hip and knee replacements have specific rules and timings for dental treatments and even cleanings. In this month’s blog, we sat down with dental hygienist [Nicole Tarpey](/team) to learn more about the connection between joint replacement surgery and dental care.
 

@@ -33,6 +33,17 @@ faq:
     a: "A diagnostic wax-up is a preview of your proposed treatment, made from a model of your existing teeth, so you can see the end result before committing. It's especially helpful if you're having second thoughts or can't quite picture the outcome, and it lets Dr. Engel dial in the bite so function and aesthetics line up."
   - q: "Can small cosmetic changes really make a big difference?"
     a: "Yes — some of Dr. Engel's favorite cases are simple treatments that produce dramatic improvements. He doesn't believe everyone needs veneers; sometimes whitening deep stains with a system like Opalescence or KöR, or replacing a few yellowed composites, is all it takes to transform a smile."
+citations:
+  - name: "Dental care - adult — MedlinePlus (NIH)"
+    url: "https://medlineplus.gov/ency/article/001957.htm"
+    publisher: "U.S. National Library of Medicine"
+    publisherType: "GovernmentOrganization"
+    description: "NIH MedlinePlus encyclopedia guidance on routine adult preventive cleanings, home oral hygiene, and early detection of dental disease."
+  - name: "Braces and Orthodontics — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/all-topics-a-z/braces"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA overview of adult and teen tooth alignment, clear aligner therapy, bite health, and post-treatment retention."
 ---
 ![](/images/articles/uploads/2021/10/iStock-501917174.jpg "iStock-501917174")
 

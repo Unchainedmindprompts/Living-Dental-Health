@@ -74,7 +74,16 @@ const validPhoneOnly = {
   message: "Callback please",
 };
 
-assert.equal((await post(validEmailOnly)).status, 503);
+let noEnvRes = await post(validEmailOnly);
+assert.equal(noEnvRes.status, 503);
+assert.match(
+  noEnvRes.headers.get("content-type") || "",
+  /application\/problem\+json/
+);
+const noEnvProblem = await noEnvRes.json();
+assert.equal(noEnvProblem.status, 503);
+assert.equal(typeof noEnvProblem.type, "string");
+assert.equal(noEnvProblem.detail, noEnvProblem.error);
 assert.equal(sent, undefined);
 assert.equal((await post("null")).status, 400);
 assert.equal((await post("{broken")).status, 400);
@@ -86,6 +95,10 @@ assert.equal((await post({ name: "Jane", email: "invalid" })).status, 422);
 assert.equal((await post({ name: "Jane", phone: "123" })).status, 422);
 assert.equal((await post({ ...validEmailOnly, name: "x\r\ny" })).status, 422);
 assert.equal((await post({ ...validEmailOnly, website: "spam" })).status, 422);
+assert.equal(
+  (await post({ ...validEmailOnly, elapsedMs: 150 })).status,
+  422
+);
 assert.equal(
   (await post({ ...validEmailOnly, message: "x".repeat(3001) })).status,
   422
@@ -104,10 +117,34 @@ env.RESEND_API_KEY = "test-only";
 let result = await post(validEmailOnly, { origin: "https://example.test" });
 assert.equal(result.status, 200);
 assert.deepEqual(await result.json(), { ok: true });
+assert.equal(
+  sent.from,
+  "Living Dental Health Website <inquiries@contact.kodecite.com>"
+);
 assert.equal(sent.replyTo, "test@example.test");
 assert.ok(sent.html.includes("&lt;script&gt;private&lt;/script&gt;"));
 assert.ok(!sent.html.includes("<script>"));
 assert.equal(sent.subject, "New website appointment request");
+
+// Treatment + callback window submission enriches subject & body
+sent = undefined;
+result = await post(
+  {
+    ...validPhoneOnly,
+    treatment: "sedation-meet-and-greet",
+    window: "morning",
+    via: "agent",
+    elapsedMs: 1800,
+  },
+  { origin: "https://example.test" }
+);
+assert.equal(result.status, 200);
+assert.match(
+  sent.subject,
+  /^New website appointment request — Complimentary 15-Minute Meet & Greet/
+);
+assert.ok(sent.text.includes("Preferred Callback Window:"));
+assert.ok(sent.text.includes("Channel: agent handoff"));
 
 // Phone-only submission succeeds without requiring an email address
 sent = undefined;

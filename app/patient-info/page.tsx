@@ -432,13 +432,26 @@ export default function PatientInfoPage() {
               New patients are always welcome. Give us a call and we&rsquo;ll
               take it from there.
             </p>
-            <a
-              href="tel:5415505311"
-              className={ctaButtonClass}
-              style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
-            >
-              Call (541) 550&#8209;5311
-            </a>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/contact?treatment=new-patient#appointment-request"
+                className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-opacity hover:opacity-90"
+                style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
+              >
+                Request a New-Patient Visit
+              </Link>
+              <a
+                href="tel:+15415505311"
+                className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
+                style={{
+                  backgroundColor: "transparent",
+                  color: SAGE,
+                  boxShadow: `inset 0 0 0 1px ${SAGE}`,
+                }}
+              >
+                Call (541) 550&#8209;5311
+              </a>
+            </div>
           </div>
         </section>
       </main>

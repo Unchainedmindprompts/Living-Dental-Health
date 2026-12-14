@@ -32,6 +32,17 @@ faq:
     a: "Veneers are custom coverings placed on the front of your teeth and made in a lab. They're most often used to correct the shape of teeth, fix discrepancies like crooked or misshapen teeth, and cover stains that whitening can't remove. At Living Dental Health they're designed in pairs to mirror one another, with a diagnostic wax-up done first to plan the result."
   - q: "Should I whiten my teeth or get veneers?"
     a: "It depends on what bothers you. If it's color or staining, professional whitening is usually the first choice. If it's the shape of your teeth, chips, gaps, or stains that whitening can't lift, veneers are the better fit. A consultation is the best way to figure out which — or which combination — suits your goals."
+citations:
+  - name: "Braces and Orthodontics — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/all-topics-a-z/braces"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA overview of adult and teen tooth alignment, clear aligner therapy, bite health, and post-treatment retention."
+  - name: "Malocclusion (Misaligned Bite): Types & Treatment — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/diseases/22010-malocclusion"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic overview of crowding, spacing, and bite misalignment and how clear aligners improve hygiene access and enamel wear."
 ---
 
 The definition of a great smile will vary depending on who you ask. And while as dentists, we’d like to think we are the ‘great smile’ experts, we tend to find beauty in all kinds of smiles. 

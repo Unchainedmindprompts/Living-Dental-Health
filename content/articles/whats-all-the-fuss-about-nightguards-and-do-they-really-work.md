@@ -24,12 +24,7 @@ mentions:
   - name: "Temporomandibular joint dysfunction"
     sameAs: "https://en.wikipedia.org/wiki/Temporomandibular_joint_dysfunction"
   - id: "https://livingdentalhealth.com/full-mouth-reconstruction#procedure"
-citations:
-  - name: "Teeth Grinding (Bruxism): Symptoms, Causes & Treatment — Cleveland Clinic"
-    url: "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"
-    publisher: "Cleveland Clinic"
-    publisherType: "MedicalOrganization"
-    description: "Cleveland Clinic overview of bruxism (teeth grinding) — its causes, its effects on the teeth and jaw, and treatments including night guards."
+
 faq:
   - q: "Do nightguards actually work?"
     a: "Yes. A custom nightguard acts as a protective barrier that keeps your teeth from grinding against each other and reduces the strain on your jaw muscles. That protects your teeth from worn enamel, chips, and cracks, and eases the jaw pain and headaches that bruxism causes — while helping you avoid extensive dental restoration down the road."
@@ -37,6 +32,22 @@ faq:
     a: "Yes, and it's not close. Dr. Engel advises against drugstore guards, which can cause more problems than they solve — patients have ended up with TMJ pain and tooth-alignment issues that needed orthodontics to fix. A custom nightguard is fitted to your mouth and takes about two weeks to come back from the lab."
   - q: "How common is teeth grinding?"
     a: "Bruxism impacts up to 40 percent of Americans, and there's no cure — but it's very manageable. A custom-fitted nightguard is a practical, non-invasive way to protect your teeth and jaw and prevent the damage that untreated grinding causes over time."
+citations:
+  - name: "Teeth Grinding (Bruxism): Symptoms, Causes & Treatment — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic overview of bruxism (teeth grinding) — its causes, its effects on the teeth and jaw, and treatments including night guards."
+  - name: "Should You Use a Mouthguard for TMJ Relief? — Cleveland Clinic"
+    url: "https://health.clevelandclinic.org/should-you-use-a-dental-mouthguard-for-your-jaw-pain"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic explanation of why custom-fitted occlusal nightguards outperform soft over-the-counter guards for clenching, grinding, and jaw strain."
+  - name: "TMD (Temporomandibular Disorders) — NIDCR, NIH"
+    url: "https://www.nidcr.nih.gov/health-info/tmd"
+    publisher: "National Institute of Dental and Craniofacial Research"
+    publisherType: "GovernmentOrganization"
+    description: "NIH NIDCR clinical overview of jaw joint and chewing-muscle disorders and conservative, reversible splint management."
 ---
 If you’ve ever experienced jaw pain or chronic headaches, or your dentist informed you that your teeth were being worn down because of grinding, you may have been advised to consider using a nightguard. But what is all the fuss about nightguards, and do they actually help stop tooth destruction? 
 

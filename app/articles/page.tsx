@@ -3,6 +3,7 @@ import { serviceMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ArticleCard from "@/components/ArticleCard";
+import LogicalNextStepCard from "@/components/LogicalNextStepCard";
 import { articlesPageSchema, serializeJsonLd } from "@/lib/schema";
 import { getAllArticles } from "@/lib/articles";
 
@@ -99,6 +100,11 @@ export default function ArticlesPage() {
             </div>
           )}
         </section>
+
+        <LogicalNextStepCard
+          treatment="new-patient"
+          maxWidthClass="max-w-[960px]"
+        />
       </main>
     </>
   );

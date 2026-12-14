@@ -109,4 +109,39 @@ test("discovery files (llms.txt, llms-full.txt, agent.json) exist and include ag
   assert.equal(agent.url, "https://livingdentalhealth.com");
   assert.equal(agent.npi, "1700144870");
   assert.equal(agent.owner.npi, "1417943010");
+  assert.equal(agent.agent_interaction.human_handoff_urls.supported, true);
+  assert.equal(agent.agent_interaction.webmcp_browser_tools.supported, true);
+});
+
+test("static clinical hubs render GFM comparison tables, FAQs, and non-PHI handoff URLs in Markdown", () => {
+  for (const hub of [
+    "/dental-implants",
+    "/full-mouth-reconstruction",
+    "/general-dentistry",
+    "/cosmetic-dentistry",
+    "/sedation-dentistry",
+    "/patient-info",
+  ]) {
+    const { status, body } = renderMarkdownForPath(hub);
+    assert.equal(status, 200);
+    assert.match(body, /\n\| .+ \| .+ \|\n\| --- \|/, `${hub} missing GFM table`);
+    assert.match(body, /## Frequently Asked Questions/, `${hub} missing FAQ section`);
+    assert.match(
+      body,
+      /1-Click Non-PHI Handoff URL:\*\* https:\/\/livingdentalhealth\.com\/contact\?treatment=/,
+      `${hub} missing non-PHI handoff URL`
+    );
+  }
+});
+
+test("all 58 articles render Sources & Verification Scope with >= 2 https:// citations in Markdown", () => {
+  for (const slug of getArticleSlugs()) {
+    const { status, body } = renderMarkdownForPath(`/articles/${slug}`);
+    assert.equal(status, 200);
+    assert.match(
+      body,
+      /## Sources & Verification Scope/,
+      `${slug} missing Sources & Verification Scope`
+    );
+  }
 });

@@ -24,12 +24,7 @@ mentions:
   - id: "https://livingdentalhealth.com/#doctor"
   - id: "https://livingdentalhealth.com/full-mouth-reconstruction#webpage"
   - id: "https://livingdentalhealth.com/implants-surgery#implants"
-citations:
-  - name: "Dental Cone-beam Computed Tomography — U.S. FDA"
-    url: "https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/dental-cone-beam-computed-tomography"
-    publisher: "U.S. Food and Drug Administration"
-    publisherType: "GovernmentOrganization"
-    description: "The FDA notes that dental cone-beam CT produces three-dimensional images useful for surgical planning of impacted teeth and dental implant planning, and is especially useful for evaluating bone."
+
 faq:
   - q: "What makes one dentist different from another?"
     a: "Beyond the license, dentists vary in experience, training, technology, and philosophy. Some can handle complex cases in-house — implants, full-mouth reconstruction, surgery — while others refer out, and some treat the root cause of a problem while others just patch the symptom. It's worth finding one whose range and approach fit your needs."
@@ -39,6 +34,17 @@ faq:
     a: "Dr. Engel earned his dental degree from OHSU in 1998 and has completed advanced training in full-mouth reconstruction, oral surgery, implants, aesthetics, and clear aligners, including more than 1,000 hours of continuing education. The practice uses digital X-rays and 3D CT imaging, which most general dental offices don't have."
   - q: "Will a good dentist try to sell me services I don't need?"
     a: "A good one won't. Dr. Engel focuses on what you actually need and treats the underlying cause rather than upselling procedures or products — the goal is a long-term relationship built on trust."
+citations:
+  - name: "Dental Cone-beam Computed Tomography — U.S. FDA"
+    url: "https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/dental-cone-beam-computed-tomography"
+    publisher: "U.S. Food and Drug Administration"
+    publisherType: "GovernmentOrganization"
+    description: "The FDA notes that dental cone-beam CT produces three-dimensional images useful for surgical planning of impacted teeth and dental implant planning, and is especially useful for evaluating bone."
+  - name: "How to Choose a Dentist — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/how-to-choose-a-dentist/"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on evaluating a dentist's credentials, communication style, preventive philosophy, and clinical standards."
 ---
 If you took a poll asking how many people enjoy going to the dentist, most would say no. The fear of needing dental work beyond a routine cleaning can send some into a panic. But it doesn’t have to be that way — with the right dentist, it won’t be.
 

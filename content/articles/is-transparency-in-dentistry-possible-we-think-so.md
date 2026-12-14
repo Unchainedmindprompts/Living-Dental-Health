@@ -30,6 +30,17 @@ faq:
     a: "That's the goal. Our team is trained to advocate for patients in both billing and treatment recommendations, so you get the details of your appointment, billing, and any recommendations up front and can make an informed decision."
   - q: "Will I see the same dentist each visit?"
     a: "Yes. A common frustration elsewhere is being switched to a different provider at check-in; at Living Dental Health, your care is built on an ongoing relationship with Dr. Andy."
+citations:
+  - name: "How to Choose a Dentist — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/how-to-choose-a-dentist/"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on evaluating a dentist's credentials, communication style, preventive philosophy, and clinical standards."
+  - name: "Understanding Dental Benefits and Benefit Plan Terms — MouthHealthy, ADA"
+    url: "https://www.mouthhealthy.org/dental-care-concerns/how-dental-insurance-works"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA explanation of dental benefit annual maximums, coinsurance tiers, pre-treatment estimates, and out-of-network PPO reimbursement."
 ---
 Healthcare today seems shrouded in mystery and unknowns – especially if you’re a consumer.
 

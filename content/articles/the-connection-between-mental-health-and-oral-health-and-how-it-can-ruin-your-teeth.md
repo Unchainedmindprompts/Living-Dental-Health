@@ -27,12 +27,7 @@ mentions:
     sameAs: "https://en.wikipedia.org/wiki/Mouthguard"
   - id: "https://livingdentalhealth.com/full-mouth-reconstruction#webpage"
   - id: "https://livingdentalhealth.com/general-dentistry#cleanings"
-citations:
-  - name: "Teeth Grinding (Bruxism): Symptoms and Causes — Mayo Clinic"
-    url: "https://www.mayoclinic.org/diseases-conditions/bruxism/symptoms-causes/syc-20356095"
-    publisher: "Mayo Clinic"
-    publisherType: "MedicalOrganization"
-    description: "Mayo Clinic notes that bruxism is often driven by emotions such as anxiety, stress, anger, and tension, and that extra stress can lead to teeth grinding and clenching."
+
 faq:
   - q: "What is bruxism?"
     a: "Bruxism is the involuntary grinding or clenching of teeth, especially during sleep. It's common in both adults and children and can cause excessive tooth wear, jaw pain, headaches, and even tooth loss — and in severe cases it can strain the temporomandibular joint (TMJ)."
@@ -40,6 +35,22 @@ faq:
     a: "The exact cause of bruxism isn't fully known, but it's strongly associated with stress and anxiety (and some medications). The body's response to stress is to increase muscle tension, which can lead to clenching and grinding — often during sleep, when you can't consciously control it."
   - q: "How is bruxism treated?"
     a: "A custom night guard protects the teeth from damage, but it's a band-aid — it doesn't address why the grinding happens. At Living Dental Health we look for the root cause, which is often stress, and pair the night guard with managing that stress through changes like exercise, meditation, or therapy."
+citations:
+  - name: "Teeth Grinding (Bruxism): Symptoms and Causes — Mayo Clinic"
+    url: "https://www.mayoclinic.org/diseases-conditions/bruxism/symptoms-causes/syc-20356095"
+    publisher: "Mayo Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Mayo Clinic notes that bruxism is often driven by emotions such as anxiety, stress, anger, and tension, and that extra stress can lead to teeth grinding and clenching."
+  - name: "Dentophobia (Fear of Dentists): Causes, Symptoms & Treatment — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/diseases/22594-dentophobia-fear-of-dentists"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic overview of dental anxiety and how unhurried chairside communication, pause signals, and conscious sedation help patients return to care."
+  - name: "Dental Anxiety — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/all-topics-a-z/anxiety"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on communicating dental fears, pacing appointments, and working with a supportive dental team."
 ---
 Life can be stressful. Today’s fast-paced and demanding world expects so much of us. And, sadly, life isn’t getting any easier. Stress levels have been on the rise in the United States, with most adults reporting at least one symptom of stress in a given month. 
 

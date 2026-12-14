@@ -146,7 +146,7 @@ export default function DentalImplantsPage() {
                   when an implant is right for your mouth.
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact?treatment=dental-implants#appointment-request"
                   className="mt-6 inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors sm:mt-8"
                   style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
                 >
@@ -309,7 +309,6 @@ export default function DentalImplantsPage() {
             <div><h3 className="font-serif text-[25px]">How do timing and payment fit together?</h3><p className="mt-3 text-[15px] leading-relaxed text-charcoal-soft">Care often takes place in stages, with healing time between them. Dr. Engel explains the proposed sequence after your examination. The practice offers CareCredit for larger treatment plans; the team can discuss available options and help you understand questions to ask your insurer.</p><Link href="/patient-info#insurance" className="mt-4 inline-block text-sage underline underline-offset-4">Insurance and financing information</Link></div>
           </div>
           <p className="mt-7 text-[15px] leading-relaxed text-charcoal-soft">Start by telling us which tooth or teeth concern you, whether you have recent dental records, and what you hope to achieve. We will arrange an examination so you can discuss implants and alternatives with Dr. Engel.</p>
-          <Link href="/contact" className="mt-6 inline-block rounded-full bg-sage px-7 py-3 text-cream">Request an implant consultation</Link>
         </section>
 
         <ComparisonTable
@@ -463,14 +462,14 @@ export default function DentalImplantsPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/contact"
+                href="/contact?treatment=dental-implants#appointment-request"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
               >
                 Request an implant consultation
               </Link>
               <a
-                href="tel:5415505311"
+                href="tel:+15415505311"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{
                   backgroundColor: "transparent",

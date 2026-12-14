@@ -7,6 +7,17 @@ dateModified: "2023-05-01T12:00:00Z"
 excerpt: "Technology is wonderful. But the thing about technology is that it continues to evolve. Forms of toothbrushes have been around for over 3000 years, but it wasn’t until 1938 that the toothbrush that we are familiar with came into existence. I can tell you that brushing with frayed twigs in ancient Babylon was probably pretty"
 featuredImage: "/images/articles/uploads/2023/04/amalgam-filling.jpg"
 status: "migrated-as-is"
+citations:
+  - name: "Dental Amalgam Fillings — U.S. Food and Drug Administration"
+    url: "https://www.fda.gov/medical-devices/dental-devices/dental-amalgam-fillings"
+    publisher: "U.S. Food and Drug Administration"
+    publisherType: "GovernmentOrganization"
+    description: "FDA clinical guidance on silver-colored dental amalgam restorations, structural wear or recurrent decay around aging fillings, and replacement considerations."
+  - name: "Cracked Teeth — American Association of Endodontists"
+    url: "https://www.aae.org/patients/dental-symptoms/cracked-teeth/"
+    publisher: "American Association of Endodontists"
+    publisherType: "Organization"
+    description: "Clinical patient guide to how biting ice, hard objects, and clenching create craze lines, fractured cusps, and cracked teeth."
 ---
 Technology is wonderful. But the thing about technology is that it continues to evolve. Forms of toothbrushes have been around for over 3000 years, but it wasn’t until 1938 that the toothbrush that we are familiar with came into existence. I can tell you that brushing with frayed twigs in ancient Babylon was probably pretty progressive, but if you were to do that today, you’d be looked at with curiosity. Why? Because the toothbrush as we know it is different. It is more comfortable, durable, and effective. 
 

@@ -29,6 +29,17 @@ faq:
     a: "Yes. Food is more likely to get caught in gaps, where bacteria grow and cause decay. That can irritate and weaken the gums — leading to gingivitis and periodontitis — and the trapped, breaking-down food is also a common source of bad breath."
   - q: "How are teeth gaps fixed?"
     a: "Gaps are corrected through a customized smile makeover built around your needs and goals — teeth should fit together like puzzle pieces. The best next step is to schedule a consultation with Dr. Andy to look at your bite and explore the options that fit you."
+citations:
+  - name: "Implants — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/all-topics-a-z/implants"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient overview of how dental implants replace missing tooth roots, preserve bone support, and restore chewing stability."
+  - name: "Dental Bridges — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/treatments/10921-dental-bridges"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic comparison of fixed dental bridges and implant-supported tooth replacement when closing a missing-tooth gap."
 ---
 It’s that pumpkin spice time of year when the leaves are aglow with majestic hues of red and yellow, and fireplaces are dusted off and turned back on to keep us snuggly as we sip our coffee and tea. And while you consider how to carve your pumpkin, consider the mouth – and more specifically, your smile. Teeth gaps look really neat in pumpkins but can be problematic in humans. While some may find teeth gaps endearing, read on to learn the hidden problems they can cause if left untreated.
 

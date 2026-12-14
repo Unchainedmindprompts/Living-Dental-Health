@@ -34,6 +34,17 @@ faq:
     a: "Instead of just treating symptoms — a band-aid — it means finding out why a problem keeps happening. For example, recurring headaches traced to a misaligned bite and nighttime clenching, then addressed with orthodontics or a night guard so the problem actually stops."
   - q: "Why is a super-quick dental exam a red flag?"
     a: "If a dentist is in and out in five minutes, they aren't taking the time to thoroughly assess your oral health. A thorough, proactive dentist catches problems early, which saves you time, money, and discomfort down the line."
+citations:
+  - name: "How to Choose a Dentist — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/how-to-choose-a-dentist/"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on evaluating a dentist's credentials, communication style, preventive philosophy, and clinical standards."
+  - name: "Dentophobia (Fear of Dentists): Causes, Symptoms & Treatment — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/diseases/22594-dentophobia-fear-of-dentists"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic overview of dental anxiety and how unhurried chairside communication, pause signals, and conscious sedation help patients return to care."
 ---
 You probably don’t think much about the purpose of a dental exam. Perhaps your experiences have consisted of an “adequate” cleaning by a dental hygienist and a quick peek in the mouth by the dentist to ensure you don’t have any cavities. A dental exam – at least if done right – is much more than mere minutes with the dentist. If your last visit with the dentist was short and sweet, consider this a cautionary tale of why being thorough matters. 
 

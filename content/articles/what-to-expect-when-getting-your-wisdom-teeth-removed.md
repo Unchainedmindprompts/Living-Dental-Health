@@ -23,12 +23,7 @@ mentions:
     sameAs: "https://en.wikipedia.org/wiki/Dry_socket"
   - id: "https://livingdentalhealth.com/implants-surgery#wisdom-teeth"
   - id: "https://livingdentalhealth.com/sedation-dentistry#procedure"
-citations:
-  - name: "Wisdom Teeth Removal: Procedure & Recovery — Cleveland Clinic"
-    url: "https://my.clevelandclinic.org/health/treatments/22119-wisdom-teeth-removal"
-    publisher: "Cleveland Clinic"
-    publisherType: "MedicalOrganization"
-    description: "Cleveland Clinic overview of wisdom teeth removal — the procedure, typical age of eruption, and recovery, including guidance to avoid dry socket."
+
 faq:
   - q: "What is the ideal age to get wisdom teeth removed?"
     a: "Most people have their wisdom teeth out in their late teens or early twenties, and the ideal window is roughly between 17 and 26. That timeline can shift earlier if your wisdom teeth come in ahead of schedule, which is why Dr. Engel monitors their development over time."
@@ -36,6 +31,17 @@ faq:
     a: "With an experienced dentist and good post-operative care, complications like infection and dry socket are rare. Patients also have the option of conscious sedation — a Halcion pill that keeps you awake and responsive but relaxed and comfortable — and the team monitors your blood pressure, heart rate, and oxygen throughout the short procedure."
   - q: "How do I recover and avoid dry socket?"
     a: "Follow your post-op instructions closely. Avoid hot foods and drinks, hard foods, drinking through a straw, smoking or vaping, and strenuous activity. Use ice packs to reduce swelling, rinse with salt water after 72 hours, take any prescribed pain medication, and stick to soft foods while you heal."
+citations:
+  - name: "Wisdom Teeth Removal: Procedure & Recovery — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/treatments/22119-wisdom-teeth-removal"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic overview of wisdom teeth removal — the procedure, typical age of eruption, and recovery, including guidance to avoid dry socket."
+  - name: "Impacted Wisdom Teeth: Symptoms and Causes — Mayo Clinic"
+    url: "https://www.mayoclinic.org/diseases-conditions/wisdom-teeth/symptoms-causes/syc-20373808"
+    publisher: "Mayo Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Mayo Clinic overview of third-molar impaction, pericoronitis, neighboring second-molar risk, and clinical indications for removal."
 ---
 We all remember the dread of having our wisdom teeth removed when we were in our late teens or early twenties. It’s a rite of passage that many of us have to go through. But what can we really expect when facing this common dental procedure? 
 

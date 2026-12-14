@@ -153,16 +153,14 @@ export default function DentalExtractionsPage() {
                   Dental Extractions in Bend, Oregon
                 </h1>
                 <p className="mx-auto mt-5 max-w-[560px] font-inter text-[15px] font-light leading-[1.7] text-charcoal-soft sm:text-[17px] lg:mx-0 lg:max-w-[440px]">
-                  Dr. Engel evaluates and performs dental extractions at
-                  Living Dental Health in Bend, Oregon when a tooth cannot
-                  be predictably preserved or removal is otherwise
-                  clinically appropriate. Care begins with an examination
-                  and imaging when needed so he can determine whether
-                  extraction, another treatment, or referral is the right
-                  next step.
+                  Losing a tooth is never something we rush into. At our
+                  Westside Bend studio, Dr. Andy Engel starts with a calm,
+                  thorough exam and in-house imaging to see if your tooth can
+                  be saved &mdash; and when removal is truly the healthiest
+                  step, keeps the visit gentle, unhurried, and clearly planned.
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact?treatment=oral-surgery-extraction#appointment-request"
                   className="mt-6 inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors sm:mt-8"
                   style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
                 >
@@ -199,13 +197,15 @@ export default function DentalExtractionsPage() {
             style={{ borderColor: "rgba(28,26,23,0.18)" }}
           >
             <p className="font-inter text-[15px] font-light leading-[1.75] text-charcoal-soft sm:text-[16px]">
-              Not every damaged tooth needs to be removed. Dr. Engel reviews
-              the tooth, surrounding bone and tissues, symptoms, and whether
-              it can be predictably preserved before discussing extraction,
-              another treatment, or referral.
+              Not every hurting or cracked tooth needs to come out. Before
+              recommending an extraction, Dr. Engel looks closely at the
+              tooth, surrounding bone, and how it fits into your bite so you
+              have an honest comparison between saving the tooth, gentle
+              in-office removal, or a specialist referral.
             </p>
             <p className="mt-6 font-inter text-[15px] font-light leading-[1.75] text-charcoal-soft sm:text-[16px]">
-              Dr. Engel has practiced dentistry in Bend since 1998.{" "}
+              Caring for Bend families since 1998 &mdash; one dentist, under
+              one roof.{" "}
               <Link
                 href="/about"
                 className="underline underline-offset-4 transition-opacity hover:opacity-70"
@@ -373,14 +373,14 @@ export default function DentalExtractionsPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/contact"
+                href="/contact?treatment=oral-surgery-extraction#appointment-request"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
               >
                 Request a Dental Extraction Evaluation
               </Link>
               <a
-                href="tel:5415505311"
+                href="tel:+15415505311"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{
                   backgroundColor: "transparent",

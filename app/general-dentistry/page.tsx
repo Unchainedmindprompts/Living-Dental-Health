@@ -312,6 +312,8 @@ export default function GeneralDentistryPage() {
           </div>
         </section>
 
+        <CareEvidence kind="general" awards={false} />
+
         {/* CTA */}
         <section className="mx-auto max-w-[1320px] px-6 pb-24 sm:pb-32">
           <div
@@ -322,20 +324,32 @@ export default function GeneralDentistryPage() {
               Ready to{" "}
               <span className="font-serif-italic">get started?</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[460px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray sm:text-[16px]">
-              New patients are always welcome. Give us a call and we&rsquo;ll
-              find a time that works.
+            <p className="mx-auto mt-5 max-w-[480px] font-inter text-[15px] font-light leading-[1.7] text-warm-gray sm:text-[16px]">
+              New patients ages 12 and up are welcome. Request a callback
+              online anytime or give our Westside Bend office a call.
             </p>
-            <a
-              href="tel:5415505311"
-              className="mt-8 inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
-              style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
-            >
-              Call (541) 550&#8209;5311
-            </a>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                href="/contact?treatment=cleaning-exam#appointment-request"
+                className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-opacity hover:opacity-90"
+                style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
+              >
+                Request a Cleaning or Exam
+              </Link>
+              <a
+                href="tel:+15415505311"
+                className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
+                style={{
+                  backgroundColor: "transparent",
+                  color: SAGE,
+                  boxShadow: `inset 0 0 0 1px ${SAGE}`,
+                }}
+              >
+                Call (541) 550&#8209;5311
+              </a>
+            </div>
           </div>
         </section>
-        <CareEvidence kind="general" awards={false} />
 
       </main>
     </>

@@ -6,6 +6,17 @@ dateModified: "2023-03-13T12:00:00Z"
 excerpt: "Living Dental Health: Customized Care with a Gentle Touch Many options exist when you need a new dentist in Bend, OR. And while it is good to have choices, sometimes too many can make the decision more difficult. We also don’t need to sugarcoat the reality that for the average person, visiting the dentist isn’t"
 featuredImage: "/images/articles/uploads/2021/10/LivingDentalHealth-6877-migrane.jpg"
 status: "migrated-as-is"
+citations:
+  - name: "Dental care - adult — MedlinePlus (NIH)"
+    url: "https://medlineplus.gov/ency/article/001957.htm"
+    publisher: "U.S. National Library of Medicine"
+    publisherType: "GovernmentOrganization"
+    description: "NIH MedlinePlus encyclopedia guidance on routine adult preventive cleanings, home oral hygiene, and early detection of dental disease."
+  - name: "Oral health: A window to your overall health — Mayo Clinic"
+    url: "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/dental/art-20047475"
+    publisher: "Mayo Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Mayo Clinic review of how oral inflammation and periodontal bacteria interact with cardiovascular health, diabetes, and systemic wellness."
 ---
 _Living Dental Health: Customized Care with a Gentle Touch_
 

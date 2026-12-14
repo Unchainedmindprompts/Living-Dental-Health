@@ -6,6 +6,17 @@ dateModified: "2022-01-10T12:00:00Z"
 excerpt: "Dental Gifts You Never Knew You’d Love to Have Yes! We have almost made it through another year. And as we pat ourselves on the back for a pandemic year survived (kind of), we gulp in earnest and realize that the start of December also means we are in the throes of the gift-giving season."
 featuredImage: "/images/articles/uploads/2021/10/FAMILYDENTISTRY.jpg"
 status: "migrated-as-is"
+citations:
+  - name: "Toothbrushes — American Dental Association"
+    url: "https://www.ada.org/resources/research/science-and-research-institute/oral-health-topics/toothbrushes"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA evidence summary on soft-bristled manual and powered toothbrushes, gentle brushing technique, and 3-to-4-month brush replacement."
+  - name: "Floss/Interdental Cleaners — American Dental Association"
+    url: "https://www.ada.org/resources/ada-library/oral-health-topics/floss"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA Science & Research Institute review explaining how daily interdental cleaning removes interproximal plaque to reduce decay and gingival inflammation."
 ---
 ![](/images/articles/uploads/2021/09/iStock-1139907631.jpg "Brushing my teeth")
 

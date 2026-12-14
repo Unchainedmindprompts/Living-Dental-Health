@@ -35,6 +35,22 @@ faq:
     a: "Yes. Ice is hard enough to cause tiny cracks in enamel that weaken teeth and make them more prone to damage, and it can irritate the soft tissue inside a tooth. It's a habit worth breaking."
   - q: "How do I stop damaging my teeth from grinding?"
     a: "Many people don't realize they clench or grind, often because of stress. A custom night guard is the most effective protection, and your dentist can spot the signs of grinding at a routine exam."
+citations:
+  - name: "Teeth Grinding (Bruxism): Symptoms, Causes & Treatment — Cleveland Clinic"
+    url: "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"
+    publisher: "Cleveland Clinic"
+    publisherType: "MedicalOrganization"
+    description: "Cleveland Clinic clinical guide to clenching and grinding habits, enamel wear, cracked teeth, and custom protective nightguards."
+  - name: "Dental Erosion — American Dental Association"
+    url: "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA clinical topic review on dietary and gastric acids, enamel softening below pH 5.5, and preventive habits that protect tooth structure."
+  - name: "Cracked Teeth — American Association of Endodontists"
+    url: "https://www.aae.org/patients/dental-symptoms/cracked-teeth/"
+    publisher: "American Association of Endodontists"
+    publisherType: "Organization"
+    description: "Clinical patient guide to how biting ice, hard objects, and clenching create craze lines, fractured cusps, and cracked teeth."
 ---
 We live, we learn, or at least, hopefully, we learn. That’s one of the reasons we are given baby teeth as children—to learn how to take care of them before the official ones kick in. But old habits can die hard, and some of us are guilty of oral habits that destroy our teeth. And while we would love to say that all ends well, for some, it doesn’t. This blog is a cautionary tale of destructive habits and the damage they can cause to teeth. We call it the good, the bad, and the ugly. The consequences of these oral habits can be severe, leading to tooth decay, sensitivity, and even tooth loss. It’s essential to understand the gravity of these issues to motivate you to take action. 
 

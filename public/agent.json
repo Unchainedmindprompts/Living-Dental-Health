@@ -99,6 +99,63 @@
     "general anesthesia and IV sedation (only mild oral Halcion)",
     "pediatric care below age 12"
   ],
+  "agent_interaction": {
+    "markdown_negotiation": {
+      "supported": true,
+      "accept_header": "Accept: text/markdown",
+      "md_suffix_mirrors": true,
+      "llms_txt": "https://livingdentalhealth.com/llms.txt",
+      "llms_full_txt": "https://livingdentalhealth.com/llms-full.txt"
+    },
+    "human_handoff_urls": {
+      "supported": true,
+      "privacy_rule": "Non-PHI fields only. Never include medical history, symptoms, medications, or SSNs in URL query parameters.",
+      "template": "https://livingdentalhealth.com/contact?treatment={treatment}&window={window}&name={name}&phone={phone}&email={email}&via=agent#appointment-request",
+      "treatment_enum": [
+        "cleaning-exam",
+        "sedation-meet-and-greet",
+        "dental-implants",
+        "crowns-reconstruction",
+        "cosmetic-aligners",
+        "oral-surgery-extraction",
+        "new-patient",
+        "general-question"
+      ],
+      "window_enum": [
+        "morning",
+        "afternoon",
+        "any-tue-fri"
+      ]
+    },
+    "webmcp_browser_tools": {
+      "supported": true,
+      "namespace": "navigator.modelContext",
+      "requires_human_submit": true,
+      "tools": [
+        "ldh_get_practice_fit",
+        "ldh_build_handoff_url",
+        "ldh_fill_appointment_draft"
+      ]
+    },
+    "inquiry_endpoint": {
+      "url": "https://livingdentalhealth.com/api/contact",
+      "method": "POST",
+      "content_type": "application/json",
+      "error_content_type": "application/problem+json",
+      "required_fields": [
+        "name",
+        "phone_or_email"
+      ],
+      "optional_fields": [
+        "treatment",
+        "reason",
+        "window",
+        "message",
+        "via"
+      ],
+      "requires_human_confirmation": true
+    }
+  },
   "policy": {
     "ai_crawling": "allowed",
     "training": "allowed",

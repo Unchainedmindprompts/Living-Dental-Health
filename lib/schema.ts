@@ -124,24 +124,35 @@ const areaServedPlaces: JsonLdNode[] = [
 const brandLogoEntity: JsonLdNode = {
   "@type": "ImageObject",
   "@id": "https://livingdentalhealth.com/#logo",
-  "url": "https://livingdentalhealth.com/images/brand/living-dental-health-logo.png",
-  "contentUrl": "https://livingdentalhealth.com/images/brand/living-dental-health-logo.png",
+  "url": "https://livingdentalhealth.com/logo.png",
+  "contentUrl": "https://livingdentalhealth.com/logo.png",
   "width": 512,
   "height": 512,
   "caption": "Living Dental Health",
 };
 
-// Core practice NAP anchor — included once per rendered page via composeRouteGraph.
-export const businessNapStub: JsonLdNode = {
+// Uniform canonical #business entity — emitted identically across all 80 routes
+// via composeRouteGraph (zero cross-route entity drift, zero unrendered awards).
+export const businessEntity: JsonLdNode = {
   "@type": ["Dentist", "MedicalBusiness"],
   "@id": "https://livingdentalhealth.com/#business",
   "name": BUSINESS.name,
   "legalName": BUSINESS.legalName,
+  "alternateName": BUSINESS.alternateName,
+  "description":
+    "Living Dental Health is a Bend, Oregon dental practice led by Dr. Andrew W. Engel, DMD, providing general dentistry, cosmetic dentistry, dental implants, oral surgery, preventive care, and patient-focused dental treatment for adults and families.",
+  "slogan": BUSINESS.slogan,
+  "foundingDate": BUSINESS.foundingYear,
   "url": BUSINESS.origin,
   "logo": { "@id": "https://livingdentalhealth.com/#logo" },
   "image": "https://livingdentalhealth.com/hero-couple-enhanced.jpg",
   "telephone": BUSINESS.phoneE164,
   "email": BUSINESS.email,
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "NPI",
+    "value": BUSINESS.npi,
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": BUSINESS.address.streetAddress,
@@ -175,21 +186,6 @@ export const businessNapStub: JsonLdNode = {
     },
   ],
   "areaServed": AREA_SERVED_REFS,
-};
-
-// Full practice enrichment — merged onto #business on `/` only.
-const businessEnrichment: Record<string, unknown> = {
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "NPI",
-    "value": BUSINESS.npi,
-  },
-  "alternateName": BUSINESS.alternateName,
-  "description":
-    "Living Dental Health is a Bend, Oregon dental practice led by Dr. Andrew W. Engel, DMD, providing general dentistry, cosmetic dentistry, dental implants, oral surgery, preventive care, and patient-focused dental treatment for adults and families.",
-  "slogan": BUSINESS.slogan,
-  "foundingDate": BUSINESS.foundingYear,
-  "award": BUSINESS.awards.map((a) => a.fullTitle),
   "founder": {
     "@id": "https://livingdentalhealth.com/#doctor",
   },
@@ -246,10 +242,8 @@ const businessEnrichment: Record<string, unknown> = {
   "sameAs": [...BUSINESS.sameAs],
 };
 
-export const businessFull: JsonLdNode = {
-  ...businessNapStub,
-  ...businessEnrichment,
-};
+export const businessNapStub: JsonLdNode = businessEntity;
+export const businessFull: JsonLdNode = businessEntity;
 
 export const doctorEntity: JsonLdNode = {
   "@type": "Person",
@@ -343,6 +337,36 @@ const websiteEntity: JsonLdNode = {
   },
 };
 
+function classifyExternalMentionType(item: {
+  name?: string;
+  sameAs?: string;
+  type?: string;
+}): string {
+  if (item.type) return item.type;
+  const hay = `${item.name ?? ""} ${item.sameAs ?? ""}`.toLowerCase();
+  if (
+    /\b(fda|food and drug|cdc|centers for disease|nih|nidcr|national institute|national library of medicine|medlineplus|medicare|centers for medicare|department of energy)\b/.test(
+      hay
+    )
+  ) {
+    return "GovernmentOrganization";
+  }
+  if (/\b(university|college|school of dentistry|ohsu)\b/.test(hay)) {
+    return "EducationalOrganization";
+  }
+  if (
+    /\b(american dental association|dental society|association of|academy of|college of obstetricians|mayo clinic|cleveland clinic|johns hopkins|ucla health)\b/.test(
+      hay
+    )
+  ) {
+    return "MedicalOrganization";
+  }
+  if (/\b(clearcorrect|carecredit|halcion)\b/.test(hay)) {
+    return "Brand";
+  }
+  return "DefinedTerm";
+}
+
 function referencesDoctor(value: unknown): boolean {
   if (!value || typeof value !== "object") return false;
   if (Array.isArray(value)) return value.some(referencesDoctor);
@@ -362,11 +386,11 @@ function composeRouteGraph(
   routeNodes: JsonLdNode[],
   options: { fullBusiness?: boolean; includeDoctor?: boolean } = {}
 ): JsonLdGraph {
-  const businessNode = options.fullBusiness ? businessFull : businessNapStub;
+  const businessNode = businessEntity;
   const needDoctor =
     Boolean(options.includeDoctor) ||
     Boolean(options.fullBusiness) ||
-    referencesDoctor(routeNodes);
+    referencesDoctor([businessNode, ...routeNodes]);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -930,17 +954,6 @@ export const homeSchema: JsonLdGraph = composeRouteGraph(
       "primaryImageOfPage": pageImage("/hero-couple-enhanced.jpg", 1536, 1024),
       "inLanguage": "en-US",
       "publisher": { "@id": "https://livingdentalhealth.com/#business" },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://livingdentalhealth.com/#faq",
-      "isPartOf": { "@id": "https://livingdentalhealth.com/#webpage" },
-      "inLanguage": "en-US",
-      "mainEntity": homeFaq.map((f) => ({
-        "@type": "Question",
-        "name": f.q,
-        "acceptedAnswer": { "@type": "Answer", "text": f.a },
-      })),
     },
   ],
   { fullBusiness: true, includeDoctor: true }
@@ -1666,8 +1679,14 @@ export function articlePostSchema(input: {
   alternativeHeadline?: string;
   articleSection?: string;
   keywords?: string[];
-  about?: { name: string; sameAs?: string }[];
-  mentions?: { name?: string; sameAs?: string; id?: string }[];
+  about?: { name: string; sameAs?: string; type?: string }[];
+  mentions?: {
+    name?: string;
+    sameAs?: string;
+    id?: string;
+    type?: string;
+    url?: string;
+  }[];
   citations?: {
     name: string;
     url: string;
@@ -1745,14 +1764,19 @@ export function articlePostSchema(input: {
       "author": { "@id": "https://livingdentalhealth.com/#doctor" },
       "publisher": { "@id": "https://livingdentalhealth.com/#business" },
       "about": (input.about ?? []).map((a) => ({
-        "@type": "Thing",
+        "@type": classifyExternalMentionType(a),
         "name": a.name,
         "sameAs": a.sameAs,
       })),
       "mentions": (input.mentions ?? []).map((m) =>
         m.id
           ? { "@id": m.id }
-          : { "@type": "Thing", "name": m.name, "sameAs": m.sameAs }
+          : {
+              "@type": classifyExternalMentionType(m),
+              "name": m.name,
+              "sameAs": m.sameAs,
+              "url": m.url,
+            }
       ),
       "citation": (input.citations ?? []).map((c) => ({
         "@type": "WebPage",

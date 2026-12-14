@@ -6,6 +6,17 @@ dateModified: "2022-12-01T12:00:00Z"
 excerpt: "It is the most wonderful time of the year. It is the time of year for enjoying egg nog and candy canes and snuggling up by the fire. It is also time to make healthcare plans for the year ahead. Insurance is downright expensive, and the final quarter of the year is your last opportunity"
 featuredImage: "/images/articles/uploads/2022/11/money-saving-tips-for-dental-care.jpg"
 status: "migrated-as-is"
+citations:
+  - name: "Choosing the Right Dental Plan for You — MouthHealthy, ADA"
+    url: "https://www.mouthhealthy.org/dental-care/choosing-the-right-dental-plan-for-you"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA checklist for evaluating preventive coverage, annual maximums, and out-of-pocket predictability when budgeting for dental care."
+  - name: "Dental care - adult — MedlinePlus (NIH)"
+    url: "https://medlineplus.gov/ency/article/001957.htm"
+    publisher: "U.S. National Library of Medicine"
+    publisherType: "GovernmentOrganization"
+    description: "NIH MedlinePlus encyclopedia guidance on routine adult preventive cleanings, home oral hygiene, and early detection of dental disease."
 ---
 It is the most wonderful time of the year. It is the time of year for enjoying egg nog and candy canes and snuggling up by the fire. It is also time to make healthcare plans for the year ahead. Insurance is downright expensive, and the final quarter of the year is your last opportunity to make changes to your medical and dental plans. Insurance can be helpful, but if you aren’t getting the kind of services you need throughout the year, it may be time to explore other options. So if you’ve been considering making a switch, don’t delay. Here are some tips for saving money in 2023.
 

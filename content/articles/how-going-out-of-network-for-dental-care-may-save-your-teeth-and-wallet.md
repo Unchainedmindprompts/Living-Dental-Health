@@ -33,6 +33,17 @@ faq:
     a: "It can. Low-cost plans reimburse dentists less, which can pressure some offices to cut corners or use lower-quality materials. A crown should last 10 to 20 years, but cheaper materials may fail far sooner — and your plan's 'replacement period' often means you pay to redo it."
   - q: "What is a predetermination, and should I get one?"
     a: "A predetermination is your insurer's estimate of what a treatment will cover before you have it done. It's not a guarantee of payment, but for any extensive treatment it's worth requesting so there are fewer billing surprises."
+citations:
+  - name: "Understanding Dental Benefits and Benefit Plan Terms — MouthHealthy, ADA"
+    url: "https://www.mouthhealthy.org/dental-care-concerns/how-dental-insurance-works"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA explanation of dental benefit annual maximums, coinsurance tiers, pre-treatment estimates, and out-of-network PPO reimbursement."
+  - name: "Types of Dental Plans — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/types-of-dental-plans"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA comparison of PPO, DHMO, indemnity, and direct dental benefit models and how network rules affect dentist choice."
 ---
 Insurance is something ingrained in most of us as a necessity, a way to save money for the health services we need. It also protects us from the unexpected and ensures we can receive the highest quality of care by choosing the providers who care for our family and us. 
 

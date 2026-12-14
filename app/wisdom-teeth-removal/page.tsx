@@ -142,14 +142,15 @@ export default function WisdomTeethRemovalPage() {
                   Wisdom Teeth Removal in Bend, Oregon
                 </h1>
                 <p className="mx-auto mt-5 max-w-[560px] font-inter text-[15px] font-light leading-[1.7] text-charcoal-soft sm:text-[17px] lg:mx-0 lg:max-w-[440px]">
-                  Dr. Engel evaluates and removes wisdom teeth at Living
-                  Dental Health in Bend, Oregon. Whether one tooth or
-                  several, care begins with an examination and imaging when
-                  appropriate to determine whether removal&mdash;and
-                  in-office treatment&mdash;is appropriate.
+                  Wisdom teeth don&rsquo;t need an automatic one-size-fits-all
+                  extraction. At our Westside Bend studio, Dr. Andy Engel uses
+                  an unhurried exam and in-house 3D imaging when helpful to
+                  show you clearly whether watchful monitoring, gentle
+                  in-office removal, or an oral-surgeon referral makes the most
+                  sense.
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact?treatment=oral-surgery-extraction#appointment-request"
                   className="mt-6 inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors sm:mt-8"
                   style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
                 >
@@ -186,13 +187,14 @@ export default function WisdomTeethRemovalPage() {
             style={{ borderColor: "rgba(28,26,23,0.18)" }}
           >
             <p className="font-inter text-[15px] font-light leading-[1.75] text-charcoal-soft sm:text-[16px]">
-              Not every wisdom tooth needs to be removed. Dr. Engel reviews
-              tooth position, eruption, symptoms, surrounding structures, and
-              oral health before discussing whether monitoring, removal, or
-              referral is appropriate.
+              Healthy, fully erupted wisdom teeth that are easy to keep clean
+              often don&rsquo;t need removal at all. Dr. Engel looks at root
+              position, nerve proximity, gum health, and your comfort preferences
+              &mdash; including mild oral Halcion conscious sedation when
+              appropriate &mdash; before recommending any procedure.
             </p>
             <p className="mt-6 font-inter text-[15px] font-light leading-[1.75] text-charcoal-soft sm:text-[16px]">
-              Dr. Engel has practiced dentistry in Bend since 1998.{" "}
+              Caring for Bend teens (ages 12+) and adults since 1998.{" "}
               <Link
                 href="/about"
                 className="underline underline-offset-4 transition-opacity hover:opacity-70"
@@ -373,14 +375,14 @@ export default function WisdomTeethRemovalPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/contact"
+                href="/contact?treatment=oral-surgery-extraction#appointment-request"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
               >
                 Request a Wisdom Teeth Evaluation
               </Link>
               <a
-                href="tel:5415505311"
+                href="tel:+15415505311"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{
                   backgroundColor: "transparent",

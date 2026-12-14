@@ -6,6 +6,17 @@ dateModified: "2023-03-21T12:00:00Z"
 excerpt: "When you’ve been a dentist for 25 years, things change. That’s why staying on top of innovations in your field is essential. Most medical professions require Continuing Education or CE, and dentistry is no different, for the most part. When choosing a dentist in Bend, OR, it is crucial to consider their priority of continually"
 featuredImage: "/images/articles/uploads/2023/03/continuing-education-in-dentistry.jpg"
 status: "migrated-as-is"
+citations:
+  - name: "How to Choose a Dentist — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/how-to-choose-a-dentist/"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on evaluating a dentist's credentials, communication style, preventive philosophy, and clinical standards."
+  - name: "Dental Cone-beam Computed Tomography — U.S. FDA"
+    url: "https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/dental-cone-beam-computed-tomography"
+    publisher: "U.S. Food and Drug Administration"
+    publisherType: "GovernmentOrganization"
+    description: "FDA overview of 3D dental cone-beam CT imaging for accurate bone, airway, impacted tooth, and dental implant surgical planning."
 ---
 When you’ve been a dentist for 25 years, things change. That’s why staying on top of innovations in your field is essential. 
 

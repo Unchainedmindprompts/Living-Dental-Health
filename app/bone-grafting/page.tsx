@@ -141,15 +141,14 @@ export default function BoneGraftingPage() {
                   Bone Grafting in Bend, Oregon
                 </h1>
                 <p className="mx-auto mt-5 max-w-[560px] font-inter text-[15px] font-light leading-[1.7] text-charcoal-soft sm:text-[17px] lg:mx-0 lg:max-w-[440px]">
-                  Dr. Engel evaluates and performs bone and tissue grafting
-                  at Living Dental Health. Grafting may be recommended when
-                  additional support is needed for an implant or another
-                  restorative plan. Whether grafting is appropriate is
-                  determined after an individual examination; it is not a
-                  routine step for every implant patient.
+                  Strong, healthy bone and gum tissue give future dental
+                  implants and restorations a foundation that lasts. At our
+                  Bend studio, Dr. Andy Engel performs socket preservation and
+                  bone or tissue grafting in-house &mdash; recommending it only
+                  when your exam and 3D imaging show it will genuinely help.
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact?treatment=oral-surgery-extraction#appointment-request"
                   className="mt-6 inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors sm:mt-8"
                   style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
                 >
@@ -186,13 +185,15 @@ export default function BoneGraftingPage() {
             style={{ borderColor: "rgba(28,26,23,0.18)" }}
           >
             <p className="font-inter text-[15px] font-light leading-[1.75] text-charcoal-soft sm:text-[16px]">
-              When grafting is part of a treatment plan, Dr. Engel explains
-              why it is being considered, what it is meant to accomplish, and
-              how it fits with any later restorative work. A graft is
-              recommended only after he has examined the area.
+              Not every implant patient needs a graft. When bone or soft-tissue
+              support is thin, Dr. Engel walks you through your 3D CBCT scan in
+              plain English &mdash; showing why grafting is being considered,
+              how healing unfolds, and how it sets up your final crown or
+              implant under one roof.
             </p>
             <p className="mt-6 font-inter text-[15px] font-light leading-[1.75] text-charcoal-soft sm:text-[16px]">
-              Dr. Engel has practiced dentistry in Bend since 1998.{" "}
+              Caring for Bend families since 1998 &mdash; one dentist, under
+              one roof.{" "}
               <Link
                 href="/about"
                 className="underline underline-offset-4 transition-opacity hover:opacity-70"
@@ -363,14 +364,14 @@ export default function BoneGraftingPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/contact"
+                href="/contact?treatment=oral-surgery-extraction#appointment-request"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{ backgroundColor: SAGE, color: "#F5F0E8" }}
               >
                 Request a Bone Grafting Consultation
               </Link>
               <a
-                href="tel:5415505311"
+                href="tel:+15415505311"
                 className="inline-block rounded-full px-7 py-3 font-inter text-[12px] uppercase tracking-[0.24em] transition-colors"
                 style={{
                   backgroundColor: "transparent",

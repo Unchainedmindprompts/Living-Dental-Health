@@ -1,4 +1,5 @@
 import CareEvidence from "@/components/CareEvidence";
+import LogicalNextStepCard from "@/components/LogicalNextStepCard";
 import { aboutPageSchema, serializeJsonLd, withCareEvidence } from "@/lib/schema";
 import type { Metadata } from "next";
 import { serviceMetadata } from "@/lib/metadata";
@@ -233,6 +234,11 @@ export default function AboutPage() {
           </dl>
         </div>
         </section>
+
+        <LogicalNextStepCard
+          treatment="new-patient"
+          maxWidthClass="max-w-[960px]"
+        />
       </main>
     </>
   );

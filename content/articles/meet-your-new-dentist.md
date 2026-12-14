@@ -28,6 +28,17 @@ faq:
     a: "Dr. Engel earned his dental degree from OHSU, finished early, and pursued advanced training in full-mouth reconstruction and oral surgery, then aesthetics, implants, clear aligners, and tissue and bone grafting. He helped establish Century Dental Group when he moved to Bend in 1998 and founded Living Dental Health in 2013."
   - q: "What is Dr. Engel's approach to patient care?"
     a: "He's a bit of a detective — he works to understand each patient's needs, history, and goals, then pulls from a wide range of training to recommend the best option. His ideal patient is a good communicator, because he sees great outcomes as a team effort built on trust."
+citations:
+  - name: "How to Choose a Dentist — MouthHealthy, American Dental Association"
+    url: "https://www.mouthhealthy.org/dental-care/how-to-choose-a-dentist/"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA patient guidance on evaluating a dentist's credentials, communication style, preventive philosophy, and clinical standards."
+  - name: "Dental care - adult — MedlinePlus (NIH)"
+    url: "https://medlineplus.gov/ency/article/001957.htm"
+    publisher: "U.S. National Library of Medicine"
+    publisherType: "GovernmentOrganization"
+    description: "NIH MedlinePlus encyclopedia guidance on routine adult preventive cleanings, home oral hygiene, and early detection of dental disease."
 ---
 #### **_Introducing Dr. Andy Engel of Living Dental Health_**
 

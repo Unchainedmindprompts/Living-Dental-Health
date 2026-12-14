@@ -19,10 +19,7 @@ mentions:
   - id: "https://livingdentalhealth.com/implants-surgery#wisdom-teeth"
   - id: "https://livingdentalhealth.com/implants-surgery#implants"
   - id: "https://livingdentalhealth.com/general-dentistry#crowns"
-citations:
-  - name: "Toothbrushes"
-    url: "https://www.ada.org/resources/research/science-and-research-institute/oral-health-topics/toothbrushes"
-    publisher: "American Dental Association"
+
 faq:
   - q: "Is an electric toothbrush really better?"
     a: "Yes, for many patients. Dr. Andy often recommends a Sonicare electric toothbrush because its high-frequency vibration helps break up plaque and clean thoroughly along the gumline, which can reduce the risk of cavities and gum inflammation when used consistently."
@@ -44,6 +41,20 @@ faq:
     a: "There is no way to predict exactly when a compromised tooth will become painful or fracture, because untreated decay and cracks only progress over time. Addressing needed repairs promptly helps avoid more extensive procedures later."
   - q: "What is the best way to clean a toothbrush?"
     a: "Rinse your toothbrush thoroughly after brushing, store it upright to air-dry away from other brushes, and detach electric brush heads so the interior dries between uses. The ADA notes that soaking in 3 percent hydrogen peroxide or antibacterial mouthwash can further reduce bacteria."
+citations:
+  - name: "Toothbrushes"
+    url: "https://www.ada.org/resources/research/science-and-research-institute/oral-health-topics/toothbrushes"
+    publisher: "American Dental Association"
+  - name: "Dental care - adult — MedlinePlus (NIH)"
+    url: "https://medlineplus.gov/ency/article/001957.htm"
+    publisher: "U.S. National Library of Medicine"
+    publisherType: "GovernmentOrganization"
+    description: "NIH MedlinePlus encyclopedia guidance on routine adult preventive cleanings, home oral hygiene, and early detection of dental disease."
+  - name: "Floss/Interdental Cleaners — American Dental Association"
+    url: "https://www.ada.org/resources/ada-library/oral-health-topics/floss"
+    publisher: "American Dental Association"
+    publisherType: "Organization"
+    description: "ADA Science & Research Institute review explaining how daily interdental cleaning removes interproximal plaque to reduce decay and gingival inflammation."
 ---
 Our teeth are pretty spectacular. They’ve been a part of our lives for decades, helping us talk, eat, and smile with confidence. Even so, patients bring great questions to almost every visit. Here are ten of the questions we hear most often at Living Dental Health in Bend, Oregon.
 
